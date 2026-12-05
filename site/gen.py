@@ -41,6 +41,8 @@ PR = load('prices.json', {'generated': '', 'q': {}})
 CASH = load('cash.json', {'generated': '', 'c': {}})
 RS = load('results.json', {'updated': '', 'results': []})
 TRK = load('track.json', {})
+PAP = load('paper.json', {})
+if PAP: PAP = {k: PAP.get(k) for k in ('start', 'updated', 'stats', 'view', 'xbi')}
 
 for r in rows:
     q = PR['q'].get(r[0])
@@ -76,7 +78,7 @@ tpl = open(os.path.join(HERE, 'tpl.html'), encoding='utf-8').read()
 out = (tpl.replace('__DATA__', dumpjs(data)).replace('__N__', str(len(rows)))
        .replace('__TRIALS__', dumpjs({'d': gen_date, 't': TR})).replace('__RESULTS__', dumpjs(RS))
        .replace('__PDATE__', PR.get('generated', '')).replace('__CDATE__', CASH.get('generated', ''))
-       .replace('__SE__', dumpjs(SE)).replace('__SH__', dumpjs(SH)).replace('__TRACK__', dumpjs(TRK)))
+       .replace('__SE__', dumpjs(SE)).replace('__SH__', dumpjs(SH)).replace('__TRACK__', dumpjs(TRK)).replace('__PAPER__', dumpjs(PAP)))
 open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(out)
 json.dump(data, open(os.path.join(DATA, 'companies.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print(len(rows))

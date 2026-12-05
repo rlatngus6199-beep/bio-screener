@@ -45,10 +45,10 @@ def main(raw, prices, folder, full=False):
     us_day = today - datetime.timedelta(days=1)  # morning in Korea = yesterday's US close
     full = full or today.weekday() == 0  # Monday: full refresh
     ok = fail = 0
-    for t in tick:
+    for t in tick + ["XBI"]:  # XBI = biotech ETF benchmark, refreshed in full every day
         p = os.path.join(folder, f"{t}.json")
         pts = None
-        if full or not os.path.exists(p):
+        if full or t == "XBI" or not os.path.exists(p):
             for src in (yahoo, nasdaq):
                 try:
                     pts = src(t)
@@ -64,7 +64,7 @@ def main(raw, prices, folder, full=False):
             h = json.load(open(p, encoding="utf-8"))
             pts = list(zip(h["d"], h["c"]))
         q = pr.get(t)
-        if q and us_day.weekday() < 5:
+        if q and t != "XBI" and us_day.weekday() < 5:
             ds = us_day.isoformat()
             pts = [x for x in pts if x[0] != ds] + [(ds, q[0])]
         pts = sorted(dict(pts).items())[-400:]
