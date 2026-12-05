@@ -9,11 +9,10 @@ Runs every morning after prices are collected. Rules (fixed in advance, weights 
   variant C: entry 85-130 days before an exact date, exit like A (added after the 2020-2025 timing study)
   exit B "결과까지 보유" : 3 days after the event date (exact), or 3 days after a result for the
            ticker appears in results.json, or 45 days after a vague date (Q1, H1 ...) if nothing came out
-보유형 (hold) trades: on the first run of every month buy every scored hold company, sell on the
-           first run of the next month.
 Every trade is compared with XBI (SPDR S&P Biotech ETF) over the same days.
 Bands: 80+ / 60-79 / below 60, plus "top 5" for hold.
 
+Models: Bio A = exit A, Bio B = exit B, Bio C = variant C.
 Usage: python3 collector/paper.py     (reads data/, writes data/paper.json)
 """
 import json, os, sys, datetime, statistics
@@ -117,23 +116,8 @@ def main():
         if done and px(tr["t"]) is not None:
             tr.update(out=ds, p1=px(tr["t"]), x1=x_now)
 
-    # ---------- 보유형 monthly portfolio
-    month = ds[:7]
-    if st.get("last_month") != month:
-        for tr in st["trades"]:
-            if tr["kind"] == "ho" and not tr["out"] and px(tr["t"]) is not None:
-                tr.update(out=ds, p1=px(tr["t"]), x1=x_now)
-        rows = []
-        for r in sc["ho"]:
-            ca = ca_score(cash.get(r[0]), today)
-            s = score({"ca": ca if ca is not None else r[1], "rv": r[2], "pi": r[3], "va": r[4], "ma": r[5], "di": r[6]}, FH)
-            if px(r[0]) is not None:
-                rows.append((r[0], s))
-        rows.sort(key=lambda x: -x[1])
-        for i, (t, s) in enumerate(rows):
-            st["trades"].append({"kind": "ho", "strat": "M", "key": f"{t}|{month}", "t": t, "score": s, "band": band(s),
-                                 "top5": i < 5, "in": ds, "p0": px(t), "x0": x_now, "out": None, "p1": None, "x1": None})
-        st["last_month"] = month
+    # hold (보유형) model was retired on 2026-12-05: XBI itself is the long-term benchmark
+    st["trades"] = [tr for tr in st["trades"] if tr["kind"] != "ho"]
 
     # ---------- statistics
     def ret(tr):
@@ -159,11 +143,9 @@ def main():
         return {"closed": summ(closed), "open": summ(opened)}
 
     tbl = []
-    for kind, strat, label in (("ev", "A", "단타형 ① 1~2개월 전 매수 · 발표 전날 매도"), ("ev", "B", "단타형 ② 1~2개월 전 매수 · 결과까지 보유"), ("ev", "C", "단타형 ③ 3~4개월 전 매수 · 발표 전날 매도 (연구 결과 반영)"), ("ho", "M", "보유형 · 한 달 보유")):
+    for kind, strat, label in (("ev", "A", "Bio A"), ("ev", "B", "Bio B"), ("ev", "C", "Bio C")):
         g = [tr for tr in st["trades"] if tr["kind"] == kind and tr["strat"] == strat]
         rows = [{"band": "전체", **stats(g)}] + [{"band": b, **stats([tr for tr in g if tr["band"] == b])} for b, _, _ in BANDS]
-        if kind == "ho":
-            rows.insert(1, {"band": "상위 5곳", **stats([tr for tr in g if tr.get("top5")])})
         tbl.append({"kind": kind, "strat": strat, "label": label, "rows": rows})
 
     view = []

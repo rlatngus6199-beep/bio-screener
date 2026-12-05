@@ -178,6 +178,15 @@ button.tk{background:none;border:0;padding:0;cursor:pointer;text-align:left;text
 .wl .rm{margin-left:auto;background:none;border:1px solid var(--line);color:var(--mute);border-radius:14px;min-height:30px;padding:0 10px;cursor:pointer;font-size:13px}
 .wl .px{font:700 20px "Space Grotesk",sans-serif;margin:6px 0 2px}.wl .px small{font-size:14px;margin-left:6px}
 .wl .mt{font-size:14px;color:var(--mute);margin:0 0 8px}.wl .rw{font-size:14px;padding:6px 0;border-top:1px solid var(--line)}.wl .rw span{color:var(--mute);margin-right:6px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.mcard{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-top:4px solid #3ee6b5;border-radius:10px;padding:12px;background:var(--soft)}
+.mcard:nth-child(2){border-top-color:#5aa6f0}.mcard:nth-child(3){border-top-color:#f5b301}
+.mn{font:700 18px "Space Grotesk",sans-serif}.mn small{display:block;font:500 12px "Noto Sans KR",sans-serif;color:var(--mute)}
+.mcard .mr{font:700 22px "Space Grotesk",sans-serif;margin:6px 0 2px}.ms{font-size:12px;color:var(--mute)}
+.model{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);scroll-margin-top:110px}.model .mh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.model h2{margin:0}.model h2 span{font:500 15px "Noto Sans KR",sans-serif;color:var(--mute)}.model .mr{margin-left:auto;font:700 24px "Space Grotesk",sans-serif}
+.model h3{font-size:16px;margin:18px 0 4px}.model details{margin-top:14px;font-size:14px}.model summary{cursor:pointer;color:var(--mute)}
+.trk.mt th,.trk.mt td{white-space:nowrap}
+@media(max-width:520px){.mgrid{gap:6px}.mcard{padding:10px 8px}.mcard .mr{font-size:18px}}
 .pfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:12px}.pfc{padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:14px}.pfc .l{font-size:13px;color:var(--mute)}.pfc .v{font:700 22px "Space Grotesk","Noto Sans KR",sans-serif;margin:4px 0}
 #trustbox .trk th,#trustbox .trk td{white-space:nowrap}
 .cmp{table-layout:fixed}.cmp td{vertical-align:top;line-height:1.55;word-break:keep-all}.cmp th:first-child,.cmp td:first-child{width:24%}
@@ -258,7 +267,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 <h1>스크리너</h1>
 <p class="lede" style="margin-bottom:8px"><b>비중을 바꾸면 순위가 바로 바뀌어요.</b></p>
 <p class="lede">균형 기준(시가총액 3억 달러 이상, 현금으로 1년 이상 버팀)을 통과한 회사만 순위에 올려요. 항목 점수는 0~10점이고, 슬라이더로 정한 비중대로 합쳐 100점 만점으로 바꿔요.</p>
-<div class="tabs" role="tablist"><button class="chip" id="tab-ev" role="tab" aria-pressed="true">단타형: 주요 일정 앞둔 회사</button><button class="chip" id="tab-ho" role="tab" aria-pressed="false">보유형: 6개월~2년</button></div>
+<div class="tabs" role="tablist" style="display:none"><button class="chip" id="tab-ev" role="tab" aria-pressed="true">단타형: 주요 일정 앞둔 회사</button><button class="chip" id="tab-ho" role="tab" aria-pressed="false">보유형: 6개월~2년</button></div>
 <div class="sgrid">
 <div class="sliders" id="sl"></div>
 <div><ol class="rank" id="rank"></ol><div id="excl"></div></div>
@@ -307,61 +316,19 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 </div></section>
 
 <section class="band" data-tab="trust"><div class="wrap">
-<h1>모의투자: 점수대로 샀다면?</h1>
-<p class="lede">과거로 돌려 맞추는 대신, <b>오늘부터 앞으로</b> 점수대로 가상으로 사고팔아 기록해요. 규칙은 미리 정해 두고 바꾸지 않아요. 모든 수익률은 같은 기간 <b>XBI</b>(미국 바이오 ETF, 바이오 전체를 그냥 산 경우)와 비교해요.</p>
-<div class="gcols" style="margin-top:18px">
-<div><h3 style="font-size:17px;margin:0 0 6px">단타형 규칙</h3><ul class="tips"><li><b>매수</b>: 주요 일정이 30~60일 남았을 때, 균형 기준(시총 3억 달러↑, 현금 1년↑)을 통과한 회사. 그날 점수를 기록해요.</li><li><b>① 발표 전날 매도</b>: 기대감만 먹고 결과 전에 파는 방식 (날짜가 정확한 일정만)</li><li><b>② 결과까지 보유</b>: 결과를 보고 3일 뒤에 파는 방식</li><li><b>③ 일찍 사서 전날 매도</b>: 3~4개월 전에 사서 전날 파는 방식 (투자 시기 연구에서 가장 좋았던 조합)</li></ul></div>
-<div><h3 style="font-size:17px;margin:0 0 6px">보유형 규칙</h3><ul class="tips"><li>매달 첫날 보유형 후보를 모두 사고, 다음 달 첫날 팔아요.</li><li><b>상위 5곳</b>과 점수대별 성적을 따로 봐요.</li></ul><h3 style="font-size:17px;margin:14px 0 6px">보는 법</h3><ul class="tips"><li><b>XBI 대비</b>: +면 그냥 바이오 ETF를 산 것보다 나았다는 뜻</li><li><b>이긴 비율</b>: XBI보다 잘한 거래의 비율</li><li><b>최악</b>: 가장 크게 잃은 한 건</li></ul></div>
-</div>
+<h1>모의투자</h1>
+<p class="lede">세 가지 <b>Bio 모델</b>이 오늘부터 실제 가격으로 가상 매매를 해요. 규칙은 미리 정해 두고 바꾸지 않아요. 종목마다 <b>1,000만원</b>씩 산 걸로 계산하고, 같은 돈으로 <b>XBI</b>(미국 바이오 ETF)를 샀을 때와 비교해요.</p>
 <div id="trustbox"></div>
-<p class="note">믿을 만한 숫자가 되려면 끝난 거래가 점수대마다 최소 20~30건은 필요해요. 단타형은 한 달에 몇 건씩만 생겨서 6개월~1년은 지켜봐야 해요. 투자 권유가 아니에요.</p>
-</div></section>
-
-<section class="band" data-tab="styles"><div class="wrap">
-<div class="tabs gsub" role="tablist" style="margin-bottom:18px"><a class="chip" href="#guide" data-sub="guide">1. 신약 개발 가이드</a><a class="chip" href="#timing" data-sub="timing">2. 투자 시기 적절성</a><a class="chip" href="#styles" data-sub="styles">3. 단타형 vs 보유형</a></div>
-<h1>단타형 vs 보유형</h1>
-<p class="lede">이 사이트의 스크리너는 두 가지 방식으로 점수를 매겨요. <b>무엇을 노리는지</b>가 달라서 고르는 회사도, 보는 점수도, 사고파는 때도 달라요.</p>
-<div style="overflow-x:auto;margin-top:18px"><table class="trk cmp"><thead><tr><th></th><th>단타형</th><th>보유형</th></tr></thead><tbody>
-<tr><td><b>한 줄 요약</b></td><td>큰 일정(FDA 결정·임상 발표) 하나를 노려요</td><td>좋은 회사를 골라 꾸준한 성장을 노려요</td></tr>
-<tr><td><b>보유 기간</b></td><td>몇 주~3개월 정도</td><td>6개월~2년</td></tr>
-<tr><td><b>주가를 움직이는 것</b></td><td>일정 전 기대감(런업)과 결과 발표</td><td>매출 증가, 파이프라인 진전, 인수 가능성</td></tr>
-<tr><td><b>어떤 회사</b></td><td>날짜가 잡힌 큰 일정이 있는 회사. 작은 회사일수록 크게 움직여요</td><td>이미 약을 팔거나 현금이 많은 중대형 회사</td></tr>
-<tr><td><b>점수에 보는 것</b></td><td>일정 임박도 30% · 이전 임상 데이터 25% · 승인 신호 20% · 상승 여지 15% · 현금 10%</td><td>현금 여력 25% · 매출 성장 20% · 파이프라인 15% · 외부 검증 15% · 인수 매력 15% · 희석 위험 10%</td></tr>
-<tr><td><b>위험</b></td><td>결과가 나쁘면 하루에 -50% 이상도 가능해요</td><td>하루 충격은 작지만, 바이오 업종 전체가 빠지면 같이 빠져요</td></tr>
-<tr><td><b>언제 사고팔까</b></td><td>연구 결과로는 결정 약 3개월 전 매수, 결정 전날 매도가 가장 좋았어요</td><td>사 두고 분기 실적 때마다 점검해요. 이유가 사라지면 팔아요</td></tr>
-<tr><td><b>얼마나 넣을까</b></td><td>잃어도 괜찮은 작은 금액. 여러 종목에 나눠서</td><td>투자금의 중심. 그래도 5~10곳에 나눠서</td></tr>
-<tr><td><b>잘 맞는 사람</b></td><td>일정을 챙겨 보고, 정해진 날 기계적으로 팔 수 있는 사람</td><td>매일 볼 시간은 없지만 길게 기다릴 수 있는 사람</td></tr>
-</tbody></table></div>
-
-<div class="gcols" style="margin-top:22px">
-<div><h3 style="font-size:17px;margin:0 0 6px">단타형 예시</h3><ul class="tips">
-<li>12월 초, "주요 일정"에서 3월 FDA 결정이 잡힌 회사를 찾아요.</li>
-<li>스크리너 단타형 점수가 높고, 현금이 1년 이상 있으면 후보예요.</li>
-<li>12월에 사서 기대감으로 오르는 동안 들고 있다가, <b>결정 2~3일 전에 팔아요</b>.</li>
-<li>결과까지 보고 싶다면 일부만 남겨요.</li></ul></div>
-<div><h3 style="font-size:17px;margin:0 0 6px">보유형 예시</h3><ul class="tips">
-<li>약을 팔아 매출이 늘고, 2·3상 후보가 여럿 있는 회사를 골라요.</li>
-<li>스크리너 보유형 점수 상위 몇 곳에 나눠 사요.</li>
-<li>분기 실적 때 매출과 파이프라인을 점검해요(사이트가 분기마다 점수를 다시 매겨요).</li>
-<li>주가가 한두 번 흔들려도 회사의 이유가 그대로면 기다려요.</li></ul></div>
-</div>
-
-<h2 style="margin-top:32px">모의투자에서는 이렇게 기록해요</h2>
-<ul class="tips">
-<li><b>단타형</b>: 일정이 다가오면 자동으로 가상 매수해요. ① 1~2개월 전 매수·전날 매도, ② 1~2개월 전 매수·결과까지 보유, ③ 3~4개월 전 매수·전날 매도, 세 방식을 동시에 비교해요.</li>
-<li><b>보유형</b>: 매달 첫날 보유형 후보를 모두 가상 매수하고 다음 달 첫날 팔아요. 상위 5곳 성적도 따로 봐요.</li>
-<li>둘 다 거래마다 1,000만원씩 넣은 걸로 계산하고, 같은 돈으로 XBI를 샀을 때와 비교해요. <a href="#trust" style="color:var(--blue)">모의투자 탭 보기</a></li>
-</ul>
-<p class="note">두 방식을 섞어도 돼요. 예를 들어 투자금 대부분은 보유형으로, 일부만 단타형으로 운용하는 식이에요. 투자 권유가 아니에요.</p>
+<p class="note">공통 조건: 주요 일정(FDA 결정·임상 발표)이 잡혀 있고, 시가총액 3억 달러 이상, 현금으로 1년 이상 버티는 회사만 사요. 믿을 만한 숫자가 되려면 끝난 거래가 모델마다 20~30건은 필요해서 6개월~1년은 지켜봐야 해요. 환율 변화는 빼고 달러 수익률로 계산해요. 투자 권유가 아니에요.</p>
 </div></section>
 
 <section class="band" data-tab="timing"><div class="wrap">
-<div class="tabs gsub" role="tablist" style="margin-bottom:18px"><a class="chip" href="#guide" data-sub="guide">1. 신약 개발 가이드</a><a class="chip" href="#timing" data-sub="timing">2. 투자 시기 적절성</a><a class="chip" href="#styles" data-sub="styles">3. 단타형 vs 보유형</a></div>
+<div class="tabs gsub" role="tablist" style="margin-bottom:18px"><a class="chip" href="#guide" data-sub="guide">1. 신약 개발 가이드</a><a class="chip" href="#timing" data-sub="timing">2. 투자 시기 적절성</a></div>
 <div id="timingbox">__TIMING__</div>
 </div></section>
 
 <section class="band guide" data-tab="guide"><div class="wrap">
-<div class="tabs gsub" role="tablist" style="margin-bottom:18px"><a class="chip" href="#guide" data-sub="guide">1. 신약 개발 가이드</a><a class="chip" href="#timing" data-sub="timing">2. 투자 시기 적절성</a><a class="chip" href="#styles" data-sub="styles">3. 단타형 vs 보유형</a></div>
+<div class="tabs gsub" role="tablist" style="margin-bottom:18px"><a class="chip" href="#guide" data-sub="guide">1. 신약 개발 가이드</a><a class="chip" href="#timing" data-sub="timing">2. 투자 시기 적절성</a></div>
 <h1>신약 개발, 한눈에 보기</h1>
 <p class="lede">새 약 하나가 약국에 나오기까지 보통 10년 넘게 걸리고, 1상에 들어간 약 100개 중 <b>약 8개</b>만 FDA 승인을 받아요. 단계를 하나 넘을 때마다 회사 가치가 크게 바뀌기 때문에 바이오 주가는 이 단계 소식에 크게 움직여요.</p>
 
@@ -535,7 +502,7 @@ $("tab-ev").addEventListener("click",()=>setMode("ev"));$("tab-ho").addEventList
 setMode("ev");
 /* ---------- company detail drawer ---------- */
 const STG=[["1","1상"],["2","2상"],["3","3상"],["F","신청"],["A","승인"]];
-const scoreOf=t=>{const out=[];const F1=FE,w1=W.ev,t1=Object.values(w1).reduce((a,b)=>a+b,0)||1;evRows.filter(r=>r.c.t===t&&!r.out).forEach(r=>out.push(`단타 ${Math.round(F1.reduce((a,[k])=>a+w1[k]*r.f[k],0)/t1*10)}점 (${fmt(r.e.date)} ${TY[r.e.ty]})`));const h=hoRows.find(r=>r.c.t===t);if(h){const w2=W.ho,t2=Object.values(w2).reduce((a,b)=>a+b,0)||1;out.push(`보유 ${Math.round(FH.reduce((a,[k])=>a+w2[k]*h.f[k],0)/t2*10)}점`)}return out};
+const scoreOf=t=>{const out=[];const F1=FE,w1=W.ev,t1=Object.values(w1).reduce((a,b)=>a+b,0)||1;evRows.filter(r=>r.c.t===t&&!r.out).forEach(r=>out.push(`단타 ${Math.round(F1.reduce((a,[k])=>a+w1[k]*r.f[k],0)/t1*10)}점 (${fmt(r.e.date)} ${TY[r.e.ty]})`));const h=null;if(h){const w2=W.ho,t2=Object.values(w2).reduce((a,b)=>a+b,0)||1;out.push(`보유 ${Math.round(FH.reduce((a,[k])=>a+w2[k]*h.f[k],0)/t2*10)}점`)}return out};
 let lastFocus=null;
 const openD=t=>{const c=co.find(x=>x.t===t);if(!c)return;lastFocus=document.activeElement;const p=$("dwp");p.style.setProperty("--c",`var(--${c.a})`);
 const run=runTxt(c)||(evRows.find(r=>r.c.t===t&&r.run)||{}).run;const sc=scoreOf(t);const q=encodeURIComponent(c.t.toLowerCase());
@@ -598,30 +565,36 @@ el.querySelectorAll(".rg button").forEach(b=>b.onclick=()=>chart(c,+b.dataset.n)
 }).catch(()=>{el.innerHTML="주가 차트는 공개 사이트(rlatngus6199-beep.github.io/bio-screener)에서 보여요. 이 미리보기에서는 위 링크를 이용해 주세요."})};
 const pc=v=>v==null?"–":`<span class="mv ${v<0?"dn":v>0?"up":""}">${v>0?"+":""}${v.toFixed(1)}%</span>`;
 const track=()=>{const T=TRACK,el=$("track");if(!T||!T.start){el.innerHTML="";return}let h="";
-const H=(T.horizons||[]);if(H.length){h+=`<table class="trk"><thead><tr><th>기간</th><th>방식</th><th class="n">상위 5곳 평균</th><th class="n">바이오 전체 평균</th><th class="n">이긴 횟수</th></tr></thead><tbody>${H.map(r=>`<tr><td>${r.h}일 뒤</td><td>${r.kind==="ev"?"단타형":"보유형"}</td><td class="n">${pc(r.top5)}</td><td class="n">${pc(r.index)}</td><td class="n">${r.win}/${r.n}</td></tr>`).join("")}</tbody></table>`}
+const H=(T.horizons||[]).filter(r=>r.kind==="ev");if(H.length){h+=`<table class="trk"><thead><tr><th>기간</th><th>방식</th><th class="n">상위 5곳 평균</th><th class="n">바이오 전체 평균</th><th class="n">이긴 횟수</th></tr></thead><tbody>${H.map(r=>`<tr><td>${r.h}일 뒤</td><td>${r.kind==="ev"?"단타형":"보유형"}</td><td class="n">${pc(r.top5)}</td><td class="n">${pc(r.index)}</td><td class="n">${r.win}/${r.n}</td></tr>`).join("")}</tbody></table>`}
 else h+=`<p>기록은 <b>${esc(T.start)}</b>에 시작했어요. 7일 뒤부터 첫 비교 결과가 여기 나와요.</p>`;
-const R=T.recent;if(R){h+=`<h3 style="font-size:16px;margin:16px 0 4px">${esc(R.d)} 상위 5곳은 지금까지 (${R.days}일)</h3><table class="trk"><thead><tr><th>단타형</th><th class="n">점수</th><th class="n">수익률</th><th>보유형</th><th class="n">점수</th><th class="n">수익률</th></tr></thead><tbody>${[0,1,2,3,4].map(i=>{const a=R.ev[i],b=R.ho[i];return `<tr><td>${a?`<button class="tk" data-t="${esc(a[0])}">${esc(a[0])}</button>`:""}</td><td class="n">${a?a[2]:""}</td><td class="n">${a?pc(a[3]):""}</td><td>${b?`<button class="tk" data-t="${esc(b[0])}">${esc(b[0])}</button>`:""}</td><td class="n">${b?b[1]:""}</td><td class="n">${b?pc(b[2]):""}</td></tr>`}).join("")}</tbody></table><p class="note">같은 기간 바이오 전체 평균: ${pc(R.index)}</p>`}
+const R=T.recent;if(R){h+=`<h3 style="font-size:16px;margin:16px 0 4px">${esc(R.d)} 상위 5곳은 지금까지 (${R.days}일)</h3><table class="trk"><thead><tr><th>종목</th><th class="n">점수</th><th class="n">수익률</th></tr></thead><tbody>${[0,1,2,3,4].map(i=>{const a=R.ev[i],b=R.ho[i];return `<tr><td>${a?`<button class="tk" data-t="${esc(a[0])}">${esc(a[0])}</button>`:""}</td><td class="n">${a?a[2]:""}</td><td class="n">${a?pc(a[3]):""}</td></tr>`}).join("")}</tbody></table><p class="note">같은 기간 바이오 전체 평균: ${pc(R.index)}</p>`}
 const E=T.events||[];h+=`<h3 style="font-size:16px;margin:22px 0 4px">임상 결과 발표 전후 주가</h3>`+(E.length?`<table class="trk"><thead><tr><th>회사</th><th>발표일</th><th>결과</th><th class="n">발표 전 한 달</th><th class="n">발표 직후(이틀)</th><th class="n">지금까지</th></tr></thead><tbody>${E.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr><td><button class="tk" data-t="${esc(e.t)}">${esc(e.t)}</button></td><td>${fmt(e.date)}</td><td><span class="oc ${e.out}">${OC[e.out]}</span></td><td class="n">${pc(e.pre30)}</td><td class="n">${pc(e.day)}</td><td class="n">${pc(e.now)}</td></tr>`).join("")}</tbody></table><p class="note">"발표 전 한 달"이 크게 올랐다면 기대감이 미리 반영된 거예요. 결과가 좋아도 발표 뒤 떨어지는 경우("소문에 사서 뉴스에 판다")를 여기서 확인할 수 있어요.</p>`:`<p style="color:var(--mute)">주가 기록이 쌓이면(매일 아침 자동 수집) 임상 결과마다 발표 전후 주가 변화가 나와요.</p>`);
 el.innerHTML=h};track();
 $("track").addEventListener("click",e=>{const b=e.target.closest("button.tk");if(b)openD(b.dataset.t)});
 const won=v=>{const a=Math.abs(v),sg=v<0?"-":"";return a>=1e8?`${sg}${(a/1e8).toFixed(2)}억원`:`${sg}${Math.round(a/1e4).toLocaleString()}만원`};
 const wonc=v=>`<span class="mv ${v<0?"dn":v>0?"up":""}">${v>0?"+":""}${won(v)}</span>`;
-const trust=()=>{const P=PAPER,el=$("trustbox");if(!P||!P.stats){el.innerHTML=`<p>내일 아침부터 기록이 시작돼요.</p>`;return}
-const cell=(v,k)=>v&&v[k]!=null?pc(v[k]):"–";
-let h=`<p style="margin:18px 0 0">기록 시작 <b>${esc(P.start)}</b> · 마지막 갱신 ${esc(P.updated)}</p>`;
-const UNIT=1e7,SN={A:"단타형 ① 1~2개월 전 매수 · 전날 매도",B:"단타형 ② 1~2개월 전 매수 · 결과까지 보유",C:"단타형 ③ 3~4개월 전 매수 · 전날 매도",M:"보유형 · 매달 후보 전부"};
-const pf=["C","A","B","M"].map(k=>{const V=(P.view||[]).filter(v=>v[1]===k&&v[9]!=null);const n=V.length,inv=n*UNIT,val=V.reduce((a,v)=>a+UNIT*(1+v[9]/100),0),xv=V.reduce((a,v)=>a+UNIT*(1+(v[10]||0)/100),0);return {k,n,inv,val,xv,open:V.filter(v=>!v[8]).length}});
-h+=`<h2 style="margin-top:26px">가상 계좌: 종목마다 1,000만원씩 샀다면</h2><p class="lede">거래 하나에 1,000만원씩 넣었다고 가정해요. 같은 돈으로 XBI를 샀을 때와 비교해요(환율 변화는 빼고 달러 수익률 그대로 계산).</p>
-<div class="pfg">${pf.map(a=>`<div class="pfc"><div class="l">${SN[a.k]}</div><div class="v">${a.n?won(a.val):"–"}</div><div>${a.n?`원금 ${won(a.inv)} · 손익 ${wonc(a.val-a.inv)} (${pc((a.val/a.inv-1)*100)})`:"아직 거래 없음"}</div><div class="l">${a.n?`같은 돈으로 XBI 샀다면 손익 ${wonc(a.xv-a.inv)}<br>${a.n}건 중 보유 중 ${a.open}건`:""}</div></div>`).join("")}</div>`;
-P.stats.forEach(g=>{h+=`<h3 style="font-size:17px;margin:22px 0 4px">${esc(g.label)}</h3><div style="overflow-x:auto"><table class="trk"><thead><tr><th>점수대</th><th class="n">끝난 거래</th><th class="n">평균 수익</th><th class="n">XBI 대비</th><th class="n">이긴 비율</th><th class="n">최악</th><th class="n">진행 중</th><th class="n">진행 중 수익</th></tr></thead><tbody>${g.rows.map(r=>{const c=r.closed,o=r.open;return `<tr${r.band==="80+"?' style="font-weight:700"':""}><td>${r.band==="전체"?"전체":r.band==="상위 5곳"?"상위 5곳":r.band==="<60"?"60점 미만":r.band==="60-79"?"60~79점":"80점 이상"}</td><td class="n">${c?c.n:0}</td><td class="n">${cell(c,"avg")}</td><td class="n">${cell(c,"excess")}</td><td class="n">${c&&c.n?Math.round(c.win/c.n*100)+"%":"–"}</td><td class="n">${cell(c,"worst")}</td><td class="n">${o?o.n:0}</td><td class="n">${cell(o,"excess")}</td></tr>`}).join("")}</tbody></table></div>`});
-const V=(P.view||[]).filter(v=>v[0]==="ev");
-h+=`<h3 style="font-size:17px;margin:26px 0 4px">단타형 모의 거래 목록</h3>`+(V.length?`<div style="overflow-x:auto"><table class="trk"><thead><tr><th>회사</th><th>방식</th><th>일정</th><th class="n">점수</th><th>매수일</th><th class="n">평단</th><th class="n">현재/매도가</th><th>매도일</th><th class="n">수익률</th><th class="n">손익(1,000만원)</th><th class="n">XBI</th></tr></thead><tbody>${V.slice().reverse().map(v=>`<tr><td><button class="tk" data-t="${esc(v[2])}">${esc(v[2])}</button><small style="display:block;color:var(--mute)">${esc(v[3])}</small></td><td>${v[1]==="A"?"①":v[1]==="B"?"②":"③"}</td><td>${fmt(v[4])}</td><td class="n">${v[5]}</td><td>${fmt(v[7])}</td><td class="n">${v[11]!=null?"$"+(+v[11]).toFixed(2):"–"}</td><td class="n">${v[12]!=null?"$"+(+v[12]).toFixed(2):"–"}</td><td>${v[8]?fmt(v[8]):"보유 중"}</td><td class="n">${pc(v[9])}</td><td class="n">${v[9]!=null?wonc(UNIT*v[9]/100):"–"}</td><td class="n">${pc(v[10])}</td></tr>`).join("")}</tbody></table></div>`:`<p style="color:var(--mute)">아직 조건(일정 30~60일 전)에 맞는 거래가 없어요.</p>`);
-const HV=(P.view||[]).filter(v=>v[0]==="ho"&&!v[8]);
-if(HV.length)h+=`<h3 style="font-size:17px;margin:26px 0 4px">보유형 이번 달 바구니 (${HV.length}곳 × 1,000만원)</h3><div style="overflow-x:auto"><table class="trk"><thead><tr><th>회사</th><th class="n">점수</th><th>매수일</th><th class="n">평단</th><th class="n">현재가</th><th class="n">수익률</th><th class="n">손익</th></tr></thead><tbody>${HV.slice().sort((a,b)=>b[5]-a[5]).map(v=>`<tr><td><button class="tk" data-t="${esc(v[2])}">${esc(v[2])}</button></td><td class="n">${v[5]}</td><td>${fmt(v[7])}</td><td class="n">${v[11]!=null?"$"+(+v[11]).toFixed(2):"–"}</td><td class="n">${v[12]!=null?"$"+(+v[12]).toFixed(2):"–"}</td><td class="n">${pc(v[9])}</td><td class="n">${v[9]!=null?wonc(UNIT*v[9]/100):"–"}</td></tr>`).join("")}</tbody></table></div>`;
+const MODELS=[["A","Bio A","기대감 단타","일정 1~2개월 전에 사서 결과 발표 전날 팔아요. 발표 직전 기대감만 노리고, 결과 위험은 피해요.","날짜가 정확한 일정만"],
+["B","Bio B","결과 승부","일정 1~2개월 전에 사서 결과를 보고 3일 뒤 팔아요. 좋은 결과의 폭등까지 노리지만, 나쁜 결과면 크게 잃어요.","모든 일정"],
+["C","Bio C","얼리 런업","일정 3~4개월 전에 일찍 사서 결과 발표 전날 팔아요. 2020~2026 FDA 결정 연구에서 가장 좋았던 방식이에요.","날짜가 정확한 일정만"]];
+const trust=()=>{const P=PAPER,el=$("trustbox");if(!P||!P.view){el.innerHTML=`<p>내일 아침부터 기록이 시작돼요.</p>`;return}
+const UNIT=1e7,usd=v=>v==null?"–":"$"+(+v).toFixed(2);
+const M=MODELS.map(([k,name,nick,desc,scope])=>{const V=(P.view||[]).filter(v=>v[0]==="ev"&&v[1]===k&&v[9]!=null);const n=V.length,inv=n*UNIT,val=V.reduce((a,v)=>a+UNIT*(1+v[9]/100),0),xv=V.reduce((a,v)=>a+UNIT*(1+(v[10]||0)/100),0);
+const open=V.filter(v=>!v[8]),closed=V.filter(v=>v[8]);const st=(P.stats||[]).find(g=>g.strat===k);return {k,name,nick,desc,scope,n,inv,val,xv,open,closed,st,ret:n?(val/inv-1)*100:null,xret:n?(xv/inv-1)*100:null}});
+let h=`<div class="mgrid">${M.map(m=>`<a class="mcard" href="#m-${m.k}"><div class="mn">${m.name}<small>${m.nick}</small></div><div class="mr">${m.ret==null?"–":pc(m.ret)}</div><div class="ms">XBI ${m.xret==null?"–":pc(m.xret)} · 보유 ${m.open.length} · 끝남 ${m.closed.length}</div></a>`).join("")}</div>
+<p class="note" style="margin-top:6px">기록 시작 ${esc(P.start)} · 마지막 갱신 ${esc(P.updated)} · 숫자는 모델 전체 종합 수익률이에요.</p>`;
+M.forEach(m=>{const tbl=(L,done)=>`<div style="overflow-x:auto"><table class="trk mt"><thead><tr><th>종목</th><th>일정</th><th class="n">점수</th><th>매수일</th><th class="n">평단</th><th class="n">${done?"매도가":"현재가"}</th><th class="n">수익률</th><th class="n">손익</th>${done?"<th>매도일</th>":""}</tr></thead><tbody>${L.map(v=>`<tr><td><button class="tk" data-t="${esc(v[2])}">${esc(v[2])}</button><small style="display:block;color:var(--mute)">${esc(v[3])}</small></td><td>${fmt(v[4])}<small style="display:block;color:var(--mute)">${dlab(v[4])}</small></td><td class="n">${v[5]}</td><td>${fmt(v[7])}</td><td class="n">${usd(v[11])}</td><td class="n">${usd(v[12])}</td><td class="n">${pc(v[9])}</td><td class="n">${wonc(UNIT*v[9]/100)}</td>${done?`<td>${fmt(v[8])}</td>`:""}</tr>`).join("")}</tbody></table></div>`;
+const bands=m.st?m.st.rows.filter(r=>r.band!=="전체"):[];
+h+=`<section class="model" id="m-${m.k}"><div class="mh"><h2>${m.name} <span>${m.nick}</span></h2><div class="mr">${m.ret==null?"–":pc(m.ret)}</div></div>
+<p>${m.desc} <span style="color:var(--mute)">(${m.scope})</span></p>
+<div class="pfg"><div class="pfc"><div class="l">평가금액</div><div class="v">${m.n?won(m.val):"–"}</div><div>원금 ${won(m.inv)} · 손익 ${m.n?wonc(m.val-m.inv):"–"}</div></div>
+<div class="pfc"><div class="l">같은 돈으로 XBI 샀다면</div><div class="v">${m.n?won(m.xv):"–"}</div><div>손익 ${m.n?wonc(m.xv-m.inv):"–"} · XBI보다 ${m.n?pc(m.ret-m.xret):"–"}</div></div></div>
+<h3>보유 종목 ${m.open.length}개</h3>${m.open.length?tbl(m.open.slice().sort((a,b)=>a[4].localeCompare(b[4])),false):`<p style="color:var(--mute)">지금 보유 중인 종목이 없어요. 조건에 맞는 일정이 생기면 자동으로 사요.</p>`}
+${m.closed.length?`<h3>끝난 거래 ${m.closed.length}건</h3>${tbl(m.closed.slice().reverse(),true)}`:""}
+${bands.length?`<details><summary>점수대별 성적 보기</summary><table class="trk"><thead><tr><th>점수대</th><th class="n">끝난 거래</th><th class="n">평균 수익</th><th class="n">XBI 대비</th><th class="n">이긴 비율</th><th class="n">진행 중</th></tr></thead><tbody>${bands.map(r=>{const c=r.closed,o=r.open;return `<tr><td>${r.band==="<60"?"60점 미만":r.band==="60-79"?"60~79점":"80점 이상"}</td><td class="n">${c?c.n:0}</td><td class="n">${c?pc(c.avg):"–"}</td><td class="n">${c?pc(c.excess):"–"}</td><td class="n">${c&&c.n?Math.round(c.win/c.n*100)+"%":"–"}</td><td class="n">${o?o.n:0}</td></tr>`}).join("")}</tbody></table></details>`:""}</section>`});
 el.innerHTML=h};trust();
 $("trustbox").addEventListener("click",e=>{const b=e.target.closest("button.tk");if(b)openD(b.dataset.t)});
-const TABS=["watch","map","screener","schedule","results","trust","guide","timing","styles"];
-const route=()=>{const h=location.hash.slice(1);const t=TABS.includes(h)?h:"map";document.querySelectorAll("[data-tab]").forEach(el=>{el.hidden=el.dataset.tab!==t});document.querySelectorAll(".navtabs a").forEach(a=>a.setAttribute("aria-current",(a.dataset.go===t||((t==="timing"||t==="styles")&&a.dataset.go==="guide"))?"page":"false"));document.querySelectorAll(".gsub a").forEach(a=>a.setAttribute("aria-current",a.dataset.sub===t?"page":"false"));window.scrollTo(0,0)};
+const TABS=["watch","map","screener","schedule","results","trust","guide","timing"];
+const route=()=>{const h=location.hash.slice(1);const t=TABS.includes(h)?h:"map";document.querySelectorAll("[data-tab]").forEach(el=>{el.hidden=el.dataset.tab!==t});document.querySelectorAll(".navtabs a").forEach(a=>a.setAttribute("aria-current",(a.dataset.go===t||(t==="timing"&&a.dataset.go==="guide"))?"page":"false"));document.querySelectorAll(".gsub a").forEach(a=>a.setAttribute("aria-current",a.dataset.sub===t?"page":"false"));window.scrollTo(0,0)};
 addEventListener("hashchange",route);route();
 }
 </script>
