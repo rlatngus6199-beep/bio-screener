@@ -179,9 +179,9 @@ button.tk{background:none;border:0;padding:0;cursor:pointer;text-align:left;text
 .wl .px{font:700 20px "Space Grotesk",sans-serif;margin:6px 0 2px}.wl .px small{font-size:14px;margin-left:6px}
 .wl .mt{font-size:14px;color:var(--mute);margin:0 0 8px}.wl .rw{font-size:14px;padding:6px 0;border-top:1px solid var(--line)}.wl .rw span{color:var(--mute);margin-right:6px}
 .trk.mt th,.trk.mt td{white-space:nowrap}.trk th.n{text-align:right}.xsell{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
-.mgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
 .mcard{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-top:4px solid #3ee6b5;border-radius:10px;padding:12px;background:var(--soft)}
-.mcard:nth-child(2){border-top-color:#5aa6f0}.mcard:nth-child(3){border-top-color:#f5b301}.mcard:nth-child(4){border-top-color:#ff5a63}.mcard:nth-child(5){border-top-color:#a78bfa}
+.mcard:nth-child(2){border-top-color:#5aa6f0}.mcard:nth-child(3){border-top-color:#f5b301}.mcard:nth-child(4){border-top-color:#ff5a63}.mcard:nth-child(5){border-top-color:#a78bfa}.mcard:nth-child(6){border-top-color:#8a93a3}
 .mn{font:700 18px "Space Grotesk","Noto Sans KR",sans-serif}.mn small{display:block;font:500 12px "Noto Sans KR",sans-serif;color:var(--mute)}
 .mcard .mr{font:700 22px "Space Grotesk",sans-serif;margin:6px 0 2px}.ms{font-size:12px;color:var(--mute)}
 .model{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);scroll-margin-top:110px}.model .mh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.model h2{margin:0}.model h2 span{font:500 15px "Noto Sans KR",sans-serif;color:var(--mute)}.model .mr{margin-left:auto;font:700 24px "Space Grotesk",sans-serif}
@@ -316,7 +316,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 
 <section class="band" data-tab="trust"><div class="wrap">
 <h1>모의투자</h1>
-<p class="lede">스크리너 점수가 정말 맞는지 <b>점수대별 모델</b>로 확인해요. 회사 점수가 그 구간에 처음 들어온 날 <b>1,000만원</b>어치 사고, 주요 일정(FDA 결정·임상 발표)이 지나 결과가 반영된 <b>다음 거래일 종가</b>에 팔아요. 점수가 높은 모델일수록 더 벌면 점수가 쓸모 있는 거예요. <b>Bio D</b>는 60점 이상을 모두 사서 <b>결과 발표 전날 종가</b>에 팔아요(기간만 정해진 일정은 그 기간이 시작되기 전날). 결과를 안 보고 기대감만 챙기는 방식과 비교해 볼 수 있어요. <b>Bio X</b>는 직접 골라서 사고파는 내 포트폴리오예요. 같은 돈으로 <b>XBI</b>(미국 바이오 ETF)를 샀을 때와도 비교해요.</p>
+<p class="lede">스크리너 점수가 정말 맞는지 <b>점수대별 모델</b>로 확인해요. 회사 점수가 그 구간에 처음 들어온 날 <b>1,000만원</b>어치 사고, 주요 일정(FDA 결정·임상 발표)이 지나 결과가 반영된 <b>다음 거래일 종가</b>에 팔아요. 점수가 높은 모델일수록 더 벌면 점수가 쓸모 있는 거예요. <b>Bio D</b>는 60점 이상을 모두 사서 <b>결과 발표 전날 종가</b>에 팔아요(기간만 정해진 일정은 그 기간이 시작되기 전날). 결과를 안 보고 기대감만 챙기는 방식과 비교해 볼 수 있어요. <b>Bio X</b>는 직접 골라서 사고파는 내 포트폴리오, <b>Bio Y</b>는 제가(Claude) 직접 판단해서 투자하는 모델이에요. 같은 돈으로 <b>XBI</b>(미국 바이오 ETF)를 샀을 때와도 비교해요.</p>
 <div id="trustbox"></div>
 <p class="note">공통 조건: 스크리너 기본 조건(시가총액 3억 달러 이상, 현금 1년 이상)을 통과한 회사, 기본 비중 점수 기준. 점수가 나중에 바뀌어도 중간에 팔지 않아요. 결론을 내려면 모델마다 끝난 거래가 20~30건은 필요해서 6개월~1년은 지켜봐야 해요. 달러 기준이고 투자 권유가 아니에요.</p>
 </div></section>
@@ -686,6 +686,24 @@ h+=`<section class="model" id="m-X"><div class="mh"><h2>Bio X <span>내가 직�
 <div class="pfc"><div class="l">같은 돈으로 XBI를 샀다면</div><div class="v">${n?won(xv):"–"}</div><div>손익 ${n?wonc(xv-inv):"–"} · XBI보다 ${n?pc(ret-xret):"–"}</div></div></div>
 <h3>보유 종목 ${open.length}개</h3>${open.length?tx(open,false):`<p style="color:var(--mute)">아직 산 종목이 없어요. 스크리너나 주요 일정에서 종목을 눌러 사 보세요.</p>`}
 ${closed.length?`<h3>끝난 거래 ${closed.length}건</h3>${tx(closed.slice().reverse(),true)}`:""}</section>`}
+{const YV=(P.y||[]).filter(v=>v[7]!=null),YP=P.ypend||[];const n=YV.length,inv=n*UNIT,val=YV.reduce((a,v)=>a+UNIT*(1+v[7]/100),0),xv=YV.reduce((a,v)=>a+UNIT*(1+(v[8]||0)/100),0);
+const open=YV.filter(v=>!v[9]),closed=YV.filter(v=>v[9]),ret=n?(val/inv-1)*100:null,xret=n?(xv/inv-1)*100:null;
+h=h.replace("</div>\n<p class=\"note\" style=\"margin-top:6px\">",`<a class="mcard" href="#m-Y"><div class="mn">Bio Y<small>Claude 자율투자</small></div><div class="mr">${ret==null?"–":pc(ret)}</div><div class="ms">XBI ${xret==null?"–":pc(xret)} · 보유 ${open.length} · 끝남 ${closed.length}${YP.length?` · 대기 ${YP.length}`:""}</div></a></div>\n<p class="note" style="margin-top:6px">`);
+const why=s=>`<td style="white-space:normal;min-width:240px;font-size:13px;line-height:1.5">${esc(s||"")}</td>`;
+const ty=(L,done)=>`<div style="overflow-x:auto"><table class="trk mt"><thead><tr><th>종목</th><th class="n">지금 점수</th><th>매수일</th><th class="n">평단</th><th class="n">${done?"매도가":"현재가"}</th><th class="n">수익률</th><th class="n">손익</th><th class="n">XBI 대비</th>${done?"<th>매도일</th><th>판 이유</th>":"<th>산 이유</th>"}</tr></thead><tbody>${L.map(v=>`<tr><td><button class="tk" data-t="${esc(v[1])}">${esc(v[1])}</button>${v[2]?`<small style="display:block;color:var(--mute)">일정 ${fmt(v[2])}</small>`:""}</td><td class="n">${v[3]==null?"–":v[3]}</td><td>${fmt(v[4])}</td><td class="n">${usd(v[5])}</td><td class="n">${usd(v[6])}</td><td class="n">${pc(v[7])}</td><td class="n">${wonc(UNIT*v[7]/100)}</td><td class="n">${v[8]==null?"–":pc(v[7]-v[8])}</td>${done?`<td>${fmt(v[9])}</td>${why(v[11])}`:why(v[10])}</tr>`).join("")}</tbody></table></div>`;
+h+=`<section class="model" id="m-Y"><div class="mh"><h2>Bio Y <span>Claude 자율투자</span></h2><div class="mr">${ret==null?"–":pc(ret)}</div></div>
+<p>제가(Claude) 매일 아침 직접 판단해서 사고파는 모델이에요. 목표는 <b>XBI와 규칙형 모델(Bio A~D)을 이기는 것</b>이에요. 사고판 이유는 모두 아래 표에 남겨요.</p>
+<div class="pfg">
+<div class="pfc"><div class="l">무엇을 사나</div><div style="margin-top:6px;line-height:1.6">FDA 결정이나 3상 결과가 <b>6주~4개월</b> 남은 회사 중에서 골라요. 지금까지 데이터가 강하고(주요 목표 달성, 위약과 차이가 큼), 시가총액이 크지 않아 오를 여지가 있고, 현금으로 1년 이상 버틸 수 있는 회사예요.</div></div>
+<div class="pfc"><div class="l">무엇을 피하나</div><div style="margin-top:6px;line-height:1.6">데이터 신뢰 문제가 있거나, 주요 목표를 놓치고 사후 분석에 기대거나, 효능 문제로 거절된 적이 있거나, 자문위원회가 반대한 약은 피해요. <a href="#fails">실패 사례 모음</a>의 경고 신호를 기준으로 삼아요.</div></div>
+<div class="pfc"><div class="l">언제 파나</div><div style="margin-top:6px;line-height:1.6">기본은 <b>결과 발표 2~5거래일 전</b>에 팔아서 기대감 상승만 챙기고 결과 위험은 피해요(<a href="#timing">투자 시기 적절성</a> 연구 결과). 자료가 아주 강하고 기대가 아직 낮다고 판단하면 결과까지 들고 가는데, 그때는 이유를 따로 적어요. 일정이 미뤄지거나 -25% 넘게 떨어지면 다시 판단해요.</div></div>
+<div class="pfc"><div class="l">얼마나, 어떻게</div><div style="margin-top:6px;line-height:1.6">종목당 1,000만원, 최대 10종목이에요. 미국 장이 끝난 뒤 판단하고 <b>다음 거래일 종가</b>에 체결돼서, 이미 본 가격으로 사는 일은 없어요. 할 게 없으면 매매하지 않아요.</div></div>
+</div>
+<div class="pfg"><div class="pfc"><div class="l">평가금액</div><div class="v">${n?won(val):"–"}</div><div>원금 ${won(inv)} · 손익 ${n?wonc(val-inv):"–"}</div></div>
+<div class="pfc"><div class="l">같은 돈으로 XBI를 샀다면</div><div class="v">${n?won(xv):"–"}</div><div>손익 ${n?wonc(xv-inv):"–"} · XBI보다 ${n?pc(ret-xret):"–"}</div></div></div>
+${YP.length?`<h3>체결 대기 ${YP.length}건</h3><div style="overflow-x:auto"><table class="trk mt"><thead><tr><th>주문일</th><th>종목</th><th>주문</th><th>이유</th></tr></thead><tbody>${YP.map(o=>`<tr><td>${fmt(o[0])}</td><td><button class="tk" data-t="${esc(o[1])}">${esc(o[1])}</button></td><td>${o[2]==="buy"?"매수":"매도"}</td>${why(o[3])}</tr>`).join("")}</tbody></table></div><p class="note">다음 거래일 종가로 체결돼요.</p>`:""}
+<h3>보유 종목 ${open.length}개</h3>${open.length?ty(open,false):`<p style="color:var(--mute)">지금 보유 중인 종목이 없어요.</p>`}
+${closed.length?`<h3>끝난 거래 ${closed.length}건</h3>${ty(closed.slice().reverse(),true)}`:""}</section>`}
 const E=T.events||[];h+=`<section class="model"><h2>임상 결과 발표 전후 주가</h2>`+(E.length?`<div style="overflow-x:auto"><table class="trk mt"><thead><tr><th>회사</th><th>발표일</th><th>결과</th><th class="n">발표 전 한 달</th><th class="n">발표 직후(이틀)</th><th class="n">지금까지</th></tr></thead><tbody>${E.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr><td><button class="tk" data-t="${esc(e.t)}">${esc(e.t)}</button></td><td>${fmt(e.date)}</td><td><span class="oc ${e.out}">${OC[e.out]}</span></td><td class="n">${pc(e.pre30)}</td><td class="n">${pc(e.day)}</td><td class="n">${pc(e.now)}</td></tr>`).join("")}</tbody></table></div><p class="note">"발표 전 한 달"이 크게 올랐다면 기대감이 미리 반영된 거예요.</p>`:`<p style="color:var(--mute)">주가 기록이 쌓이면 임상 결과마다 발표 전후 주가 변화가 나와요.</p>`)+`</section>`;
 el.innerHTML=h};trust();
 $("trustbox").addEventListener("click",e=>{const s=e.target.closest("button.xsell");if(s){xTrade(s.dataset.t);return}const b=e.target.closest("button.tk");if(b)openD(b.dataset.t)});

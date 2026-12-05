@@ -114,6 +114,40 @@ def paper(ev, pr, xnow, today):
 
 
 
+
+def paper_y(pr, xnow, today, cur_ev):
+    """Bio Y: Claude's own discretionary trades. The daily Claude task appends orders to data/paper_y.json
+    after the US close; they fill at the NEXT US close (the next run of this script), so no peeking."""
+    st = load(D("paper_y.json"), {"start": today.isoformat(), "orders": [], "trades": []})
+    ds = today.isoformat()
+    fresh = 1 <= today.weekday() <= 5  # KST Tue-Sat runs see a new US close (Mon-Fri); weekend runs repeat Friday's
+    for o in st["orders"]:
+        if o.get("done") or o["d"] >= ds or not fresh: continue
+        cur = (pr.get(o["t"]) or [None])[0]
+        if not cur: continue
+        op = [t for t in st["trades"] if t["t"] == o["t"] and not t["out"]]
+        if o["side"] == "buy" and not op and sum(1 for t in st["trades"] if not t["out"]) < 10:
+            st["trades"].append({"t": o["t"], "in": ds, "p0": cur, "x0": xnow, "why": o.get("why", ""), "out": None})
+            o["done"] = ds
+        elif o["side"] == "sell" and op:
+            op[0].update(out=ds, p1=cur, x1=xnow, why_out=o.get("why", ""))
+            o["done"] = ds
+        else:
+            o["done"] = "skip"
+    st["updated"] = ds
+    json.dump(st, open(D("paper_y.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+    def ret(a, b): return None if not a or not b else round((b / a - 1) * 100, 2)
+    view = []
+    for tr in st["trades"]:
+        cur = tr.get("p1") if tr["out"] else (pr.get(tr["t"]) or [None])[0]
+        x1 = tr.get("x1") if tr["out"] else xnow
+        e = cur_ev.get(tr["t"], ["", None])
+        view.append(["Y", tr["t"], e[0], e[1], tr["in"], tr["p0"], cur, ret(tr["p0"], cur), ret(tr["x0"], x1), tr["out"], tr.get("why", ""), tr.get("why_out", "")])
+    pend = [[o["d"], o["t"], o["side"], o.get("why", "")] for o in st["orders"] if not o.get("done")]
+    return view, pend, st["start"]
+
+
 def band(sc):
     return "80+" if sc >= 80 else "60-79" if sc >= 60 else "<60"
 
@@ -206,6 +240,7 @@ def main():
                        "now": round(ret(c[b], c[-1]), 1)})
     pp = paper(ev, pr, xnow, today)
     pp["xbi"] = xnow  # for Bio X (the visitor's own trades, kept in their browser)
+    pp["y"], pp["ypend"], pp["ystart"] = paper_y(pr, xnow, today, {x[0]: [x[1], x[2]] for x in ev})
     json.dump({"updated": ds, "start": dates[0], "days": len(dates), "groups": groups, "cands": cands, "events": events, "paper": pp},
               open(D("track.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"track: {len(dates)} snapshots, {len(cands)} candidates, {len(events)} events")
