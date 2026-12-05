@@ -530,3 +530,8 @@ CPHI|China Pharma Holdings|27.31M|x
 SHPH|Shuttle Pharmaceuticals|24.04M|o
 AYTU|Aytu BioPharma|20.97M|x
 TXMD|TherapeuticsMD|20.83M|x
+ASPE|Aspen Neuroscience Inc.|378.0M|x
+BBTX|Bambusa Therapeutics Inc. Common stock|797.2M|x
+QGEN|Qiagen N.V. Common Shares|10.12B|x
+WWB|Windward Bio Group AG Common Shares|1.91B|x
+ZOAR|Zoar Limited|498.5M|x

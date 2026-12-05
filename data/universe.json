@@ -1,0 +1,42 @@
+{
+ "missing": {
+  "TECH": 1,
+  "ACHV": 1,
+  "RLYB": 1,
+  "IBO": 1,
+  "INDV": 1,
+  "PCRX": 1
+ },
+ "log": [
+  [
+   "2026-12-05",
+   "add",
+   "ASPE",
+   "Aspen Neuroscience Inc."
+  ],
+  [
+   "2026-12-05",
+   "add",
+   "BBTX",
+   "Bambusa Therapeutics Inc. Common stock"
+  ],
+  [
+   "2026-12-05",
+   "add",
+   "QGEN",
+   "Qiagen N.V. Common Shares"
+  ],
+  [
+   "2026-12-05",
+   "add",
+   "WWB",
+   "Windward Bio Group AG Common Shares"
+  ],
+  [
+   "2026-12-05",
+   "add",
+   "ZOAR",
+   "Zoar Limited"
+  ]
+ ]
+}
