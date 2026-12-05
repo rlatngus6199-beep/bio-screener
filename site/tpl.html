@@ -180,7 +180,8 @@ button.tk{background:none;border:0;padding:0;cursor:pointer;text-align:left;text
 .wl .mt{font-size:14px;color:var(--mute);margin:0 0 8px}.wl .rw{font-size:14px;padding:6px 0;border-top:1px solid var(--line)}.wl .rw span{color:var(--mute);margin-right:6px}
 .pfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:12px}.pfc{padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:14px}.pfc .l{font-size:13px;color:var(--mute)}.pfc .v{font:700 22px "Space Grotesk","Noto Sans KR",sans-serif;margin:4px 0}
 #trustbox .trk th,#trustbox .trk td{white-space:nowrap}
-.gsub .chip{display:inline-flex;align-items:center;text-decoration:none}.gsub .chip[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cmp{table-layout:fixed}.cmp td{vertical-align:top;line-height:1.55;word-break:keep-all}.cmp th:first-child,.cmp td:first-child{width:24%}
+.gsub{flex-wrap:wrap}.gsub .chip{display:inline-flex;align-items:center;text-decoration:none}.gsub .chip[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .trk{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 18px}.trk th{font-weight:500;color:var(--mute);text-align:left;padding:6px;border-bottom:2px solid var(--ink)}.trk td{padding:6px;border-bottom:1px solid var(--line)}.trk td.n{text-align:right;font-family:"Space Grotesk",sans-serif}
 .dw.on{display:block}
 .dw .bg{position:absolute;inset:0;background:rgba(10,12,16,.45)}
@@ -316,13 +317,51 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 <p class="note">믿을 만한 숫자가 되려면 끝난 거래가 점수대마다 최소 20~30건은 필요해요. 단타형은 한 달에 몇 건씩만 생겨서 6개월~1년은 지켜봐야 해요. 투자 권유가 아니에요.</p>
 </div></section>
 
+<section class="band" data-tab="styles"><div class="wrap">
+<div class="tabs gsub" role="tablist" style="margin-bottom:18px"><a class="chip" href="#guide" data-sub="guide">1. 신약 개발 가이드</a><a class="chip" href="#timing" data-sub="timing">2. 투자 시기 적절성</a><a class="chip" href="#styles" data-sub="styles">3. 단타형 vs 보유형</a></div>
+<h1>단타형 vs 보유형</h1>
+<p class="lede">이 사이트의 스크리너는 두 가지 방식으로 점수를 매겨요. <b>무엇을 노리는지</b>가 달라서 고르는 회사도, 보는 점수도, 사고파는 때도 달라요.</p>
+<div style="overflow-x:auto;margin-top:18px"><table class="trk cmp"><thead><tr><th></th><th>단타형</th><th>보유형</th></tr></thead><tbody>
+<tr><td><b>한 줄 요약</b></td><td>큰 일정(FDA 결정·임상 발표) 하나를 노려요</td><td>좋은 회사를 골라 꾸준한 성장을 노려요</td></tr>
+<tr><td><b>보유 기간</b></td><td>몇 주~3개월 정도</td><td>6개월~2년</td></tr>
+<tr><td><b>주가를 움직이는 것</b></td><td>일정 전 기대감(런업)과 결과 발표</td><td>매출 증가, 파이프라인 진전, 인수 가능성</td></tr>
+<tr><td><b>어떤 회사</b></td><td>날짜가 잡힌 큰 일정이 있는 회사. 작은 회사일수록 크게 움직여요</td><td>이미 약을 팔거나 현금이 많은 중대형 회사</td></tr>
+<tr><td><b>점수에 보는 것</b></td><td>일정 임박도 30% · 이전 임상 데이터 25% · 승인 신호 20% · 상승 여지 15% · 현금 10%</td><td>현금 여력 25% · 매출 성장 20% · 파이프라인 15% · 외부 검증 15% · 인수 매력 15% · 희석 위험 10%</td></tr>
+<tr><td><b>위험</b></td><td>결과가 나쁘면 하루에 -50% 이상도 가능해요</td><td>하루 충격은 작지만, 바이오 업종 전체가 빠지면 같이 빠져요</td></tr>
+<tr><td><b>언제 사고팔까</b></td><td>연구 결과로는 결정 약 3개월 전 매수, 결정 전날 매도가 가장 좋았어요</td><td>사 두고 분기 실적 때마다 점검해요. 이유가 사라지면 팔아요</td></tr>
+<tr><td><b>얼마나 넣을까</b></td><td>잃어도 괜찮은 작은 금액. 여러 종목에 나눠서</td><td>투자금의 중심. 그래도 5~10곳에 나눠서</td></tr>
+<tr><td><b>잘 맞는 사람</b></td><td>일정을 챙겨 보고, 정해진 날 기계적으로 팔 수 있는 사람</td><td>매일 볼 시간은 없지만 길게 기다릴 수 있는 사람</td></tr>
+</tbody></table></div>
+
+<div class="gcols" style="margin-top:22px">
+<div><h3 style="font-size:17px;margin:0 0 6px">단타형 예시</h3><ul class="tips">
+<li>12월 초, "주요 일정"에서 3월 FDA 결정이 잡힌 회사를 찾아요.</li>
+<li>스크리너 단타형 점수가 높고, 현금이 1년 이상 있으면 후보예요.</li>
+<li>12월에 사서 기대감으로 오르는 동안 들고 있다가, <b>결정 2~3일 전에 팔아요</b>.</li>
+<li>결과까지 보고 싶다면 일부만 남겨요.</li></ul></div>
+<div><h3 style="font-size:17px;margin:0 0 6px">보유형 예시</h3><ul class="tips">
+<li>약을 팔아 매출이 늘고, 2·3상 후보가 여럿 있는 회사를 골라요.</li>
+<li>스크리너 보유형 점수 상위 몇 곳에 나눠 사요.</li>
+<li>분기 실적 때 매출과 파이프라인을 점검해요(사이트가 분기마다 점수를 다시 매겨요).</li>
+<li>주가가 한두 번 흔들려도 회사의 이유가 그대로면 기다려요.</li></ul></div>
+</div>
+
+<h2 style="margin-top:32px">모의투자에서는 이렇게 기록해요</h2>
+<ul class="tips">
+<li><b>단타형</b>: 일정이 다가오면 자동으로 가상 매수해요. ① 1~2개월 전 매수·전날 매도, ② 1~2개월 전 매수·결과까지 보유, ③ 3~4개월 전 매수·전날 매도, 세 방식을 동시에 비교해요.</li>
+<li><b>보유형</b>: 매달 첫날 보유형 후보를 모두 가상 매수하고 다음 달 첫날 팔아요. 상위 5곳 성적도 따로 봐요.</li>
+<li>둘 다 거래마다 1,000만원씩 넣은 걸로 계산하고, 같은 돈으로 XBI를 샀을 때와 비교해요. <a href="#trust" style="color:var(--blue)">모의투자 탭 보기</a></li>
+</ul>
+<p class="note">두 방식을 섞어도 돼요. 예를 들어 투자금 대부분은 보유형으로, 일부만 단타형으로 운용하는 식이에요. 투자 권유가 아니에요.</p>
+</div></section>
+
 <section class="band" data-tab="timing"><div class="wrap">
-<div class="tabs gsub" role="tablist" style="margin-bottom:18px"><a class="chip" href="#guide" data-sub="guide">1. 신약 개발 가이드</a><a class="chip" href="#timing" data-sub="timing">2. 투자 시기 적절성</a></div>
+<div class="tabs gsub" role="tablist" style="margin-bottom:18px"><a class="chip" href="#guide" data-sub="guide">1. 신약 개발 가이드</a><a class="chip" href="#timing" data-sub="timing">2. 투자 시기 적절성</a><a class="chip" href="#styles" data-sub="styles">3. 단타형 vs 보유형</a></div>
 <div id="timingbox">__TIMING__</div>
 </div></section>
 
 <section class="band guide" data-tab="guide"><div class="wrap">
-<div class="tabs gsub" role="tablist" style="margin-bottom:18px"><a class="chip" href="#guide" data-sub="guide">1. 신약 개발 가이드</a><a class="chip" href="#timing" data-sub="timing">2. 투자 시기 적절성</a></div>
+<div class="tabs gsub" role="tablist" style="margin-bottom:18px"><a class="chip" href="#guide" data-sub="guide">1. 신약 개발 가이드</a><a class="chip" href="#timing" data-sub="timing">2. 투자 시기 적절성</a><a class="chip" href="#styles" data-sub="styles">3. 단타형 vs 보유형</a></div>
 <h1>신약 개발, 한눈에 보기</h1>
 <p class="lede">새 약 하나가 약국에 나오기까지 보통 10년 넘게 걸리고, 1상에 들어간 약 100개 중 <b>약 8개</b>만 FDA 승인을 받아요. 단계를 하나 넘을 때마다 회사 가치가 크게 바뀌기 때문에 바이오 주가는 이 단계 소식에 크게 움직여요.</p>
 
@@ -581,8 +620,8 @@ const HV=(P.view||[]).filter(v=>v[0]==="ho"&&!v[8]);
 if(HV.length)h+=`<h3 style="font-size:17px;margin:26px 0 4px">보유형 이번 달 바구니 (${HV.length}곳 × 1,000만원)</h3><div style="overflow-x:auto"><table class="trk"><thead><tr><th>회사</th><th class="n">점수</th><th>매수일</th><th class="n">평단</th><th class="n">현재가</th><th class="n">수익률</th><th class="n">손익</th></tr></thead><tbody>${HV.slice().sort((a,b)=>b[5]-a[5]).map(v=>`<tr><td><button class="tk" data-t="${esc(v[2])}">${esc(v[2])}</button></td><td class="n">${v[5]}</td><td>${fmt(v[7])}</td><td class="n">${v[11]!=null?"$"+(+v[11]).toFixed(2):"–"}</td><td class="n">${v[12]!=null?"$"+(+v[12]).toFixed(2):"–"}</td><td class="n">${pc(v[9])}</td><td class="n">${v[9]!=null?wonc(UNIT*v[9]/100):"–"}</td></tr>`).join("")}</tbody></table></div>`;
 el.innerHTML=h};trust();
 $("trustbox").addEventListener("click",e=>{const b=e.target.closest("button.tk");if(b)openD(b.dataset.t)});
-const TABS=["watch","map","screener","schedule","results","trust","guide","timing"];
-const route=()=>{const h=location.hash.slice(1);const t=TABS.includes(h)?h:"map";document.querySelectorAll("[data-tab]").forEach(el=>{el.hidden=el.dataset.tab!==t});document.querySelectorAll(".navtabs a").forEach(a=>a.setAttribute("aria-current",(a.dataset.go===t||(t==="timing"&&a.dataset.go==="guide"))?"page":"false"));document.querySelectorAll(".gsub a").forEach(a=>a.setAttribute("aria-current",a.dataset.sub===t?"page":"false"));window.scrollTo(0,0)};
+const TABS=["watch","map","screener","schedule","results","trust","guide","timing","styles"];
+const route=()=>{const h=location.hash.slice(1);const t=TABS.includes(h)?h:"map";document.querySelectorAll("[data-tab]").forEach(el=>{el.hidden=el.dataset.tab!==t});document.querySelectorAll(".navtabs a").forEach(a=>a.setAttribute("aria-current",(a.dataset.go===t||((t==="timing"||t==="styles")&&a.dataset.go==="guide"))?"page":"false"));document.querySelectorAll(".gsub a").forEach(a=>a.setAttribute("aria-current",a.dataset.sub===t?"page":"false"));window.scrollTo(0,0)};
 addEventListener("hashchange",route);route();
 }
 </script>
