@@ -33376,6 +33376,28 @@
     "via": "sponsor"
    }
   ],
+  "QGEN": [
+   {
+    "nct": "NCT06680830",
+    "title": "A Phase 2 Study and Open-Label Extension of NEU-411 in Companion Diagnostic-Positive Participants With Early Parkinson's Disease",
+    "type": "p2",
+    "status": "RECRUITING",
+    "primary_completion": "2027-12",
+    "estimated": true,
+    "conditions": [
+     "Parkinson Disease",
+     "Parkinson",
+     "Idiopathic Parkinson Disease"
+    ],
+    "drugs": [
+     "NEU-411",
+     "Placebo"
+    ],
+    "enrollment": 150,
+    "sponsor": "Neuron23 Inc.",
+    "via": "sponsor"
+   }
+  ],
   "SYRE": [
    {
     "nct": "NCT06672718",
@@ -41165,6 +41187,26 @@
     "via": "sponsor"
    }
   ],
+  "WWB": [
+   {
+    "nct": "NCT07646587",
+    "title": "A Study of WIN378 in Participants With Moderate to Severe COPD (Sirius)",
+    "type": "p2",
+    "status": "RECRUITING",
+    "primary_completion": "2027-12-17",
+    "estimated": true,
+    "conditions": [
+     "COPD (Chronic Obstructive Pulmonary Disease)"
+    ],
+    "drugs": [
+     "WIN378",
+     "Placebo"
+    ],
+    "enrollment": 105,
+    "sponsor": "Windward Bio",
+    "via": "sponsor"
+   }
+  ],
   "RARE": [
    {
     "nct": "NCT06636071",
@@ -44438,6 +44480,116 @@
     ],
     "enrollment": 54,
     "sponsor": "Nuvectis Pharma, Inc.",
+    "via": "sponsor"
+   }
+  ],
+  "BBTX": [
+   {
+    "nct": "NCT07288554",
+    "title": "A Study of BBT002 in Healthy Volunteers (HVs) and in Patients With Chronic Obstructive Pulmonary Disease (COPD)",
+    "type": "p1",
+    "status": "RECRUITING",
+    "primary_completion": "2026-12-31",
+    "estimated": true,
+    "conditions": [
+     "Chronic Obstructive Pulmonary Disease (COPD)"
+    ],
+    "drugs": [
+     "BBT002",
+     "Placebo"
+    ],
+    "enrollment": 68,
+    "sponsor": "Bambusa Therapeutics",
+    "via": "sponsor"
+   },
+   {
+    "nct": "NCT06944925",
+    "title": "A Study of BBT002 in Healthy Volunteers (HVs) and in Adult Patients With Chronic Obstructive Pulmonary Disease (COPD) or Chronic Rhiosininusitis With Nasal Polyps (CRSwNP)",
+    "type": "p1",
+    "status": "RECRUITING",
+    "primary_completion": "2027-01-31",
+    "estimated": true,
+    "conditions": [
+     "Chronic Obstructive Pulmonary Disease"
+    ],
+    "drugs": [
+     "BBT002",
+     "Placebo"
+    ],
+    "enrollment": 286,
+    "sponsor": "Bambusa Therapeutics",
+    "via": "sponsor"
+   },
+   {
+    "nct": "NCT06808477",
+    "title": "A Study of BBT001 in Healthy Volunteers (HVs) and in Adult Patients With Atopic Dermatitis (AD)",
+    "type": "p1",
+    "status": "RECRUITING",
+    "primary_completion": "2027-02-28",
+    "estimated": true,
+    "conditions": [
+     "Atopic Dermatitis"
+    ],
+    "drugs": [
+     "BBT001",
+     "Placebo"
+    ],
+    "enrollment": 237,
+    "sponsor": "Bambusa Therapeutics",
+    "via": "sponsor"
+   },
+   {
+    "nct": "NCT07239947",
+    "title": "A Study of BBT001 in Healthy Volunteers (HVs) and in Adult Patients With Moderate to Severe Atopic Dermatitis (AD)",
+    "type": "p1",
+    "status": "RECRUITING",
+    "primary_completion": "2027-12-31",
+    "estimated": true,
+    "conditions": [
+     "Atopic Dermatitis"
+    ],
+    "drugs": [
+     "BBT001",
+     "Placebo"
+    ],
+    "enrollment": 99,
+    "sponsor": "Bambusa Therapeutics",
+    "via": "sponsor"
+   },
+   {
+    "nct": "NCT07436949",
+    "title": "A Study of BBT002 in Healthy Volunteers (HVs) and in Patients With Chronic Rhinosinusitis With Nasal Polyps (CRSwNP) With or Without Comorbid Asthma",
+    "type": "p2",
+    "status": "RECRUITING",
+    "primary_completion": "2027-12-31",
+    "estimated": true,
+    "conditions": [
+     "Chronic Rhinosinusitis With Nasal Polyps (CRSwNP)"
+    ],
+    "drugs": [
+     "BBT002",
+     "Placebo"
+    ],
+    "enrollment": 64,
+    "sponsor": "Bambusa Therapeutics",
+    "via": "sponsor"
+   },
+   {
+    "nct": "NCT07717905",
+    "title": "A Study to Evaluate the Safety, Tolerability, Pharmacokinetics, Immunogenicity, Pharmacodynamics and Clinical Activity of BBT001 Following Intravenous Administration in Participants With Chronic Spontaneous Urticaria (CSU)",
+    "type": "p2",
+    "status": "RECRUITING",
+    "primary_completion": "2027-12-31",
+    "estimated": true,
+    "conditions": [
+     "Chronic Spontaneous Urticaria"
+    ],
+    "drugs": [
+     "BBT001",
+     "Placebo"
+    ],
+    "enrollment": 48,
+    "sponsor": "Bambusa Therapeutics",
     "via": "sponsor"
    }
   ],
