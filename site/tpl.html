@@ -178,15 +178,7 @@ button.tk{background:none;border:0;padding:0;cursor:pointer;text-align:left;text
 .wl .rm{margin-left:auto;background:none;border:1px solid var(--line);color:var(--mute);border-radius:14px;min-height:30px;padding:0 10px;cursor:pointer;font-size:13px}
 .wl .px{font:700 20px "Space Grotesk",sans-serif;margin:6px 0 2px}.wl .px small{font-size:14px;margin-left:6px}
 .wl .mt{font-size:14px;color:var(--mute);margin:0 0 8px}.wl .rw{font-size:14px;padding:6px 0;border-top:1px solid var(--line)}.wl .rw span{color:var(--mute);margin-right:6px}
-.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
-.mcard{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-top:4px solid #3ee6b5;border-radius:10px;padding:12px;background:var(--soft)}
-.mcard:nth-child(2){border-top-color:#5aa6f0}.mcard:nth-child(3){border-top-color:#f5b301}.mcard:nth-child(4){border-top-color:#ff5a63}
-.mn{font:700 18px "Space Grotesk",sans-serif}.mn small{display:block;font:500 12px "Noto Sans KR",sans-serif;color:var(--mute)}
-.mcard .mr{font:700 22px "Space Grotesk",sans-serif;margin:6px 0 2px}.ms{font-size:12px;color:var(--mute)}
-.model{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);scroll-margin-top:110px}.model .mh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.model h2{margin:0}.model h2 span{font:500 15px "Noto Sans KR",sans-serif;color:var(--mute)}.model .mr{margin-left:auto;font:700 24px "Space Grotesk",sans-serif}
-.model h3{font-size:16px;margin:18px 0 4px}.model details{margin-top:14px;font-size:14px}.model summary{cursor:pointer;color:var(--mute)}
-.trk.mt th,.trk.mt td{white-space:nowrap}
-@media(max-width:520px){.mgrid{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.mcard{padding:10px 8px}.mcard .mr{font-size:18px}}
+.trk.mt th,.trk.mt td{white-space:nowrap}.trk th.n{text-align:right}
 .pfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:12px}.pfc{padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:14px}.pfc .l{font-size:13px;color:var(--mute)}.pfc .v{font:700 22px "Space Grotesk","Noto Sans KR",sans-serif;margin:4px 0}
 #trustbox .trk th,#trustbox .trk td{white-space:nowrap}
 .cmp{table-layout:fixed}.cmp td{vertical-align:top;line-height:1.55;word-break:keep-all}.cmp th:first-child,.cmp td:first-child{width:24%}
@@ -248,7 +240,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 </style>
 </head>
 <body>
-<nav class="nav"><div class="navin"><a class="brand" href="#map" aria-label="Bioscreener 홈"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="dnag" x1="0" x2="1"><stop offset="0" stop-color="#3ee6b5"/><stop offset="1" stop-color="#5aa6f0"/></linearGradient></defs><path d="M9 3c0 9 16 9 16 14S9 22 9 31" fill="none" stroke="url(#dnag)" stroke-width="3" stroke-linecap="round"/><path d="M25 3c0 9-16 9-16 14s16 5 16 14" fill="none" stroke="url(#dnag)" stroke-width="3" stroke-linecap="round" opacity=".55"/><g stroke="#8fd6ff" stroke-width="2" stroke-linecap="round"><line x1="12" y1="8" x2="22" y2="8"/><line x1="13" y1="26" x2="21" y2="26"/><line x1="15" y1="13" x2="19" y2="13"/><line x1="15" y1="21" x2="19" y2="21"/></g></svg><span><span class="w"><span>Bio</span>screener</span><span class="sub">미국 바이오 주식 스크리너</span></span></a><div class="navtabs" role="tablist"><a href="#watch" data-go="watch">★ 관심</a><a href="#map" data-go="map">지도</a><a href="#screener" data-go="screener">스크리너</a><a href="#schedule" data-go="schedule">주요 일정</a><a href="#results" data-go="results">임상 결과</a><a href="#trust" data-go="trust">모의투자</a><a href="#guide" data-go="guide">가이드</a></div></div></nav>
+<nav class="nav"><div class="navin"><a class="brand" href="#map" aria-label="Bioscreener 홈"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="dnag" x1="0" x2="1"><stop offset="0" stop-color="#3ee6b5"/><stop offset="1" stop-color="#5aa6f0"/></linearGradient></defs><path d="M9 3c0 9 16 9 16 14S9 22 9 31" fill="none" stroke="url(#dnag)" stroke-width="3" stroke-linecap="round"/><path d="M25 3c0 9-16 9-16 14s16 5 16 14" fill="none" stroke="url(#dnag)" stroke-width="3" stroke-linecap="round" opacity=".55"/><g stroke="#8fd6ff" stroke-width="2" stroke-linecap="round"><line x1="12" y1="8" x2="22" y2="8"/><line x1="13" y1="26" x2="21" y2="26"/><line x1="15" y1="13" x2="19" y2="13"/><line x1="15" y1="21" x2="19" y2="21"/></g></svg><span><span class="w"><span>Bio</span>screener</span><span class="sub">미국 바이오 주식 스크리너</span></span></a><div class="navtabs" role="tablist"><a href="#watch" data-go="watch">★ 관심</a><a href="#map" data-go="map">지도</a><a href="#screener" data-go="screener">스크리너</a><a href="#schedule" data-go="schedule">주요 일정</a><a href="#results" data-go="results">임상 결과</a><a href="#trust" data-go="trust">점수 검증</a><a href="#guide" data-go="guide">가이드</a></div></div></nav>
 <div class="alerts" id="alerts" hidden></div>
 <header class="band" data-tab="map"><div class="wrap">
 <h1>미국 상장 바이오 주식 지도</h1>
@@ -273,9 +265,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 <div><ol class="rank" id="rank"></ol><div id="excl"></div></div>
 </div>
 <p class="note" id="snote"></p>
-<h2 style="margin-top:36px">점수 검증: 점수 높은 회사가 실제로 올랐을까?</h2>
-<p class="lede">매일 아침 <b>기본 비중</b>으로 매긴 상위 5곳과 그날 가격을 기록해요. 7일·30일·90일 뒤 수익률을 <b>바이오 전체 평균</b>(모든 회사를 같은 비중으로 산 경우)과 비교해서, 점수가 정말 쓸모 있는지 확인해요.</p>
-<div id="track"></div>
+<p class="note"><a href="#trust">점수 검증</a> 탭에서 이 점수가 실제로 맞았는지 매일 확인할 수 있어요.</p>
 </div></section>
 
 <section class="band" style="padding-top:0" data-tab="map"><div class="wrap">
@@ -316,10 +306,10 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 </div></section>
 
 <section class="band" data-tab="trust"><div class="wrap">
-<h1>모의투자</h1>
-<p class="lede"><b>Bio 모델</b> 네 개가 오늘부터 실제 가격으로 가상 매매를 해요. 규칙은 미리 정해 두고 바꾸지 않아요. 종목마다 <b>1,000만원</b>씩 산 걸로 계산하고, 같은 돈으로 <b>XBI</b>(미국 바이오 ETF)를 샀을 때와 비교해요.</p>
+<h1>점수 검증</h1>
+<p class="lede">스크리너 점수가 높은 회사가 <b>정말 더 올랐는지</b> 확인하는 곳이에요. 매일 아침 후보 회사 전부의 점수(기본 비중)와 가격을 기록하고, <b>7일·30일·60일 뒤</b> 주가를 같은 기간 <b>XBI</b>(미국 바이오 ETF)와 비교해요. 점수가 높은 줄일수록 "XBI 대비"가 크면 점수가 쓸모 있는 거예요.</p>
 <div id="trustbox"></div>
-<p class="note">공통 조건: 주요 일정(FDA 결정·임상 발표)이 잡혀 있고, 시가총액 3억 달러 이상, 현금으로 1년 이상 버티는 회사만 사요. 믿을 만한 숫자가 되려면 끝난 거래가 모델마다 20~30건은 필요해서 6개월~1년은 지켜봐야 해요. 환율 변화는 빼고 달러 수익률로 계산해요. 투자 권유가 아니에요.</p>
+<p class="note">비교가 겹치지 않도록 7일 간격의 기록만 써요. 믿을 만한 결론을 내려면 점수대마다 30건 이상은 쌓여야 해서, 30일 비교는 3~4개월, 60일 비교는 6개월쯤 지켜봐야 해요. 달러 기준이고 투자 권유가 아니에요.</p>
 </div></section>
 
 <section class="band" data-tab="timing"><div class="wrap">
@@ -406,7 +396,6 @@ const RES=__RESULTS__;
 const PDATE="__PDATE__";
 const CDATE="__CDATE__";
 const TRACK=__TRACK__;
-const PAPER=__PAPER__;
 let WL=[];try{WL=JSON.parse(localStorage.getItem("bio-watch")||"[]")}catch(_){}
 const isW=t=>WL.includes(t);
 const AREAS=[["o","항암"],["m","비만·대사·심혈관·신장"],["r","희귀질환"],["n","신경·정신"],["i","면역·염증·피부·호흡기"],["g","유전자·세포·RNA 치료"],["v","감염·백신"],["e","안과"],["p","플랫폼·도구·로열티"],["x","기타·미분류"]];
@@ -564,34 +553,17 @@ el.innerHTML=`<div class="rg">${[[90,"3개월"],[180,"6개월"],[365,"1년"]].ma
 el.querySelectorAll(".rg button").forEach(b=>b.onclick=()=>chart(c,+b.dataset.n))
 }).catch(()=>{el.innerHTML="주가 차트는 공개 사이트(rlatngus6199-beep.github.io/bio-screener)에서 보여요. 이 미리보기에서는 위 링크를 이용해 주세요."})};
 const pc=v=>v==null?"–":`<span class="mv ${v<0?"dn":v>0?"up":""}">${v>0?"+":""}${v.toFixed(1)}%</span>`;
-const track=()=>{const T=TRACK,el=$("track");if(!T||!T.start){el.innerHTML="";return}let h="";
-const H=(T.horizons||[]).filter(r=>r.kind==="ev");if(H.length){h+=`<table class="trk"><thead><tr><th>기간</th><th>방식</th><th class="n">상위 5곳 평균</th><th class="n">바이오 전체 평균</th><th class="n">이긴 횟수</th></tr></thead><tbody>${H.map(r=>`<tr><td>${r.h}일 뒤</td><td>${r.kind==="ev"?"단타형":"보유형"}</td><td class="n">${pc(r.top5)}</td><td class="n">${pc(r.index)}</td><td class="n">${r.win}/${r.n}</td></tr>`).join("")}</tbody></table>`}
-else h+=`<p>기록은 <b>${esc(T.start)}</b>에 시작했어요. 7일 뒤부터 첫 비교 결과가 여기 나와요.</p>`;
-const R=T.recent;if(R){h+=`<h3 style="font-size:16px;margin:16px 0 4px">${esc(R.d)} 상위 5곳은 지금까지 (${R.days}일)</h3><table class="trk"><thead><tr><th>종목</th><th class="n">점수</th><th class="n">수익률</th></tr></thead><tbody>${[0,1,2,3,4].map(i=>{const a=R.ev[i],b=R.ho[i];return `<tr><td>${a?`<button class="tk" data-t="${esc(a[0])}">${esc(a[0])}</button>`:""}</td><td class="n">${a?a[2]:""}</td><td class="n">${a?pc(a[3]):""}</td></tr>`}).join("")}</tbody></table><p class="note">같은 기간 바이오 전체 평균: ${pc(R.index)}</p>`}
-const E=T.events||[];h+=`<h3 style="font-size:16px;margin:22px 0 4px">임상 결과 발표 전후 주가</h3>`+(E.length?`<table class="trk"><thead><tr><th>회사</th><th>발표일</th><th>결과</th><th class="n">발표 전 한 달</th><th class="n">발표 직후(이틀)</th><th class="n">지금까지</th></tr></thead><tbody>${E.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr><td><button class="tk" data-t="${esc(e.t)}">${esc(e.t)}</button></td><td>${fmt(e.date)}</td><td><span class="oc ${e.out}">${OC[e.out]}</span></td><td class="n">${pc(e.pre30)}</td><td class="n">${pc(e.day)}</td><td class="n">${pc(e.now)}</td></tr>`).join("")}</tbody></table><p class="note">"발표 전 한 달"이 크게 올랐다면 기대감이 미리 반영된 거예요. 결과가 좋아도 발표 뒤 떨어지는 경우("소문에 사서 뉴스에 판다")를 여기서 확인할 수 있어요.</p>`:`<p style="color:var(--mute)">주가 기록이 쌓이면(매일 아침 자동 수집) 임상 결과마다 발표 전후 주가 변화가 나와요.</p>`);
-el.innerHTML=h};track();
-$("track").addEventListener("click",e=>{const b=e.target.closest("button.tk");if(b)openD(b.dataset.t)});
-const won=v=>{const a=Math.abs(v),sg=v<0?"-":"";return a>=1e8?`${sg}${(a/1e8).toFixed(2)}억원`:`${sg}${Math.round(a/1e4).toLocaleString()}만원`};
-const wonc=v=>`<span class="mv ${v<0?"dn":v>0?"up":""}">${v>0?"+":""}${won(v)}</span>`;
-const MODELS=[["A","Bio A","기대감 단타","일정 1~2개월 전에 사서 결과 발표 전에 팔아요. 기대감만 노리고, 결과 위험은 피해요.","날짜가 정확하면 전날, \"12월\"·\"1분기\"처럼 기간만 있으면 그 기간이 시작되기 전날 매도"],
-["B","Bio B","결과 승부","일정 1~2개월 전에 사서 결과를 보고 3일 뒤 팔아요. 좋은 결과의 폭등까지 노리지만, 나쁜 결과면 크게 잃어요.","모든 일정"],
-["C","Bio C","얼리 런업","일정 3~4개월 전에 일찍 사서 결과 발표 전에 팔아요. 2020~2026 FDA 결정 연구에서 가장 좋았던 방식이에요.","날짜가 정확하면 전날, 기간만 있으면 그 기간이 시작되기 전날 매도"],
-["D","Bio D","얼리 + 결과","일정 3~4개월 전에 일찍 사서, 결과가 나온 날 결과가 반영된 첫 종가에 팔아요. 런업과 결과 반응을 모두 가져가요.","모든 일정"]];
-const trust=()=>{const P=PAPER,el=$("trustbox");if(!P||!P.view){el.innerHTML=`<p>내일 아침부터 기록이 시작돼요.</p>`;return}
-const UNIT=1e7,usd=v=>v==null?"–":"$"+(+v).toFixed(2);
-const M=MODELS.map(([k,name,nick,desc,scope])=>{const V=(P.view||[]).filter(v=>v[0]==="ev"&&v[1]===k&&v[9]!=null);const n=V.length,inv=n*UNIT,val=V.reduce((a,v)=>a+UNIT*(1+v[9]/100),0),xv=V.reduce((a,v)=>a+UNIT*(1+(v[10]||0)/100),0);
-const open=V.filter(v=>!v[8]),closed=V.filter(v=>v[8]);const st=(P.stats||[]).find(g=>g.strat===k);return {k,name,nick,desc,scope,n,inv,val,xv,open,closed,st,ret:n?(val/inv-1)*100:null,xret:n?(xv/inv-1)*100:null}});
-let h=`<div class="mgrid">${M.map(m=>`<a class="mcard" href="#m-${m.k}"><div class="mn">${m.name}<small>${m.nick}</small></div><div class="mr">${m.ret==null?"–":pc(m.ret)}</div><div class="ms">XBI ${m.xret==null?"–":pc(m.xret)} · 보유 ${m.open.length} · 끝남 ${m.closed.length}</div></a>`).join("")}</div>
-<p class="note" style="margin-top:6px">기록 시작 ${esc(P.start)} · 마지막 갱신 ${esc(P.updated)} · 숫자는 모델 전체 종합 수익률이에요.</p>`;
-M.forEach(m=>{const tbl=(L,done)=>`<div style="overflow-x:auto"><table class="trk mt"><thead><tr><th>종목</th><th>일정</th><th class="n">점수</th><th>매수일</th><th class="n">평단</th><th class="n">${done?"매도가":"현재가"}</th><th class="n">수익률</th><th class="n">손익</th>${done?"<th>매도일</th>":""}</tr></thead><tbody>${L.map(v=>`<tr><td><button class="tk" data-t="${esc(v[2])}">${esc(v[2])}</button><small style="display:block;color:var(--mute)">${esc(v[3])}</small></td><td>${fmt(v[4])}<small style="display:block;color:var(--mute)">${dlab(v[4])}</small></td><td class="n">${v[5]}</td><td>${fmt(v[7])}</td><td class="n">${usd(v[11])}</td><td class="n">${usd(v[12])}</td><td class="n">${pc(v[9])}</td><td class="n">${wonc(UNIT*v[9]/100)}</td>${done?`<td>${fmt(v[8])}</td>`:""}</tr>`).join("")}</tbody></table></div>`;
-const bands=m.st?m.st.rows.filter(r=>r.band!=="전체"):[];
-h+=`<section class="model" id="m-${m.k}"><div class="mh"><h2>${m.name} <span>${m.nick}</span></h2><div class="mr">${m.ret==null?"–":pc(m.ret)}</div></div>
-<p>${m.desc} <span style="color:var(--mute)">(${m.scope})</span></p>
-<div class="pfg"><div class="pfc"><div class="l">평가금액</div><div class="v">${m.n?won(m.val):"–"}</div><div>원금 ${won(m.inv)} · 손익 ${m.n?wonc(m.val-m.inv):"–"}</div></div>
-<div class="pfc"><div class="l">같은 돈으로 XBI 샀다면</div><div class="v">${m.n?won(m.xv):"–"}</div><div>손익 ${m.n?wonc(m.xv-m.inv):"–"} · XBI보다 ${m.n?pc(m.ret-m.xret):"–"}</div></div></div>
-<h3>보유 종목 ${m.open.length}개</h3>${m.open.length?tbl(m.open.slice().sort((a,b)=>a[4].localeCompare(b[4])),false):`<p style="color:var(--mute)">지금 보유 중인 종목이 없어요. 조건에 맞는 일정이 생기면 자동으로 사요.</p>`}
-${m.closed.length?`<h3>끝난 거래 ${m.closed.length}건</h3>${tbl(m.closed.slice().reverse(),true)}`:""}
-${bands.length?`<details><summary>점수대별 성적 보기</summary><table class="trk"><thead><tr><th>점수대</th><th class="n">끝난 거래</th><th class="n">평균 수익</th><th class="n">XBI 대비</th><th class="n">이긴 비율</th><th class="n">진행 중</th></tr></thead><tbody>${bands.map(r=>{const c=r.closed,o=r.open;return `<tr><td>${r.band==="<60"?"60점 미만":r.band==="60-79"?"60~79점":"80점 이상"}</td><td class="n">${c?c.n:0}</td><td class="n">${c?pc(c.avg):"–"}</td><td class="n">${c?pc(c.excess):"–"}</td><td class="n">${c&&c.n?Math.round(c.win/c.n*100)+"%":"–"}</td><td class="n">${o?o.n:0}</td></tr>`}).join("")}</tbody></table></details>`:""}</section>`});
+const BANDS=[["top5","그날 상위 5곳"],["80+","80점 이상"],["60-79","60~79점"],["<60","60점 미만"]];
+const trust=()=>{const T=TRACK,el=$("trustbox");if(!T||!T.start){el.innerHTML=`<p>내일 아침부터 기록이 시작돼요.</p>`;return}
+const add=(d,n)=>{const x=new Date(d+"T00:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const G=(h,g)=>(T.groups||[]).find(r=>r.h===h&&r.g===g);const C=T.cands||[];
+let h=`<div class="pfg"><div class="pfc"><div class="l">기록 시작</div><div class="v">${fmt(T.start)}</div><div>${T.days}일째 기록 중 · 마지막 갱신 ${fmt(T.updated)}</div></div>
+<div class="pfc"><div class="l">기록된 후보 회사</div><div class="v">${C.length}곳</div><div>스크리너 기본 조건(시총 3억 달러 이상, 현금 1년 이상)을 통과한 회사</div></div></div>
+<h2 style="margin-top:28px">점수대별 성적</h2><p style="margin:0 0 4px">칸마다 <b>XBI보다 몇 % 더 올랐는지</b>(평균)와, XBI를 이긴 비율이에요.</p>
+<div style="overflow-x:auto"><table class="trk mt"><thead><tr><th>점수대</th>${[7,30,60].map(d=>`<th class="n">${d}일 뒤</th>`).join("")}</tr></thead><tbody>${BANDS.map(([g,lab])=>`<tr><td>${lab}</td>${[7,30,60].map(d=>{const r=G(d,g);return `<td class="n">${r&&r.n?`${pc(r.ex)}<small style="display:block;color:var(--mute)">${r.n}건 · 이긴 비율 ${r.win}%</small>`:`<small style="color:var(--mute)">${fmt(add(T.start,d))}부터</small>`}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>
+<h2 style="margin-top:28px">후보 회사별 기록</h2><p style="margin:0 0 4px">처음 기록된 날의 점수와 가격에서 지금까지 얼마나 움직였는지예요.</p>
+<div style="overflow-x:auto"><table class="trk mt"><thead><tr><th>종목</th><th class="n">처음 점수</th><th class="n">지금 점수</th><th>기록일</th><th class="n">그때 가격</th><th class="n">지금 가격</th><th class="n">수익률</th><th class="n">XBI 대비</th></tr></thead><tbody>${C.map(c=>`<tr><td><button class="tk" data-t="${esc(c[0])}">${esc(c[0])}</button><small style="display:block;color:var(--mute)">일정 ${fmt(c[2])}</small></td><td class="n">${c[3]}</td><td class="n">${c[4]==null?"–":c[4]}</td><td>${fmt(c[1])}</td><td class="n">$${(+c[5]).toFixed(2)}</td><td class="n">${c[6]==null?"–":"$"+(+c[6]).toFixed(2)}</td><td class="n">${pc(c[7])}</td><td class="n">${c[7]==null||c[8]==null?"–":pc(c[7]-c[8])}</td></tr>`).join("")}</tbody></table></div>`;
+const E=T.events||[];h+=`<h2 style="margin-top:28px">임상 결과 발표 전후 주가</h2>`+(E.length?`<div style="overflow-x:auto"><table class="trk mt"><thead><tr><th>회사</th><th>발표일</th><th>결과</th><th class="n">발표 전 한 달</th><th class="n">발표 직후(이틀)</th><th class="n">지금까지</th></tr></thead><tbody>${E.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr><td><button class="tk" data-t="${esc(e.t)}">${esc(e.t)}</button></td><td>${fmt(e.date)}</td><td><span class="oc ${e.out}">${OC[e.out]}</span></td><td class="n">${pc(e.pre30)}</td><td class="n">${pc(e.day)}</td><td class="n">${pc(e.now)}</td></tr>`).join("")}</tbody></table></div><p class="note">"발표 전 한 달"이 크게 올랐다면 기대감이 미리 반영된 거예요.</p>`:`<p style="color:var(--mute)">주가 기록이 쌓이면 임상 결과마다 발표 전후 주가 변화가 나와요.</p>`);
 el.innerHTML=h};trust();
 $("trustbox").addEventListener("click",e=>{const b=e.target.closest("button.tk");if(b)openD(b.dataset.t)});
 const TABS=["watch","map","screener","schedule","results","trust","guide","timing"];

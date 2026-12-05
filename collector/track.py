@@ -1,13 +1,12 @@
 """Track record: does the screener's score actually pick winners?
 
 Every day:
-  1. computes the screener scores with the DEFAULT weights (same formula as the page)
-     and stores them, with the price of every scored ticker, in data/score_log.json
-  2. keeps an equal-weight "all biotech" index from the daily % changes (benchmark)
-  3. writes data/track.json for the page:
-       horizons: average return of the top 5 picks 7/30/90 days after each snapshot vs the index
-       recent:   the oldest snapshot's top 5 and how they did since
-       events:   stock move around every announced clinical result (from data/history)
+  1. scores every screener candidate with the DEFAULT weights (same formula as the page)
+     and stores [ticker, event, score, price] plus the XBI close in data/score_log.json
+  2. writes data/track.json for the page:
+       groups: average return 7/30/60 days later by score group (top 5, 80+, 60-79, <60) vs XBI
+       cands:  each candidate's first recorded score and price, and its return since vs XBI
+       events: stock move around every announced clinical result (from data/history)
 
 Usage: python3 collector/track.py
 """
@@ -50,74 +49,81 @@ def score(f, w):
     return round(sum(w[k] * f[k] for k in w) / sum(w.values()) * 10)
 
 
+def band(sc):
+    return "80+" if sc >= 80 else "60-79" if sc >= 60 else "<60"
+
+
 def main():
     today = datetime.datetime.now(KST).date()
     sc, pr = load(D("scores.json"), {"ev": [], "ho": []}), load(D("prices.json"), {"q": {}})["q"]
     cash = load(D("cash.json"), {"c": {}})["c"]
     mcap = {k: v[1] for k, v in pr.items() if v[1]}
-    log = load(D("score_log.json"), {"index": [], "snaps": []})
+    log = load(D("score_log.json"), {"snaps": []})
+    xh = load(D("history", "XBI.json"), {"d": [], "c": []})
 
-    # 1. scores with default weights (only tickers that pass the "balanced" rules, like the page)
-    ev, ho = [], []
+    def xbi_on(d):
+        k = [c for x, c in zip(xh["d"], xh["c"]) if x <= d]
+        return k[-1] if k else None
+
+    # 1. today's score (default weights, "balanced" rules like the page) and price of EVERY candidate
+    ev = []
     for r in sc["ev"]:
         c = cash.get(r[0]); ca = ca_score(c, today)
         f = {"im": imm(r[1], today), "da": r[2], "si": r[3], "up": r[4], "ca": ca if ca is not None else r[5]}
         if mcap.get(r[0], 1e9) < 300 or (c and c[2] is not None and 0 <= c[2] < 12): continue
         if (pdate(r[1]) - today).days < -20: continue
-        ev.append([r[0], r[1], score(f, FE)])
-    for r in sc["ho"]:
-        ca = ca_score(cash.get(r[0]), today)
-        f = {"ca": ca if ca is not None else r[1], "rv": r[2], "pi": r[3], "va": r[4], "ma": r[5], "di": r[6]}
-        ho.append([r[0], score(f, FH)])
-    ev.sort(key=lambda x: -x[2]); ho.sort(key=lambda x: -x[1])
+        if r[0] not in pr or not pr[r[0]][0]: continue
+        ev.append([r[0], r[1], score(f, FE), pr[r[0]][0]])
+    ev.sort(key=lambda x: -x[2])
+    seen = set(); ev = [x for x in ev if not (x[0] in seen or seen.add(x[0]))]  # one row per company (its best event)
     ds = today.isoformat()
-    px = {t: pr[t][0] for t in {x[0] for x in ev} | {x[0] for x in ho} if t in pr}
-    log["snaps"] = [s for s in log["snaps"] if s["d"] != ds] + [{"d": ds, "ev": ev[:10], "ho": ho[:10], "px": px}]
-
-    # 2. equal-weight index of every ticker's daily % change (clip extreme moves)
-    pct = [max(-50, min(50, v[2])) for v in pr.values() if v[2] is not None]
-    if pct:
-        prev = [x for x in log["index"] if x[0] != ds]
-        last = prev[-1][1] if prev else 100
-        log["index"] = prev + [[ds, round(last * (1 + statistics.mean(pct) / 100), 3)]]
+    snap = {"d": ds, "xbi": xbi_on(ds), "ev": ev}
+    log = {"snaps": [s for s in log.get("snaps", []) if s["d"] != ds and "xbi" in s] + [snap]}
+    log["snaps"].sort(key=lambda s: s["d"])
     json.dump(log, open(D("score_log.json"), "w"), separators=(",", ":"))
 
-    # 3. track record for the page
-    idx = dict(log["index"])
-    snaps = {s["d"]: s for s in log["snaps"]}
-    dates = sorted(snaps)
+    # 2. returns by score group, 7/30/60 days later, vs XBI over the same days
+    snaps = log["snaps"]; dates = [s["d"] for s in snaps]
+    picked, last = [], None  # snapshots at least 7 days apart, so periods don't overlap too much
+    for s in snaps:
+        if last is None or (datetime.date.fromisoformat(s["d"]) - last).days >= 7:
+            picked.append(s); last = datetime.date.fromisoformat(s["d"])
 
     def ret(a, b): return None if not a or not b else (b / a - 1) * 100
 
-    hz = []
-    for h in (7, 30, 90):
-        rows = []
-        for d0 in dates:
-            d1 = (datetime.date.fromisoformat(d0) + datetime.timedelta(days=h)).isoformat()
-            later = [d for d in dates if d >= d1]
+    groups = []
+    for h in (7, 30, 60):
+        acc = {g: [] for g in ("top5", "80+", "60-79", "<60")}
+        for s0 in picked:
+            d1 = (datetime.date.fromisoformat(s0["d"]) + datetime.timedelta(days=h)).isoformat()
+            later = [s for s in snaps if s["d"] >= d1]
             if not later: continue
-            s0, s1 = snaps[d0], snaps[later[0]]
-            for kind in ("ev", "ho"):
-                picks = [x[0] for x in s0[kind][:5]]
-                rr = [ret(s0["px"].get(t), s1["px"].get(t) or (pr.get(t) or [None])[0]) for t in picks]
-                rr = [x for x in rr if x is not None]
-                if rr: rows.append((kind, statistics.mean(rr), ret(idx.get(d0), idx.get(later[0]))))
-        for kind in ("ev", "ho"):
-            k = [r for r in rows if r[0] == kind]
-            if k:
-                hz.append({"h": h, "kind": kind, "n": len(k), "top5": round(statistics.mean(r[1] for r in k), 1),
-                           "index": round(statistics.mean(r[2] for r in k if r[2] is not None), 1) if any(r[2] is not None for r in k) else None,
-                           "win": sum(1 for r in k if r[2] is not None and r[1] > r[2])})
-    recent = None
-    if dates:
-        d0 = dates[0]; s0 = snaps[d0]
-        recent = {"d": d0, "days": (today - datetime.date.fromisoformat(d0)).days,
-                  "index": ret(idx.get(d0), idx.get(ds)),
-                  "ev": [[x[0], x[1], x[2], ret(s0["px"].get(x[0]), (pr.get(x[0]) or [None])[0])] for x in s0["ev"][:5]],
-                  "ho": [[x[0], x[1], ret(s0["px"].get(x[0]), (pr.get(x[0]) or [None])[0])] for x in s0["ho"][:5]]}
-        for k in ("ev", "ho"):
-            for x in recent[k]: x[-1] = None if x[-1] is None else round(x[-1], 1)
-        if recent["index"] is not None: recent["index"] = round(recent["index"], 1)
+            s1 = later[0]; p1 = {x[0]: x[3] for x in s1["ev"]}
+            xr = ret(s0["xbi"], s1["xbi"])
+            for i, x in enumerate(s0["ev"]):
+                r = ret(x[3], p1.get(x[0]) or ((pr.get(x[0]) or [None])[0] if s1 is snaps[-1] else None))
+                if r is None or xr is None: continue
+                acc[band(x[2])].append((r, r - xr))
+                if i < 5: acc["top5"].append((r, r - xr))
+        for g, v in acc.items():
+            groups.append({"h": h, "g": g, "n": len(v),
+                           "avg": round(statistics.mean(a for a, _ in v), 1) if v else None,
+                           "ex": round(statistics.mean(b for _, b in v), 1) if v else None,
+                           "win": round(sum(1 for _, b in v if b > 0) / len(v) * 100) if v else None})
+
+    # 3. every candidate: first recorded score & price -> now, vs XBI over the same days
+    first, now_sc = {}, {x[0]: x[2] for x in ev}
+    for s in snaps:
+        for x in s["ev"]:
+            if x[0] not in first: first[x[0]] = (s["d"], x[1], x[2], x[3], s["xbi"])
+    xnow = xbi_on(ds)
+    cands = []
+    for t, (d0, e, s0, p0, x0) in first.items():
+        cur = (pr.get(t) or [None])[0]
+        r, xr = ret(p0, cur), ret(x0, xnow)
+        cands.append([t, d0, e, s0, now_sc.get(t), p0, cur,
+                      None if r is None else round(r, 1), None if xr is None else round(xr, 1)])
+    cands.sort(key=lambda c: -c[3])
 
     events = []
     for r in load(D("results.json"), {"results": []})["results"]:
@@ -133,9 +139,9 @@ def main():
                        "pre30": round(ret(c[m30], c[b]), 1),
                        "day": round(ret(c[b], c[a1]), 1) if a1 is not None else None,
                        "now": round(ret(c[b], c[-1]), 1)})
-    json.dump({"updated": ds, "start": dates[0] if dates else ds, "horizons": hz, "recent": recent, "events": events},
+    json.dump({"updated": ds, "start": dates[0], "days": len(dates), "groups": groups, "cands": cands, "events": events},
               open(D("track.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    print(f"track: {len(dates)} snapshots, {len(events)} events")
+    print(f"track: {len(dates)} snapshots, {len(cands)} candidates, {len(events)} events")
 
 
 if __name__ == "__main__":

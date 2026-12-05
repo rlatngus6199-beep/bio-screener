@@ -31,9 +31,6 @@ jobs:
       - name: Score track record
         continue-on-error: true
         run: python3 collector/track.py
-      - name: Paper trading record (trust)
-        continue-on-error: true
-        run: python3 collector/paper.py
       - name: Rebuild page
         run: python3 site/gen.py
       - name: Commit if changed

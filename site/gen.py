@@ -41,8 +41,6 @@ PR = load('prices.json', {'generated': '', 'q': {}})
 CASH = load('cash.json', {'generated': '', 'c': {}})
 RS = load('results.json', {'updated': '', 'results': []})
 TRK = load('track.json', {})
-PAP = load('paper.json', {})
-if PAP: PAP = {k: PAP.get(k) for k in ('start', 'updated', 'stats', 'view', 'xbi')}
 
 for r in rows:
     q = PR['q'].get(r[0])
@@ -78,7 +76,7 @@ tpl = open(os.path.join(HERE, 'tpl.html'), encoding='utf-8').read()
 out = (tpl.replace('__DATA__', dumpjs(data)).replace('__N__', str(len(rows)))
        .replace('__TRIALS__', dumpjs({'d': gen_date, 't': TR})).replace('__RESULTS__', dumpjs(RS))
        .replace('__PDATE__', PR.get('generated', '')).replace('__CDATE__', CASH.get('generated', ''))
-       .replace('__SE__', dumpjs(SE)).replace('__SH__', dumpjs(SH)).replace('__TRACK__', dumpjs(TRK)).replace('__PAPER__', dumpjs(PAP))
+       .replace('__SE__', dumpjs(SE)).replace('__SH__', dumpjs(SH)).replace('__TRACK__', dumpjs(TRK))
        .replace('__TIMING__', open(os.path.join(DATA, 'timing.html'), encoding='utf-8').read() if os.path.exists(os.path.join(DATA, 'timing.html')) else '<h1>투자 시기 적절성</h1><p class="lede">2020~2025년 FDA 결정과 임상 발표 전후 주가를 분석하고 있어요. 곧 결과가 여기에 들어가요.</p>'))
 open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(out)
 json.dump(data, open(os.path.join(DATA, 'companies.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
