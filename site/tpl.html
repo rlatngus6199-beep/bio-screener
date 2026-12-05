@@ -178,7 +178,7 @@ button.tk{background:none;border:0;padding:0;cursor:pointer;text-align:left;text
 .wl .rm{margin-left:auto;background:none;border:1px solid var(--line);color:var(--mute);border-radius:14px;min-height:30px;padding:0 10px;cursor:pointer;font-size:13px}
 .wl .px{font:700 20px "Space Grotesk",sans-serif;margin:6px 0 2px}.wl .px small{font-size:14px;margin-left:6px}
 .wl .mt{font-size:14px;color:var(--mute);margin:0 0 8px}.wl .rw{font-size:14px;padding:6px 0;border-top:1px solid var(--line)}.wl .rw span{color:var(--mute);margin-right:6px}
-.trk.mt th,.trk.mt td{white-space:nowrap}.trk th.n{text-align:right}
+.trk.mt th,.trk.mt td{white-space:nowrap}.trk th.n{text-align:right}.xsell{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
 .mgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
 .mcard{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-top:4px solid #3ee6b5;border-radius:10px;padding:12px;background:var(--soft)}
 .mcard:nth-child(2){border-top-color:#5aa6f0}.mcard:nth-child(3){border-top-color:#f5b301}.mcard:nth-child(4){border-top-color:#ff5a63}.mcard:nth-child(5){border-top-color:#a78bfa}
@@ -315,7 +315,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 
 <section class="band" data-tab="trust"><div class="wrap">
 <h1>모의투자</h1>
-<p class="lede">스크리너 점수가 정말 맞는지 <b>점수대별 모델</b>로 확인해요. 회사 점수가 그 구간에 처음 들어온 날 <b>1,000만원</b>어치 사고, 주요 일정(FDA 결정·임상 발표)이 지나 결과가 반영된 <b>다음 거래일 종가</b>에 팔아요. 점수가 높은 모델일수록 더 벌면 점수가 쓸모 있는 거예요. <b>Bio D</b>는 60점 이상을 모두 사서 <b>결과 발표 전날 종가</b>에 팔아요(기간만 정해진 일정은 그 기간이 시작되기 전날). 결과를 안 보고 기대감만 챙기는 방식과 비교해 볼 수 있어요. <b>Bio X</b>는 규칙 없이 제가 직접 판단해서 사고팔아요. 같은 돈으로 <b>XBI</b>(미국 바이오 ETF)를 샀을 때와도 비교해요.</p>
+<p class="lede">스크리너 점수가 정말 맞는지 <b>점수대별 모델</b>로 확인해요. 회사 점수가 그 구간에 처음 들어온 날 <b>1,000만원</b>어치 사고, 주요 일정(FDA 결정·임상 발표)이 지나 결과가 반영된 <b>다음 거래일 종가</b>에 팔아요. 점수가 높은 모델일수록 더 벌면 점수가 쓸모 있는 거예요. <b>Bio D</b>는 60점 이상을 모두 사서 <b>결과 발표 전날 종가</b>에 팔아요(기간만 정해진 일정은 그 기간이 시작되기 전날). 결과를 안 보고 기대감만 챙기는 방식과 비교해 볼 수 있어요. <b>Bio X</b>는 직접 골라서 사고파는 내 포트폴리오예요. 같은 돈으로 <b>XBI</b>(미국 바이오 ETF)를 샀을 때와도 비교해요.</p>
 <div id="trustbox"></div>
 <p class="note">공통 조건: 스크리너 기본 조건(시가총액 3억 달러 이상, 현금 1년 이상)을 통과한 회사, 기본 비중 점수 기준. 점수가 나중에 바뀌어도 중간에 팔지 않아요. 결론을 내려면 모델마다 끝난 거래가 20~30건은 필요해서 6개월~1년은 지켜봐야 해요. 달러 기준이고 투자 권유가 아니에요.</p>
 </div></section>
@@ -405,6 +405,12 @@ const PDATE="__PDATE__";
 const CDATE="__CDATE__";
 const TRACK=__TRACK__;
 let WL=[];try{WL=JSON.parse(localStorage.getItem("bio-watch")||"[]")}catch(_){}
+let MX=[];try{MX=JSON.parse(localStorage.getItem("bio-x")||"[]")}catch(_){}
+const xsave=()=>{try{localStorage.setItem("bio-x",JSON.stringify(MX))}catch(_){}};
+const xOpen=t=>MX.find(r=>r.t===t&&!r.out);
+const kst=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+const xLab=c=>{const o=xOpen(c.t);if(o){const r=c.px.length?(c.px[0]/o.p0-1)*100:0;return `Bio X 매도 (평단 $${o.p0.toFixed(2)}, ${r>0?"+":""}${r.toFixed(1)}%)`}return c.px.length?`Bio X 매수 · 1,000만원 ($${c.px[0].toFixed(2)})`:"가격 정보가 없어 살 수 없어요"};
+const xTrade=t=>{const c=co.find(x=>x.t===t);if(!c||!c.px.length)return "";const XB=(TRACK.paper||{}).xbi||null,o=xOpen(t);if(o){Object.assign(o,{out:kst(),p1:c.px[0],x1:XB})}else{if(MX.filter(r=>!r.out).length>=10)return "10종목까지만 살 수 있어요. 먼저 하나를 팔아 주세요.";MX.push({t,in:kst(),p0:c.px[0],x0:XB,out:null})}xsave();trust();return ""};
 const isW=t=>WL.includes(t);
 const AREAS=[["o","항암"],["m","비만·대사·심혈관·신장"],["r","희귀질환"],["n","신경·정신"],["i","면역·염증·피부·호흡기"],["g","유전자·세포·RNA 치료"],["v","감염·백신"],["e","안과"],["p","플랫폼·도구·로열티"],["x","기타·미분류"]];
 const TIERS=[["초대형",1e5],["대형",1e4],["중형",2e3],["소형",300],["초소형",0]];
@@ -503,7 +509,7 @@ const scoreOf=t=>{const out=[];const F1=FE,w1=W.ev,t1=Object.values(w1).reduce((
 let lastFocus=null;
 const openD=t=>{const c=co.find(x=>x.t===t);if(!c)return;lastFocus=document.activeElement;const p=$("dwp");p.style.setProperty("--c",`var(--${c.a})`);
 const run=runTxt(c)||(evRows.find(r=>r.c.t===t&&r.run)||{}).run;const sc=scoreOf(t);const q=encodeURIComponent(c.t.toLowerCase());
-p.innerHTML=`<button class="x" id="dwx" aria-label="닫기">×</button><div class="big" id="dwt">${esc(c.t)}</div><h3>${esc(c.n)}${c.ko?` (${esc(c.ko)})`:""}</h3><p style="color:var(--mute)">${A[c.a]} · ${TIERS[c.tier][0]}주</p><button class="star" id="dwstar" aria-pressed="${isW(c.t)}">${isW(c.t)?"★ 관심 종목":"☆ 관심 종목에 추가"}</button>
+p.innerHTML=`<button class="x" id="dwx" aria-label="닫기">×</button><div class="big" id="dwt">${esc(c.t)}</div><h3>${esc(c.n)}${c.ko?` (${esc(c.ko)})`:""}</h3><p style="color:var(--mute)">${A[c.a]} · ${TIERS[c.tier][0]}주</p><button class="star" id="dwstar" aria-pressed="${isW(c.t)}">${isW(c.t)?"★ 관심 종목":"☆ 관심 종목에 추가"}</button> <button class="star" id="dwx2" ${c.px.length?"":"disabled"}>${xLab(c)}</button><span id="dwxmsg" style="display:block;font-size:13px;color:var(--mute)"></span>
 <h4>주가 정보</h4><div class="kv">${c.px.length?`<div><span>현재가</span><b>$${c.px[0].toFixed(2)}${c.px[1]!=null?` <small class="mv ${c.px[1]<0?"dn":"up"}" style="font-size:14px">${c.px[1]>0?"+":""}${c.px[1]}%</small>`:""}</b></div>`:""}<div><span>시가총액</span><b>${money(c.m)}</b></div><div><span>규모</span><b style="font-family:inherit">${TIERS[c.tier][0]}</b></div>${run?`<div><span>현금 버팀</span><b style="font-family:inherit;font-size:16px">${esc(run)}</b></div>`:""}</div>${caOf(c)!=null?`<p style="font-size:14px;color:var(--mute)">현금·단기투자 ${c.cash[4]==="USD"?"$":esc(c.cash[4])+" "}${money(c.cash[0]).replace("$","")}${c.cash[1]>0?`, 한 달에 약 ${c.cash[4]==="USD"?"$":""}${c.cash[1]>=1000?(c.cash[1]/1000).toFixed(1)+"B":c.cash[1].toFixed(0)+"M"}씩 사용`:""} (분기 재무제표 ${esc(c.cash[3])} 기준, 자동 계산)</p>`:""}<div class="chart" id="dwchart">주가 차트 불러오는 중…</div>
 <p style="font-size:14px;color:var(--mute)">${PDATE?`현재가·시가총액은 ${esc(PDATE)} 아침 기준 전날 미국 종가예요(매일 자동 갱신). 실시간 가격과 차트는 아래 링크에서 보세요.`:"현재가는 매일 아침 자동으로 받아올 예정이에요. 지금은 아래 링크에서 확인해 주세요."}</p>
 <div class="links"><a href="https://stockanalysis.com/stocks/${q}/">현재가·재무(Stock Analysis)</a><a href="https://finance.yahoo.com/quote/${encodeURIComponent(c.t)}">야후 파이낸스</a><a href="https://www.tradingview.com/symbols/${encodeURIComponent(c.t)}/">차트(TradingView)</a></div>
@@ -514,7 +520,7 @@ p.innerHTML=`<button class="x" id="dwx" aria-label="닫기">×</button><div clas
 <h4>등록된 임상시험 (자동 수집)</h4>${c.tr.length?`<table class="pp"><tbody>${c.tr.slice(0,15).map(x=>`<tr><td><span class="ty ${x.ty}">${x.ty.slice(1)}상</span> <a href="https://clinicaltrials.gov/study/${esc(x.nct)}" style="color:var(--ink)">${esc(x.ti)}</a><small>${esc([x.drug,x.cond].filter(Boolean).join(" · "))}</small></td><td class="stl" style="text-align:right">${x.d?`결과 ${rwin(x.d)}<br>${x.est?"종료 예정":"종료"} ${fmt(x.d)}`:""}</td></tr>`).join("")}</tbody></table><p style="font-size:13px;color:var(--mute);margin-top:8px">ClinicalTrials.gov, ${esc(TRD.d)} 기준. 결과 예상 시기는 시험 종료일에 1~3개월을 더한 추정이에요. 최근 두 달 안에 끝났거나 1년 반 안에 끝날 시험 ${c.tr.length}건${c.tr.length>15?" 중 15건":""}이에요.</p>`:`<p style="color:var(--mute);font-size:14px">자동 수집에서 찾지 못했어요. 회사 이름과 임상 등록 이름이 다르면 빠질 수 있어요.</p>`}
 ${(()=>{const R=RES.results.filter(r=>r.t===c.t);return R.length?`<h4>최근 임상 결과</h4>${R.map(r=>`<div class="ev"><div class="when">${fmt(r.date)} <span class="oc ${r.out}">${OC[r.out]}</span> ${esc(r.ph)}${r.move?` · 주가 ${esc(r.move)}`:""}</div><div><b>${esc(r.drug)}</b> · ${esc(r.ind)}</div><div style="color:var(--mute);margin-top:4px">${esc(r.sum)}</div></div>`).join("")}`:""})()}
 ${sc.length?`<h4>스크리너 점수</h4><p>${sc.map(esc).join("<br>")}</p><p style="font-size:13px;color:var(--mute)">지금 슬라이더 비중 기준이에요.</p>`:""}`;
-$("dwstar").onclick=()=>{toggleW(c.t);const b=$("dwstar");b.setAttribute("aria-pressed",isW(c.t));b.textContent=isW(c.t)?"★ 관심 종목":"☆ 관심 종목에 추가"};chart(c,365);
+$("dwx2").onclick=()=>{const m=xTrade(c.t);$("dwx2").textContent=xLab(c);$("dwxmsg").textContent=m||(xOpen(c.t)?"Bio X에 담았어요. 모의투자 탭에서 볼 수 있어요.":"팔았어요. 모의투자 탭의 끝난 거래에 기록됐어요.")};$("dwstar").onclick=()=>{toggleW(c.t);const b=$("dwstar");b.setAttribute("aria-pressed",isW(c.t));b.textContent=isW(c.t)?"★ 관심 종목":"☆ 관심 종목에 추가"};chart(c,365);
 $("dw").classList.add("on");document.body.style.overflow="hidden";p.scrollTop=0;$("dwx").focus()};
 const closeD=()=>{$("dw").classList.remove("on");document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()};
 $("dw").addEventListener("click",e=>{if(e.target.id==="dwbg"||e.target.id==="dwx")closeD()});
@@ -576,21 +582,21 @@ h+=`<section class="model" id="m-${m.k}"><div class="mh"><h2>${m.name} <span>${m
 <div class="pfc"><div class="l">같은 돈으로 XBI를 샀다면</div><div class="v">${m.n?won(m.xv):"–"}</div><div>손익 ${m.n?wonc(m.xv-m.inv):"–"} · XBI보다 ${m.n?pc(m.ret-m.xret):"–"}</div></div></div>
 <h3>보유 종목 ${m.open.length}개</h3>${m.open.length?tbl(m.open.slice().sort((a,b)=>b[3]-a[3]),false):`<p style="color:var(--mute)">지금 보유 중인 종목이 없어요. 점수가 이 구간에 들어오는 회사가 생기면 자동으로 사요.</p>`}
 ${m.closed.length?`<h3>끝난 거래 ${m.closed.length}건</h3>${tbl(m.closed.slice().reverse(),true)}`:""}</section>`});
-const XV=(P.x||[]).filter(v=>v[7]!=null),XP=P.xpend||[];{const n=XV.length,inv=n*UNIT,val=XV.reduce((a,v)=>a+UNIT*(1+v[7]/100),0),xv=XV.reduce((a,v)=>a+UNIT*(1+(v[8]||0)/100),0);
-const open=XV.filter(v=>!v[9]),closed=XV.filter(v=>v[9]),ret=n?(val/inv-1)*100:null,xret=n?(xv/inv-1)*100:null;
-h=h.replace("</div>\n<p class=\"note\" style=\"margin-top:6px\">",`<a class="mcard" href="#m-X"><div class="mn">Bio X<small>Claude 자율투자</small></div><div class="mr">${ret==null?"–":pc(ret)}</div><div class="ms">XBI ${xret==null?"–":pc(xret)} · 보유 ${open.length} · 끝남 ${closed.length}</div></a></div>\n<p class="note" style="margin-top:6px">`);
-const why=s=>`<td style="white-space:normal;min-width:240px;font-size:13px;line-height:1.5">${esc(s||"")}</td>`;
-const tx=(L,done)=>`<div style="overflow-x:auto"><table class="trk mt"><thead><tr><th>종목</th><th>매수일</th><th class="n">평단</th><th class="n">${done?"매도가":"현재가"}</th><th class="n">수익률</th><th class="n">손익</th><th class="n">XBI 대비</th>${done?"<th>매도일</th><th>판 이유</th>":"<th>산 이유</th>"}</tr></thead><tbody>${L.map(v=>`<tr><td><button class="tk" data-t="${esc(v[1])}">${esc(v[1])}</button>${v[2]?`<small style="display:block;color:var(--mute)">일정 ${fmt(v[2])}</small>`:""}</td><td>${fmt(v[4])}</td><td class="n">${usd(v[5])}</td><td class="n">${usd(v[6])}</td><td class="n">${pc(v[7])}</td><td class="n">${wonc(UNIT*v[7]/100)}</td><td class="n">${v[8]==null?"–":pc(v[7]-v[8])}</td>${done?`<td>${fmt(v[9])}</td>${why(v[11])}`:why(v[10])}</tr>`).join("")}</tbody></table></div>`;
-h+=`<section class="model" id="m-X"><div class="mh"><h2>Bio X <span>Claude 자율투자</span></h2><div class="mr">${ret==null?"–":pc(ret)}</div></div>
-<p>정해진 규칙 없이 제가(Claude) 매일 아침 점수, 일정, 새 임상 결과, 가이드의 연구 결과를 보고 직접 사고팔아요. 종목당 1,000만원, 최대 10종목이에요. 판단은 미국 장이 끝난 뒤에 하고, <b>다음 거래일 종가</b>에 체결돼서 미리 본 가격으로 사는 일은 없어요. 산 이유와 판 이유를 모두 남겨요.</p>
+{const XT=MX,XB=P.xbi,cur=t=>{const c=co.find(x=>x.t===t);return c&&c.px.length?c.px[0]:null};
+const XV=XT.map(r=>{const p1=r.out?r.p1:cur(r.t),x1=r.out?r.x1:XB;return {...r,cur:p1,ret:p1&&r.p0?(p1/r.p0-1)*100:null,xr:x1&&r.x0?(x1/r.x0-1)*100:null}}).filter(v=>v.ret!=null);
+const n=XV.length,inv=n*UNIT,val=XV.reduce((a,v)=>a+UNIT*(1+v.ret/100),0),xv=XV.reduce((a,v)=>a+UNIT*(1+(v.xr||0)/100),0);
+const open=XV.filter(v=>!v.out),closed=XV.filter(v=>v.out),ret=n?(val/inv-1)*100:null,xret=n?(xv/inv-1)*100:null;
+h=h.replace("</div>\n<p class=\"note\" style=\"margin-top:6px\">",`<a class="mcard" href="#m-X"><div class="mn">Bio X<small>내가 직접 투자</small></div><div class="mr">${ret==null?"–":pc(ret)}</div><div class="ms">XBI ${xret==null?"–":pc(xret)} · 보유 ${open.length} · 끝남 ${closed.length}</div></a></div>\n<p class="note" style="margin-top:6px">`);
+const tx=(L,done)=>`<div style="overflow-x:auto"><table class="trk mt"><thead><tr><th>종목</th><th>매수일</th><th class="n">평단</th><th class="n">${done?"매도가":"현재가"}</th><th class="n">수익률</th><th class="n">손익</th><th class="n">XBI 대비</th>${done?"<th>매도일</th>":"<th></th>"}</tr></thead><tbody>${L.map(v=>`<tr><td><button class="tk" data-t="${esc(v.t)}">${esc(v.t)}</button></td><td>${fmt(v.in)}</td><td class="n">${usd(v.p0)}</td><td class="n">${usd(v.cur)}</td><td class="n">${pc(v.ret)}</td><td class="n">${wonc(UNIT*v.ret/100)}</td><td class="n">${v.xr==null?"–":pc(v.ret-v.xr)}</td>${done?`<td>${fmt(v.out)}</td>`:`<td><button class="xsell" data-t="${esc(v.t)}">매도</button></td>`}</tr>`).join("")}</tbody></table></div>`;
+h+=`<section class="model" id="m-X"><div class="mh"><h2>Bio X <span>내가 직접 투자</span></h2><div class="mr">${ret==null?"–":pc(ret)}</div></div>
+<p>종목을 눌러 나오는 창에서 <b>Bio X 매수</b> 버튼을 누르면 1,000만원어치를 사요(최대 10종목). 가격은 사이트의 최신 종가(${esc(PDATE)} 아침 기준 전날 미국 종가)예요. 관심 종목처럼 <b>이 브라우저에만 저장</b>돼서 다른 사람에게는 안 보이고, 방문 기록을 지우면 사라져요.</p>
 <div class="pfg"><div class="pfc"><div class="l">평가금액</div><div class="v">${n?won(val):"–"}</div><div>원금 ${won(inv)} · 손익 ${n?wonc(val-inv):"–"}</div></div>
 <div class="pfc"><div class="l">같은 돈으로 XBI를 샀다면</div><div class="v">${n?won(xv):"–"}</div><div>손익 ${n?wonc(xv-inv):"–"} · XBI보다 ${n?pc(ret-xret):"–"}</div></div></div>
-${XP.length?`<h3>체결 대기 ${XP.length}건</h3><div style="overflow-x:auto"><table class="trk mt"><thead><tr><th>주문일</th><th>종목</th><th>주문</th><th>이유</th></tr></thead><tbody>${XP.map(o=>`<tr><td>${fmt(o[0])}</td><td><button class="tk" data-t="${esc(o[1])}">${esc(o[1])}</button></td><td>${o[2]==="buy"?"매수":"매도"}</td>${why(o[3])}</tr>`).join("")}</tbody></table></div><p class="note">다음 거래일 종가로 체결돼요.</p>`:""}
-<h3>보유 종목 ${open.length}개</h3>${open.length?tx(open,false):`<p style="color:var(--mute)">지금 보유 중인 종목이 없어요.</p>`}
+<h3>보유 종목 ${open.length}개</h3>${open.length?tx(open,false):`<p style="color:var(--mute)">아직 산 종목이 없어요. 스크리너나 주요 일정에서 종목을 눌러 사 보세요.</p>`}
 ${closed.length?`<h3>끝난 거래 ${closed.length}건</h3>${tx(closed.slice().reverse(),true)}`:""}</section>`}
 const E=T.events||[];h+=`<section class="model"><h2>임상 결과 발표 전후 주가</h2>`+(E.length?`<div style="overflow-x:auto"><table class="trk mt"><thead><tr><th>회사</th><th>발표일</th><th>결과</th><th class="n">발표 전 한 달</th><th class="n">발표 직후(이틀)</th><th class="n">지금까지</th></tr></thead><tbody>${E.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr><td><button class="tk" data-t="${esc(e.t)}">${esc(e.t)}</button></td><td>${fmt(e.date)}</td><td><span class="oc ${e.out}">${OC[e.out]}</span></td><td class="n">${pc(e.pre30)}</td><td class="n">${pc(e.day)}</td><td class="n">${pc(e.now)}</td></tr>`).join("")}</tbody></table></div><p class="note">"발표 전 한 달"이 크게 올랐다면 기대감이 미리 반영된 거예요.</p>`:`<p style="color:var(--mute)">주가 기록이 쌓이면 임상 결과마다 발표 전후 주가 변화가 나와요.</p>`)+`</section>`;
 el.innerHTML=h};trust();
-$("trustbox").addEventListener("click",e=>{const b=e.target.closest("button.tk");if(b)openD(b.dataset.t)});
+$("trustbox").addEventListener("click",e=>{const s=e.target.closest("button.xsell");if(s){xTrade(s.dataset.t);return}const b=e.target.closest("button.tk");if(b)openD(b.dataset.t)});
 const TABS=["watch","map","screener","schedule","results","trust","guide","timing"];
 const route=()=>{const h=location.hash.slice(1);const t=TABS.includes(h)?h:"map";document.querySelectorAll("[data-tab]").forEach(el=>{el.hidden=el.dataset.tab!==t});document.querySelectorAll(".navtabs a").forEach(a=>a.setAttribute("aria-current",(a.dataset.go===t||(t==="timing"&&a.dataset.go==="guide"))?"page":"false"));document.querySelectorAll(".gsub a").forEach(a=>a.setAttribute("aria-current",a.dataset.sub===t?"page":"false"));window.scrollTo(0,0)};
 addEventListener("hashchange",route);route();
