@@ -1,5 +1,5 @@
 """Render data/study/summary.json into data/timing.html (the "투자 시기 적절성" guide section)."""
-import json, os
+import csv, json, os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 S = json.load(open(os.path.join(ROOT, "data", "study", "summary.json")))
@@ -37,6 +37,18 @@ def row(group, label):
             f'<td class="n">{pc(b and b["mean"])}</td><td class="n">{pc(c and c["mean"])}</td><td class="n">{pc(b and b["worst"])}</td></tr>')
 
 
+R = {}
+for r in csv.DictReader(open(os.path.join(ROOT, "data", "study", "returns.csv"))):
+    if r["entry"] == "60": R.setdefault((r["t"], r["date"]), {})[r["exit"]] = r
+J = []
+for (t, d), v in R.items():
+    if "pre" in v and "d1" in v:
+        a, b = float(v["pre"]["ret"]), float(v["d1"]["ret"])
+        J.append((((1 + b / 100) / (1 + a / 100) - 1) * 100, t, d, v["pre"]["type"], v["pre"]["drug"]))
+J.sort()
+NJ = len(J); UP20 = sum(1 for x in J if x[0] >= 20); UP10 = sum(1 for x in J if x[0] >= 10); DN20 = sum(1 for x in J if x[0] <= -20)
+def jrow(x): return f'<tr><td><b>{x[1]}</b> {x[4].title() if x[4] else ""}</td><td>{x[2]}</td><td><span class="oc {'pos' if x[3]=='approval' else 'neg'}">{'승인' if x[3]=='approval' else '거절'}</span></td><td class="n">{pc(x[0])}</td></tr>'
+JUMPS = "".join(jrow(x) for x in J[::-1][:6]); DROPS = "".join(jrow(x) for x in J[:6])
 bt, bs = S["by_type"], S["by_size"]
 html = f'''<h1>투자 시기 적절성</h1>
 <p class="lede">2020~2025년 실제 FDA 결정 <b>{S["events"]}건</b>(승인 {bt["approval"]}건, 거절(CRL) {bt["crl"]}건)을 모아, 결정일 전후 언제 사고팔았으면 수익이 가장 좋았는지 계산했어요. 모든 수익은 같은 기간 <b>XBI</b>(바이오 ETF)를 산 경우와 비교했어요.</p>
@@ -62,6 +74,12 @@ html = f'''<h1>투자 시기 적절성</h1>
 {row("approval", "승인된 경우")}{row("crl", "거절(CRL)된 경우")}{row("small_approval", "작은 회사 · 승인")}{row("small_crl", "작은 회사 · 거절")}{row("mid", "중간 회사 (거래대금 500만~5,000만 달러)")}{row("large", "큰 회사 (5,000만 달러 이상)")}
 </tbody></table></div>
 <p class="note">결정 전에 오르는 폭(런업)은 승인·거절과 상관없이 비슷했어요. 그래서 "결과를 모르고도" 전날 팔면 수익을 낼 수 있었던 거예요. 큰 회사는 결정이 주가에 거의 영향이 없어요.</p>
+
+<h2 style="margin-top:36px">결정 당일 폭등한 경우도 있었을까?</h2>
+<p class="lede">있었어요. 전날 팔면 이런 대박은 놓쳐요. 하지만 같은 수만큼 폭락도 있었어요. {NJ}건 중 결정 하루 만에 <b>+20% 넘게 오른 경우는 {UP20}건</b>, <b>-20% 넘게 떨어진 경우는 {DN20}건</b>이었어요.</p>
+<div class="gcols"><div><h3 style="font-size:16px;margin:12px 0 4px">하루 상승 상위 (전날 종가 → 다음 날)</h3><table class="trk"><tbody>{JUMPS}</tbody></table></div>
+<div><h3 style="font-size:16px;margin:12px 0 4px">하루 하락 상위</h3><table class="trk"><tbody>{DROPS}</tbody></table></div></div>
+<p class="note">폭등은 대부분 시장이 승인을 의심하던 약(예: 아두헬름)이었고, 폭락은 모두 거절이었어요. 결과를 미리 알 수 없으니, 들고 간다면 잃어도 괜찮은 금액만 넣으세요.</p>
 
 <h2 style="margin-top:36px">임상 결과 발표는 어떨까</h2>
 <p class="lede">임상 발표는 날짜가 미리 정해지지 않아서 같은 방법으로 계산하기 어려워요. 그래서 기존 연구를 정리했어요.</p>
