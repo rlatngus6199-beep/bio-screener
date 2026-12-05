@@ -1,0 +1,43 @@
+{
+ "note": "alias: other sponsor names a company uses on ClinicalTrials.gov. drugs: old code names of pipeline drugs (searched as interventions). Add entries when a company's trials are missing.",
+ "alias": {
+  "ANNX": ["Annexon"],
+  "BMY": ["Bristol-Myers Squibb", "Celgene"],
+  "JNJ": ["Janssen", "Johnson & Johnson"],
+  "LLY": ["Eli Lilly", "Lilly"],
+  "MRK": ["Merck Sharp & Dohme"],
+  "AZN": ["AstraZeneca"],
+  "NVO": ["Novo Nordisk"],
+  "GSK": ["GlaxoSmithKline", "ViiV Healthcare"],
+  "SNY": ["Sanofi", "Genzyme"],
+  "NVS": ["Novartis"],
+  "TAK": ["Takeda"],
+  "ABBV": ["AbbVie", "Allergan"],
+  "REGN": ["Regeneron"],
+  "VRTX": ["Vertex"],
+  "BIIB": ["Biogen"],
+  "GILD": ["Gilead", "Kite"],
+  "PFE": ["Pfizer"],
+  "AMGN": ["Amgen"],
+  "ARGX": ["argenx"],
+  "CGEM": ["Cullinan"],
+  "SMMT": ["Summit Therapeutics", "Akeso"],
+  "QURE": ["uniQure"],
+  "NTLA": ["Intellia"],
+  "INBX": ["Inhibrx"],
+  "PRAX": ["Praxis Precision"],
+  "BBIO": ["BridgeBio", "QED Therapeutics", "Calcilytix", "Eidos", "ML Bio Solutions"]
+ },
+ "drugs": {
+  "ANNX": ["ANX007", "ANX005"],
+  "NTLA": ["NTLA-2002", "NTLA-2001"],
+  "QURE": ["AMT-130"],
+  "PRAX": ["PRAX-628", "PRAX-562", "PRAX-944", "PRAX-222"],
+  "BBIO": ["BBP-418", "acoramidis"],
+  "SMMT": ["ivonescimab", "SMT112"],
+  "CGEM": ["CLN-081", "TAS6417"],
+  "AQST": ["AQST-109"],
+  "PVLA": ["QTORIN"],
+  "MLYS": ["MLS-101"]
+ }
+}

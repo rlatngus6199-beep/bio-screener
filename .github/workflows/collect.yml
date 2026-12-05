@@ -8,23 +8,35 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Collect trials from ClinicalTrials.gov
-        run: python3 collector/collect_trials.py data/companies.json data/trials.json
-      - name: Collect prices and market caps
+      - name: Prices, market caps, new listings / delistings (Nasdaq)
         continue-on-error: true
-        run: python3 collector/collect_prices.py site/raw.txt data/prices.json
+        run: python3 collector/collect_prices.py site/raw.txt data/prices.json data/universe.json
+      - name: Cash runway (SEC filings)
+        continue-on-error: true
+        run: python3 collector/collect_cash.py site/raw.txt data/cash.json
+      - name: Rebuild company list
+        run: python3 site/gen.py
+      - name: Collect trials from ClinicalTrials.gov
+        continue-on-error: true
+        run: python3 collector/collect_trials.py data/companies.json data/trials.json data/sponsor_alias.json
+      - name: Price history (chart)
+        continue-on-error: true
+        run: python3 collector/collect_history.py site/raw.txt data/prices.json data/history
+      - name: Score track record
+        continue-on-error: true
+        run: python3 collector/track.py
       - name: Rebuild page
         run: python3 site/gen.py
       - name: Commit if changed
         run: |
           git config user.name "bio-screener-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ site/index.html
+          git add data/ site/index.html site/raw.txt
           git diff --cached --quiet || git commit -m "Update trials and prices $(date -u +%F)"
-          git push
+          for i in 1 2 3; do git push && break; git pull --rebase; done

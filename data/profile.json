@@ -1,0 +1,1002 @@
+{
+ "updated": "2026-12-05",
+ "note": "Per-ticker profile. pipe: [drug, indication(ko), stage '1'|'2'|'3'|'F'(FDA 심사)|'A'(승인)]",
+ "p": {
+  "ABBV": {
+   "ko": "애브비",
+   "note": "휴미라 이후 스카이리치·린버크로 면역 분야를 이어가고 있어요.",
+   "site": "abbvie.com"
+  },
+  "ACAD": {
+   "site": "acadia.com",
+   "pipe": [
+    [
+     "Nuplazid",
+     "파킨슨병 정신증",
+     "A"
+    ],
+    [
+     "Daybue",
+     "레트증후군",
+     "A"
+    ],
+    [
+     "ACP-204",
+     "알츠하이머 정신증",
+     "3"
+    ]
+   ]
+  },
+  "ADMA": {
+   "site": "admabiologics.com",
+   "pipe": [
+    [
+     "Asceniv",
+     "면역결핍(면역글로불린)",
+     "A"
+    ],
+    [
+     "Bivigam",
+     "면역결핍(면역글로불린)",
+     "A"
+    ]
+   ]
+  },
+  "ALNY": {
+   "ko": "앨나일람",
+   "note": "RNAi 기술의 선두. 심장질환 약으로 대형 회사로 올라섰어요.",
+   "site": "alnylam.com",
+   "part": "로슈(zilebesiran), 리제네론",
+   "pipe": [
+    [
+     "Amvuttra",
+     "ATTR 심근병증·신경병증",
+     "A"
+    ],
+    [
+     "nucresiran",
+     "ATTR",
+     "3"
+    ],
+    [
+     "zilebesiran",
+     "고혈압(로슈 공동)",
+     "3"
+    ],
+    [
+     "mivelsiran",
+     "알츠하이머",
+     "1"
+    ]
+   ]
+  },
+  "AMGN": {
+   "ko": "암젠",
+   "note": "오래된 대형 바이오. 비만 신약 후보로 다시 주목받았어요.",
+   "site": "amgen.com"
+  },
+  "ANNX": {
+   "ko": "애넥슨",
+   "note": "보체(C1q)를 막는 항체로 신경·안과 질환을 치료하려는 회사예요.",
+   "site": "annexonbio.com",
+   "pipe": [
+    [
+     "tanruprubart",
+     "길랭-바레 증후군",
+     "2"
+    ],
+    [
+     "vonaprument",
+     "지도형 위축(안과)",
+     "3"
+    ]
+   ]
+  },
+  "APMD": {
+   "ko": "앱니메드",
+   "note": "수면무호흡증 먹는 약을 개발해요.",
+   "site": "apnimed.com",
+   "pipe": [
+    [
+     "AD109(Oxnimbi)",
+     "폐쇄성 수면무호흡증",
+     "F"
+    ]
+   ]
+  },
+  "AQST": {
+   "ko": "아퀘스티브",
+   "note": "필름형 약 제조 회사. 주사 없는 에피네프린 필름으로 재도전해요.",
+   "site": "aquestive.com",
+   "part": "Eton(Libervant 판매), Indivior(위탁생산)",
+   "pipe": [
+    [
+     "Anaphylm",
+     "아나필락시스(필름형 에피네프린)",
+     "F"
+    ],
+    [
+     "Libervant",
+     "소아 뇌전증 발작",
+     "F"
+    ]
+   ]
+  },
+  "ARGX": {
+   "ko": "아젠엑스",
+   "note": "중증근무력증 치료제 비브가트로 빠르게 성장한 면역 전문 회사예요.",
+   "site": "argenx.com",
+   "part": "할로자임(피하주사 기술)",
+   "pipe": [
+    [
+     "Vyvgart",
+     "중증근무력증·CIDP",
+     "A"
+    ],
+    [
+     "Vyvgart",
+     "근염 등 적응증 확대",
+     "3"
+    ],
+    [
+     "empasiprubart",
+     "다초점 운동신경병증",
+     "3"
+    ],
+    [
+     "FB102",
+     "셀리악병",
+     "2"
+    ]
+   ]
+  },
+  "ATRA": {
+   "ko": "아타라",
+   "note": "T세포 치료제로 세 번째 승인 도전 중인 소형사예요.",
+   "site": "atarabio.com",
+   "pipe": [
+    [
+     "tab-cel(Ebvallo)",
+     "EBV 양성 림프증식질환(유럽 승인)",
+     "F"
+    ]
+   ]
+  },
+  "AXSM": {
+   "ko": "액섬",
+   "note": "우울증 약 오베리티 등을 파는 신경정신 전문 회사예요.",
+   "site": "axsome.com",
+   "pipe": [
+    [
+     "Auvelity",
+     "우울증",
+     "A"
+    ],
+    [
+     "Symbravo",
+     "편두통",
+     "A"
+    ],
+    [
+     "Sunosi",
+     "기면증 졸음",
+     "A"
+    ],
+    [
+     "AXS-12",
+     "탈력발작",
+     "F"
+    ],
+    [
+     "solriamfetol",
+     "폭식장애·ADHD 등",
+     "3"
+    ]
+   ]
+  },
+  "AZN": {
+   "ko": "아스트라제네카",
+   "note": "항암 파이프라인이 강하고 희귀질환까지 폭넓게 갖고 있어요.",
+   "site": "astrazeneca.com"
+  },
+  "BBIO": {
+   "ko": "브릿지바이오",
+   "note": "심장 아밀로이드증 약 아트루비 출시 후 희귀질환 신약을 이어가요.",
+   "site": "bridgebio.com",
+   "part": "바이엘(유럽 판매)",
+   "pipe": [
+    [
+     "Attruby",
+     "ATTR 심근병증",
+     "A"
+    ],
+    [
+     "BBP-418",
+     "지대형 근이영양증 2I",
+     "F"
+    ],
+    [
+     "infigratinib",
+     "연골무형성증",
+     "F"
+    ],
+    [
+     "encaleret",
+     "ADH1(저칼슘혈증)",
+     "F"
+    ]
+   ]
+  },
+  "BIIB": {
+   "ko": "바이오젠",
+   "note": "다발성경화증·알츠하이머 등 신경계 전문이에요.",
+   "site": "biogen.com"
+  },
+  "BLTE": {
+   "ko": "벨라이트",
+   "note": "유전성 황반변성 신약에 집중해요.",
+   "site": "belitebio.com",
+   "pipe": [
+    [
+     "tinlarebant",
+     "스타가르트병",
+     "F"
+    ],
+    [
+     "tinlarebant",
+     "지도형 위축",
+     "3"
+    ]
+   ]
+  },
+  "BMY": {
+   "ko": "BMS",
+   "note": "옵디보 등 항암 중심. 신경정신 분야로도 넓히는 중이에요.",
+   "site": "bms.com"
+  },
+  "BNTX": {
+   "ko": "바이오엔텍"
+  },
+  "CGEM": {
+   "ko": "컬리넌",
+   "note": "다이호와 함께 폐암 표적치료제를 개발해요.",
+   "site": "cullinantherapeutics.com",
+   "part": "다이호(Taiho, 판매·허가), Genrix(라이선스)",
+   "pipe": [
+    [
+     "zipalertinib",
+     "EGFR 엑손20 폐암 2차",
+     "F"
+    ],
+    [
+     "zipalertinib+항암",
+     "EGFR 엑손20 폐암 1차",
+     "3"
+    ],
+    [
+     "CLN-049",
+     "급성골수성백혈병",
+     "2"
+    ],
+    [
+     "CLN-978",
+     "루푸스 등 자가면역",
+     "1"
+    ]
+   ]
+  },
+  "COGT": {
+   "ko": "코젠트",
+   "note": "비만세포증 신약 한 가지에 집중해요.",
+   "site": "cogentbio.com",
+   "pipe": [
+    [
+     "bezuclastinib",
+     "비진행성 전신 비만세포증",
+     "F"
+    ],
+    [
+     "bezuclastinib",
+     "진행성 전신 비만세포증",
+     "F"
+    ],
+    [
+     "bezuclastinib+수니티닙",
+     "위장관기질종양(GIST)",
+     "F"
+    ]
+   ]
+  },
+  "CORT": {
+   "ko": "코어셉트",
+   "note": "쿠싱증후군 약 코어릭을 팔고 있어요.",
+   "site": "corcept.com",
+   "pipe": [
+    [
+     "Korlym",
+     "쿠싱증후군",
+     "A"
+    ],
+    [
+     "Lifyorli(relacorilant)",
+     "백금저항성 난소암",
+     "A"
+    ],
+    [
+     "relacorilant",
+     "쿠싱증후군",
+     "F"
+    ],
+    [
+     "dazucorilant",
+     "루게릭병(ALS)",
+     "2"
+    ]
+   ]
+  },
+  "CRSP": {
+   "ko": "크리스퍼",
+   "note": "버텍스와 함께 첫 CRISPR 유전자 치료제 카제비를 승인받았어요.",
+   "site": "crisprtx.com",
+   "part": "버텍스(카제비)",
+   "pipe": [
+    [
+     "Casgevy",
+     "겸상적혈구병·지중해빈혈(버텍스)",
+     "A"
+    ],
+    [
+     "CTX310",
+     "고지혈증(체내 편집)",
+     "1"
+    ],
+    [
+     "zugo-cel",
+     "자가면역·혈액암",
+     "1"
+    ]
+   ]
+  },
+  "CYTK": {
+   "site": "cytokinetics.com",
+   "part": "로열티파마(로열티 금융)",
+   "pipe": [
+    [
+     "Myqorzo(aficamten)",
+     "폐쇄성 비대심근병증",
+     "A"
+    ],
+    [
+     "aficamten",
+     "비폐쇄성 비대심근병증",
+     "3"
+    ],
+    [
+     "omecamtiv mecarbil",
+     "심부전",
+     "3"
+    ]
+   ]
+  },
+  "DYN": {
+   "ko": "다인",
+   "note": "근육 질환을 겨냥한 표적 올리고 치료제를 개발해요.",
+   "site": "dyne-tx.com",
+   "pipe": [
+    [
+     "z-rostudirsen",
+     "뒤센 근이영양증(엑손51)",
+     "F"
+    ],
+    [
+     "z-basivarsen",
+     "근긴장성 이영양증 1형",
+     "2"
+    ]
+   ]
+  },
+  "EXEL": {
+   "ko": "엑셀리시스",
+   "note": "신장암 약 카보메틱스로 이익을 내는 항암 회사예요.",
+   "site": "exelixis.com",
+   "part": "입센·다케다(해외 판매)",
+   "pipe": [
+    [
+     "Cabometyx",
+     "신장암·간암 등",
+     "A"
+    ],
+    [
+     "zanzalintinib",
+     "대장암 등",
+     "F"
+    ],
+    [
+     "zanzalintinib",
+     "비투명세포 신장암(STELLAR-304)",
+     "3"
+    ]
+   ]
+  },
+  "GILD": {
+   "ko": "길리어드",
+   "note": "HIV 치료제가 캐시카우. 세포치료 항암제로 성장을 노려요.",
+   "site": "gilead.com",
+   "part": "Arcellx 인수(anito-cel)",
+   "pipe": [
+    [
+     "Biktarvy",
+     "HIV 치료",
+     "A"
+    ],
+    [
+     "레나카파비르(Yeztugo)",
+     "HIV 예방, 연 2회 주사",
+     "A"
+    ],
+    [
+     "Trodelvy",
+     "유방암",
+     "A"
+    ],
+    [
+     "anito-cel",
+     "다발골수종",
+     "F"
+    ]
+   ]
+  },
+  "GSK": {
+   "ko": "GSK"
+  },
+  "HALO": {
+   "site": "halozyme.com",
+   "part": "J&J, 로슈, 아젠엑스 등(로열티)",
+   "pipe": [
+    [
+     "ENHANZE",
+     "파트너 약을 피하주사로 바꾸는 기술(다잘렉스·비브가트 등)",
+     "A"
+    ]
+   ]
+  },
+  "INBX": {
+   "ko": "인히브릭스",
+   "note": "희귀 뼈암 항체 신약을 개발해요.",
+   "site": "inhibrx.com",
+   "part": "화이자(특허 라이선스)",
+   "pipe": [
+    [
+     "ozekibart",
+     "연골육종",
+     "F"
+    ],
+    [
+     "ozekibart",
+     "대장암",
+     "2"
+    ],
+    [
+     "ordastobart",
+     "두경부암",
+     "2"
+    ]
+   ]
+  },
+  "INCY": {
+   "site": "incyte.com",
+   "part": "노바티스(해외 자카비)",
+   "pipe": [
+    [
+     "Jakafi",
+     "골수섬유증·진성적혈구증가증",
+     "A"
+    ],
+    [
+     "Opzelura",
+     "아토피·백반증",
+     "A"
+    ],
+    [
+     "Niktimvo",
+     "만성 이식편대숙주병",
+     "A"
+    ],
+    [
+     "INCA033989",
+     "골수섬유증",
+     "3"
+    ],
+    [
+     "povorcitinib",
+     "화농성 한선염",
+     "3"
+    ]
+   ]
+  },
+  "INSM": {
+   "ko": "인스메드",
+   "note": "폐질환 약 브린수프리 출시로 커진 호흡기 전문 회사예요.",
+   "site": "insmed.com",
+   "pipe": [
+    [
+     "Brinsupri",
+     "비낭포성 기관지확장증",
+     "A"
+    ],
+    [
+     "Arikayce",
+     "MAC 폐질환 적응증 확대",
+     "F"
+    ],
+    [
+     "TPIP",
+     "폐동맥고혈압·PH-ILD",
+     "3"
+    ]
+   ]
+  },
+  "JNJ": {
+   "ko": "존슨앤드존슨",
+   "note": "제약 부문은 면역·항암이 중심이에요.",
+   "site": "jnj.com"
+  },
+  "KRYS": {
+   "site": "krystalbio.com",
+   "pipe": [
+    [
+     "Vyjuvek",
+     "이영양성 수포성 표피박리증",
+     "A"
+    ],
+    [
+     "KB407",
+     "낭포성 섬유증",
+     "1"
+    ],
+    [
+     "KB707",
+     "폐암",
+     "1"
+    ]
+   ]
+  },
+  "LLY": {
+   "ko": "일라이 릴리",
+   "note": "비만약 젭바운드·당뇨약 마운자로로 세계 최대 제약사가 됐어요.",
+   "site": "lilly.com"
+  },
+  "MDGL": {
+   "ko": "마드리갈",
+   "note": "지방간염(MASH) 첫 승인약 레즈디프라를 팔고 있어요.",
+   "site": "madrigalpharma.com",
+   "part": "애로우헤드, CSPC, 화이자(도입)",
+   "pipe": [
+    [
+     "Rezdiffra",
+     "지방간염(MASH)",
+     "A"
+    ],
+    [
+     "Rezdiffra",
+     "간경변 동반 MASH",
+     "3"
+    ],
+    [
+     "MGL-2086",
+     "MASH 병용",
+     "1"
+    ]
+   ]
+  },
+  "MIRM": {
+   "site": "mirumpharma.com",
+   "pipe": [
+    [
+     "Livmarli",
+     "희귀 담즙정체 간질환",
+     "A"
+    ],
+    [
+     "Ctexli",
+     "뇌건성 황색종증",
+     "A"
+    ],
+    [
+     "volixibat",
+     "경화성 담관염 등",
+     "2"
+    ]
+   ]
+  },
+  "MLYS": {
+   "ko": "미네랄리스",
+   "note": "고혈압 신약 한 가지에 집중하는 회사예요.",
+   "site": "mineralystx.com",
+   "pipe": [
+    [
+     "lorundrostat",
+     "고혈압",
+     "F"
+    ]
+   ]
+  },
+  "MRK": {
+   "ko": "머크",
+   "note": "면역항암제 키트루다가 주력. 특허 만료 대비로 인수에 적극적이에요.",
+   "site": "merck.com"
+  },
+  "MRNA": {
+   "ko": "모더나",
+   "note": "mRNA 백신 회사. 코로나 이후 암 백신 등으로 전환 중이에요.",
+   "site": "modernatx.com"
+  },
+  "NBIX": {
+   "site": "neurocrine.com",
+   "part": "보이저(유전자치료)",
+   "pipe": [
+    [
+     "Ingrezza",
+     "지연성 운동장애·헌팅턴 무도증",
+     "A"
+    ],
+    [
+     "Crenessity",
+     "선천성 부신과형성증",
+     "A"
+    ],
+    [
+     "osavampator",
+     "우울증 보조",
+     "3"
+    ],
+    [
+     "direclidine",
+     "조현병",
+     "3"
+    ]
+   ]
+  },
+  "NTLA": {
+   "ko": "인텔리아",
+   "note": "몸 안에서 바로 고치는 CRISPR 치료를 개발해요.",
+   "site": "intelliatx.com",
+   "part": "리제네론(공동개발)",
+   "pipe": [
+    [
+     "lonvo-z",
+     "유전성 혈관부종",
+     "F"
+    ],
+    [
+     "nex-z",
+     "ATTR 심근병증",
+     "3"
+    ]
+   ]
+  },
+  "NVO": {
+   "ko": "노보 노디스크",
+   "note": "위고비·오젬픽의 회사. 비만약 경쟁에서 릴리와 맞서고 있어요.",
+   "site": "novonordisk.com"
+  },
+  "NVS": {
+   "ko": "노바티스"
+  },
+  "PFE": {
+   "ko": "화이자",
+   "note": "시젠 인수로 항암 비중을 키웠어요. 코로나 이후 매출 공백을 메우는 중이에요.",
+   "site": "pfizer.com"
+  },
+  "PRAX": {
+   "ko": "프락시스",
+   "note": "뇌전증·본태성 떨림 신약 두 개가 동시에 심사 중이에요.",
+   "site": "praxismedicines.com",
+   "pipe": [
+    [
+     "relutrigine",
+     "SCN2A·SCN8A 뇌전증",
+     "F"
+    ],
+    [
+     "ulixacaltamide",
+     "본태성 떨림",
+     "F"
+    ],
+    [
+     "elsunersen",
+     "SCN2A 뇌전증",
+     "3"
+    ],
+    [
+     "vormatrigine",
+     "국소 발작",
+     "2"
+    ]
+   ]
+  },
+  "PTGX": {
+   "site": "protagonist-inc.com",
+   "part": "J&J(icotrokinra), 다케다(rusfertide)",
+   "pipe": [
+    [
+     "Icotyde(J&J)",
+     "건선 등",
+     "A"
+    ],
+    [
+     "rusfertide(다케다)",
+     "진성적혈구증가증",
+     "A"
+    ],
+    [
+     "PN-881",
+     "면역질환(먹는 IL-17)",
+     "2"
+    ],
+    [
+     "PN-477o",
+     "비만",
+     "1"
+    ]
+   ]
+  },
+  "PVLA": {
+   "ko": "팔벨라",
+   "note": "희귀 피부질환용 바르는 라파마이신을 개발해요.",
+   "site": "palvellatx.com",
+   "part": "Ligand(로열티)",
+   "pipe": [
+    [
+     "QTORIN 라파마이신",
+     "미세낭성 림프관 기형",
+     "F"
+    ],
+    [
+     "QTORIN 라파마이신",
+     "피부 정맥 기형",
+     "2"
+    ]
+   ]
+  },
+  "QURE": {
+   "ko": "유니큐어",
+   "note": "유전자 치료로 헌팅턴병에 도전해요.",
+   "site": "uniqure.com",
+   "part": "CSL 베링(Hemgenix 판매)",
+   "pipe": [
+    [
+     "Hemgenix",
+     "혈우병 B(CSL 판매)",
+     "A"
+    ],
+    [
+     "AMT-130",
+     "헌팅턴병",
+     "F"
+    ],
+    [
+     "AMT-260",
+     "측두엽 뇌전증",
+     "1"
+    ]
+   ]
+  },
+  "REGN": {
+   "ko": "리제네론",
+   "note": "안과약 아일리아와 면역약 듀피젠트(사노피와 공동)로 돈을 벌어요.",
+   "site": "regeneron.com",
+   "part": "사노피(듀피젠트), 바이엘(아일리아 해외)",
+   "pipe": [
+    [
+     "Dupixent",
+     "아토피·천식 등(사노피 공동)",
+     "A"
+    ],
+    [
+     "Eylea HD",
+     "황반변성",
+     "A"
+    ],
+    [
+     "linvoseltamab",
+     "다발골수종",
+     "A"
+    ],
+    [
+     "odronextamab",
+     "림프종 재신청",
+     "F"
+    ],
+    [
+     "fianlimab",
+     "흑색종(1차 시험 실패)",
+     "3"
+    ]
+   ]
+  },
+  "RVMD": {
+   "site": "revmed.com",
+   "pipe": [
+    [
+     "Rasonque",
+     "췌장암 2차",
+     "A"
+    ],
+    [
+     "daraxonrasib",
+     "췌장암·폐암(RASolve 3상)",
+     "3"
+    ],
+    [
+     "zoldonrasib",
+     "KRAS G12D 폐암",
+     "2"
+    ]
+   ]
+  },
+  "RYTM": {
+   "site": "rhythmtx.com",
+   "part": "LG화학(로열티 조정)",
+   "pipe": [
+    [
+     "Imcivree",
+     "유전성·시상하부 비만",
+     "A"
+    ],
+    [
+     "bivamelagon",
+     "시상하부 비만",
+     "3"
+    ]
+   ]
+  },
+  "SMMT": {
+   "site": "smmttx.com",
+   "part": "아케소(라이선스), 아스트라제네카(20억 달러 지분투자)",
+   "pipe": [
+    [
+     "ivonescimab",
+     "EGFR 변이 폐암(2026년 11월 FDA 거절)",
+     "3"
+    ],
+    [
+     "ivonescimab",
+     "1차 비편평 폐암(HARMONi-3)",
+     "3"
+    ],
+    [
+     "ivonescimab",
+     "대장암",
+     "3"
+    ]
+   ]
+  },
+  "SNY": {
+   "ko": "사노피"
+  },
+  "TAK": {
+   "ko": "다케다"
+  },
+  "TEVA": {
+   "ko": "테바"
+  },
+  "TGTX": {
+   "site": "tgtherapeutics.com",
+   "pipe": [
+    [
+     "Briumvi",
+     "다발성경화증",
+     "A"
+    ],
+    [
+     "피하주사 Briumvi",
+     "다발성경화증",
+     "3"
+    ]
+   ]
+  },
+  "UTHR": {
+   "site": "unither.com",
+   "pipe": [
+    [
+     "Tyvaso DPI",
+     "폐동맥고혈압·PH-ILD",
+     "A"
+    ],
+    [
+     "Tyvaso",
+     "특발성 폐섬유증",
+     "3"
+    ],
+    [
+     "ralinepag",
+     "폐동맥고혈압",
+     "F"
+    ]
+   ]
+  },
+  "VKTX": {
+   "ko": "바이킹",
+   "note": "비만 신약 후보로 인수 후보로 자주 거론돼요.",
+   "site": "vikingtherapeutics.com",
+   "pipe": [
+    [
+     "VK2735 주사",
+     "비만(VANQUISH)",
+     "3"
+    ],
+    [
+     "VK2735 경구",
+     "비만",
+     "3"
+    ],
+    [
+     "VK3019",
+     "대사질환",
+     "1"
+    ]
+   ]
+  },
+  "VNDA": {
+   "ko": "반다",
+   "note": "수면·정신과 약을 팔고 있고 피부질환 신약을 신청했어요.",
+   "site": "vandapharma.com",
+   "pipe": [
+    [
+     "Hetlioz",
+     "수면장애",
+     "A"
+    ],
+    [
+     "Fanapt",
+     "조현병·양극성장애",
+     "A"
+    ],
+    [
+     "imsidolimab",
+     "전신 농포성 건선",
+     "F"
+    ]
+   ]
+  },
+  "VRTX": {
+   "ko": "버텍스",
+   "note": "낭포성 섬유증 치료제를 사실상 독점. 통증·신장으로 넓히는 중이에요.",
+   "site": "vrtx.com",
+   "part": "CRISPR(카제비 공동)",
+   "pipe": [
+    [
+     "Trikafta·Alyftrek",
+     "낭포성 섬유증",
+     "A"
+    ],
+    [
+     "Journavx",
+     "급성 통증(비마약성)",
+     "A"
+    ],
+    [
+     "Casgevy",
+     "겸상적혈구병·지중해빈혈",
+     "A"
+    ],
+    [
+     "povetacicept",
+     "IgA 신병증",
+     "F"
+    ],
+    [
+     "zimislecel",
+     "1형 당뇨",
+     "3"
+    ],
+    [
+     "inaxaplin",
+     "APOL1 신장병",
+     "3"
+    ]
+   ]
+  }
+ }
+}

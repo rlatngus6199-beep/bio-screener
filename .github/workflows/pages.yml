@@ -24,7 +24,7 @@ jobs:
         with:
           ref: main
       - name: Prepare site folder
-        run: mkdir -p _site && cp site/index.html _site/index.html
+        run: mkdir -p _site/data && cp site/index.html _site/index.html && if [ -d data/history ]; then cp -r data/history _site/data/history; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
