@@ -1,0 +1,26 @@
+{
+ "updated": "2026-12-05",
+ "results": [
+  {"date":"2026-12-03","t":"BIIB","drug":"리티필리맙 (litifilimab)","ind":"피부 루푸스 / 전신 루푸스","ph":"3상","out":"mixed",
+   "sum":"피부 루푸스(AMETHYST)는 1차 목표 달성: 24주에 피부 증상 70% 이상 좋아진 환자가 위약보다 유의하게 많았어요(p=0.0001). 전신 루푸스 3상 2건(TOPAZ-1·2)은 위약 반응이 높아 1차 목표 실패. 안전성 문제는 없었어요.",
+   "next":"피부 루푸스로 FDA 허가 신청 논의 예정 (혁신치료제 지정 받음)","move":"+15% 안팎","src":"https://www.stocktitan.net/news/BIIB/biogen-announces-topline-phase-3-results-from-the-litifilimab-zld1lz9ichpd.html"},
+  {"date":"2026-11-30","t":"SMMT","drug":"이보네시맙 + 항암화학","ind":"1차 편평 비소세포폐암 (HARMONi-3)","ph":"3상","out":"pos",
+   "sum":"키트루다+항암화학과 직접 비교해 무진행생존(PFS)에서 이겼어요. 병이 나빠지거나 사망할 위험 30% 감소, PFS 중앙값 4.0개월 연장.","next":"전체생존(OS) 데이터와 허가 전략이 다음 관심사","move":"+92%","src":"https://www.fiercebiotech.com/pharma/summit-ivonescimab-beats-keytruda-combo-global-lung-cancer-trial-30-progression-or-death"},
+  {"date":"2026-11-30","t":"ZBIO","drug":"오벡셀리맙 (obexelimab)","ind":"전신 루푸스 (SunStone)","ph":"2상","out":"neg",
+   "sum":"1차 목표(BICLA 반응) 실패. 위약과 차이가 사실상 없었어요(p=0.99).","next":"BMS와 협력 중인 자산이라 후속 개발 방향 확인 필요","move":"하락","src":"https://www.fiercebiotech.com/biotech/zenas-bms-partnered-autoimmune-antibody-fails-phase-2-lupus-trial"},
+  {"date":"2026-11-30","t":"TARA","drug":"TARA-002","ind":"BCG 불응성 방광암 (ADVANCED-2, 중간)","ph":"2상","out":"pos",
+   "sum":"12개월 시점 완전관해 43% (통계 추정치 49%). 중간 결과라 최종 확정은 아니에요.","next":"추가 추적 데이터","move":"","src":"https://ir.protaratx.com/news-releases/news-release-details/protara-reports-updated-interim-advanced-2-results-tara-002"},
+  {"date":"2026-11-30","t":"TLSA","drug":"코 스프레이 포랄루맙","ind":"다계통위축증 (MSA)","ph":"2상","out":"pos",
+   "sum":"회사는 긍정적이라고 발표. 다만 뇌 염증 영상 개선은 환자 3명 수치(13~26% 감소)라 규모가 매우 작아요.","next":"더 큰 시험 필요","move":"+38% (장전)","src":"https://www.tizianalifesciences.com/tiziana-life-sciences-announces-positive-results-from-phase-2-study-of-nasal-foralumab-in-multiple-system-atrophy-msa"},
+  {"date":"2026-11-23","t":"KYMR","drug":"KT-621 (먹는 STAT6 분해제)","ind":"중등도~중증 아토피 피부염 (BROADEN2)","ph":"2b상","out":"pos",
+   "sum":"모든 용량에서 16주 1차·2차 목표를 위약 대비 통계적으로 유의하게 달성. 주사제(듀피젠트)와 경쟁할 먹는 약 후보예요.","next":"3상 진입 준비","move":"+29%","src":"https://finviz.com/news/426223/kymera-therapeutics-shares-surge-29-as-phase-2b-eczema-trial-meets-all-primary-and-secondary-endpoints"},
+  {"date":"2026-11-23","t":"IVVD","drug":"VYD2311 (항체)","ind":"코로나19 예방 (DECLARATION, 중간)","ph":"3상","out":"pos",
+   "sum":"1·2차 목표(항체 수치 기반) 모두 달성. 90일 시점 70~90% 예방 효과가 예측된다고 발표. 실제 감염 예방 결과는 아직 비공개예요.","next":"실제 감염 예방 데이터","move":"","src":"https://investors.invivyd.com/news-releases/news-release-details/invivyd-announces-positive-declaration-trial-data-monoclonal"},
+  {"date":"2026-11-20","t":"PMVP","drug":"레자타포프트 (rezatapopt)","ind":"TP53 Y220C 변이 고형암 (PYNNACLE)","ph":"2상","out":"mixed",
+   "sum":"난소암 환자 65명에서 반응률 48%, 반응 지속 기간 중앙값 10.4개월. 회사는 긍정적이라 했지만 시장 기대에 못 미쳐 주가는 크게 떨어졌어요.","next":"허가 신청 계획","move":"-33%","src":"https://ir.pmvpharma.com/news-releases/news-release-details/pmv-pharmaceuticals-announces-promising-updated-data-pynnacle"},
+  {"date":"2026-11-20","t":"ERAS","drug":"ERAS-0015 (pan-RAS)","ind":"췌장암·폐암 등 고형암","ph":"1상","out":"mixed",
+   "sum":"췌장암·폐암에서 반응 확인, 32mg 용량에서 부작용으로 중단한 환자 0명. 좋은 데이터였지만 주가는 하락했어요.","next":"용량 확정 후 후속 시험","move":"약 -14%","src":"https://investors.erasca.com/news-releases/news-release-details/erasca-reports-broad-and-robust-phase-1-clinical-efficacy-and"},
+  {"date":"2026-11-11","t":"PEPG","drug":"PGN-EDODM1","ind":"근긴장성 이영양증 1형 (FREEDOM2)","ph":"2상","out":"pos",
+   "sum":"10mg/kg 환자 6명에서 13주에 유전자 스플라이싱 교정 46.5%. 전문가들이 동급 최고 수준이라고 평가했어요.","next":"추가 용량·장기 데이터","move":"11월 한 달 +124%","src":"https://www.biospace.com/business/significant-stock-movers-of-november-pepgen-doubles-as-actinogen-craters"}
+ ]
+}

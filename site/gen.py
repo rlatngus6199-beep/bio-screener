@@ -47,8 +47,11 @@ if os.path.exists(tp):
     for k,v in T['trials'].items():
         TR[k]=[[x['nct'],x['type'],x['primary_completion'] or '',1 if x['estimated'] else 0,(x['title'] or '')[:90],(x['conditions'] or [''])[0][:50],(x['drugs'] or [''])[0][:40] if x['drugs'] else ''] for x in v]
 trjs=json.dumps({'d':gen_date,'t':TR},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+rp=os.path.join(os.path.dirname(__file__),'..','data','results.json')
+RS=json.load(open(rp,encoding='utf-8')) if os.path.exists(rp) else {'updated':'','results':[]}
+rsjs=json.dumps(RS,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 tpl=open(__import__('os').path.join(__import__('os').path.dirname(__file__),'tpl.html'),encoding='utf-8').read()
 js=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-open(__import__('os').path.join(__import__('os').path.dirname(__file__),'index.html'),'w',encoding='utf-8').write(tpl.replace('__DATA__',js).replace('__N__',str(len(rows))).replace('__TRIALS__',trjs))
+open(__import__('os').path.join(__import__('os').path.dirname(__file__),'index.html'),'w',encoding='utf-8').write(tpl.replace('__DATA__',js).replace('__N__',str(len(rows))).replace('__TRIALS__',trjs).replace('__RESULTS__',rsjs))
 json.dump(data,open(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','data','companies.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=0)
 print(len(rows))

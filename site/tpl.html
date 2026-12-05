@@ -80,6 +80,19 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,tr
 .list .ev2{color:var(--hot);font-family:"Space Grotesk",sans-serif;white-space:nowrap}
 .more{margin:14px 0 0}
 .tl{background:var(--soft)}
+.rs{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px}
+.rs li{border:1px solid var(--line);border-left:6px solid var(--c,var(--ink));border-radius:8px;padding:16px;background:var(--bg)}
+.rs .hd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mute)}
+.rs .hd .tk{font:700 18px "Space Grotesk",sans-serif;color:var(--ink)}
+.rs h3{font-size:17px;margin:8px 0 2px}
+.rs .ind{font-size:14px;color:var(--mute);margin:0 0 8px}
+.rs p{margin:6px 0;font-size:15px;line-height:1.6}
+.rs .ft{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.oc{display:inline-block;font:700 13px/1.7 "Noto Sans KR",sans-serif;padding:0 8px;border-radius:4px}
+.oc.pos{background:color-mix(in srgb,#1f9d55 18%,transparent);color:light-dark(#137a40,#4fd68a)}
+.oc.neg{background:color-mix(in srgb,var(--hot) 16%,transparent);color:var(--hot)}
+.oc.mixed{background:color-mix(in srgb,#d08a00 18%,transparent);color:light-dark(#8a5a00,#f0b440)}
+.mv.up{color:light-dark(#137a40,#4fd68a);font-weight:700}.mv.dn{color:var(--hot);font-weight:700}
 .tlist{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 32px}
 .tlist li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
 .tlist .dt{font:700 18px/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
@@ -193,7 +206,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 </style>
 </head>
 <body>
-<nav class="nav"><div class="navin"><span class="brand">Bioscreener</span><div class="navtabs" role="tablist"><a href="#map" data-go="map">지도</a><a href="#screener" data-go="screener">스크리너</a><a href="#schedule" data-go="schedule">주요 일정</a><a href="#guide" data-go="guide">신약 개발 가이드</a></div></div></nav>
+<nav class="nav"><div class="navin"><span class="brand">Bioscreener</span><div class="navtabs" role="tablist"><a href="#map" data-go="map">지도</a><a href="#screener" data-go="screener">스크리너</a><a href="#schedule" data-go="schedule">주요 일정</a><a href="#results" data-go="results">임상 결과</a><a href="#guide" data-go="guide">신약 개발 가이드</a></div></div></nav>
 <header class="band" data-tab="map"><div class="wrap">
 <h1>미국 상장 바이오 주식 지도</h1>
 <p class="lede">미국에 상장된 바이오·제약 회사 <b>__N__곳</b>을 <b>분야(가로줄)</b>와 <b>시가총액 규모(세로줄)</b>로 세었어요. 칸이 진할수록 회사가 많고, 빨간 점은 FDA 결정이나 임상 발표를 앞둔 회사가 그 칸에 있다는 뜻이에요. 티커를 누르면 회사 상세 화면이 열려요. 칸을 누르면 아래 목록이 그 회사들로 바뀌어요. 점수로 후보를 고르는 <a href="#screener" style="color:var(--blue)">스크리너</a>와 <a href="#guide" style="color:var(--blue)">신약 개발 가이드</a>는 위쪽 탭에 있어요.</p>
@@ -239,6 +252,14 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 <div class="bar" id="tlf" style="margin-top:14px"><button class="chip" data-f="" aria-pressed="true">전체</button><button class="chip" data-f="fda" aria-pressed="false">FDA 결정만</button><button class="chip" data-f="clin" aria-pressed="false">임상 발표만</button><button class="chip" data-f="auto" aria-pressed="false">3상 결과 예상 (자동 수집)</button></div>
 <p class="note" id="tlnote" style="margin:0 0 6px"></p>
 <ul class="tlist" id="tlist"></ul>
+</div></section>
+
+<section class="band" data-tab="results"><div class="wrap">
+<h1>최근 나온 임상 결과</h1>
+<p class="lede">회사가 발표한 임상 결과를 쉬운 말로 정리했어요. <b>성공</b>은 1차 목표를 달성한 경우, <b>실패</b>는 놓친 경우, <b>엇갈림</b>은 일부만 달성했거나 데이터는 괜찮은데 시장 반응이 나빴던 경우예요. 주가 반응은 발표 당일 기사 기준이에요.</p>
+<div class="bar" id="rsf" style="margin-top:14px"><button class="chip" data-f="" aria-pressed="true">전체</button><button class="chip" data-f="pos" aria-pressed="false">성공</button><button class="chip" data-f="neg" aria-pressed="false">실패</button><button class="chip" data-f="mixed" aria-pressed="false">엇갈림</button></div>
+<ul class="rs" id="rslist"></ul>
+<p class="note" id="rsnote"></p>
 </div></section>
 
 <section class="band guide" data-tab="guide"><div class="wrap">
@@ -318,6 +339,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 {
 const RAW=__DATA__;
 const TRD=__TRIALS__;
+const RES=__RESULTS__;
 const AREAS=[["o","항암"],["m","비만·대사·심혈관·신장"],["r","희귀질환"],["n","신경·정신"],["i","면역·염증·피부·호흡기"],["g","유전자·세포·RNA 치료"],["v","감염·백신"],["e","안과"],["p","플랫폼·도구·로열티"],["x","기타·미분류"]];
 const TIERS=[["초대형",1e5],["대형",1e4],["중형",2e3],["소형",300],["초소형",0]];
 const A=Object.fromEntries(AREAS),$=id=>document.getElementById(id);
@@ -483,13 +505,20 @@ p.innerHTML=`<button class="x" id="dwx" aria-label="닫기">×</button><div clas
 <h4>파이프라인</h4>${c.pipe.length?`<table class="pp"><tbody>${c.pipe.map(([d,ind,s])=>{const k=STG.findIndex(x=>x[0]===s);return `<tr><td>${esc(d)}<small>${esc(ind)}</small></td><td><div class="stg">${STG.map((_,i)=>`<i class="${i<=k?"f":""}"></i>`).join("")}</div><span class="stl">${STG[k]?STG[k][1]:""}</span></td></tr>`}).join("")}</tbody></table><p style="font-size:13px;color:var(--mute);margin-top:8px">주요 약만 골라 정리했어요(2026년 3분기 실적 자료 기준).</p>`:`<p style="color:var(--mute);font-size:14px">아직 정리하지 않았어요. 스크리너 후보부터 채우고 있어요.</p>`}
 <h4>다가오는 주요 일정</h4>${c.ev.length?c.ev.map(e=>`<div class="ev"><div class="when">${fmt(e.date)} · ${dlab(e.date)} <span class="ty ${e.ty}">${TY[e.ty]}</span></div><div><b>${esc(e.drug)}</b> · ${esc(e.ind)}</div><div style="color:var(--mute);margin-top:4px">${esc(e.data)}</div></div>`).join(""):`<p style="color:var(--mute);font-size:14px">확인된 일정이 없어요.</p>`}
 <h4>등록된 임상시험 (자동 수집)</h4>${c.tr.length?`<table class="pp"><tbody>${c.tr.slice(0,15).map(x=>`<tr><td><span class="ty ${x.ty}">${x.ty.slice(1)}상</span> <a href="https://clinicaltrials.gov/study/${esc(x.nct)}" style="color:var(--ink)">${esc(x.ti)}</a><small>${esc([x.drug,x.cond].filter(Boolean).join(" · "))}</small></td><td class="stl" style="text-align:right">${x.d?`결과 ${rwin(x.d)}<br>${x.est?"종료 예정":"종료"} ${fmt(x.d)}`:""}</td></tr>`).join("")}</tbody></table><p style="font-size:13px;color:var(--mute);margin-top:8px">ClinicalTrials.gov, ${esc(TRD.d)} 기준. 결과 예상 시기는 시험 종료일에 1~3개월을 더한 추정이에요. 최근 두 달 안에 끝났거나 1년 반 안에 끝날 시험 ${c.tr.length}건${c.tr.length>15?" 중 15건":""}이에요.</p>`:`<p style="color:var(--mute);font-size:14px">자동 수집에서 찾지 못했어요. 회사 이름과 임상 등록 이름이 다르면 빠질 수 있어요.</p>`}
+${(()=>{const R=RES.results.filter(r=>r.t===c.t);return R.length?`<h4>최근 임상 결과</h4>${R.map(r=>`<div class="ev"><div class="when">${fmt(r.date)} <span class="oc ${r.out}">${OC[r.out]}</span> ${esc(r.ph)}${r.move?` · 주가 ${esc(r.move)}`:""}</div><div><b>${esc(r.drug)}</b> · ${esc(r.ind)}</div><div style="color:var(--mute);margin-top:4px">${esc(r.sum)}</div></div>`).join("")}`:""})()}
 ${sc.length?`<h4>스크리너 점수</h4><p>${sc.map(esc).join("<br>")}</p><p style="font-size:13px;color:var(--mute)">지금 슬라이더 비중 기준이에요.</p>`:""}`;
 $("dw").classList.add("on");document.body.style.overflow="hidden";p.scrollTop=0;$("dwx").focus()};
 const closeD=()=>{$("dw").classList.remove("on");document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()};
 $("dw").addEventListener("click",e=>{if(e.target.id==="dwbg"||e.target.id==="dwx")closeD()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("dw").classList.contains("on"))closeD()});
 /* ---------- tabs ---------- */
-const TABS=["map","screener","schedule","guide"];
+const OC={pos:"성공",neg:"실패",mixed:"엇갈림"};
+const mvc=m=>/-\d|하락/.test(m)?"dn":/\+\d|상승/.test(m)?"up":"";
+const rcard=(r,short)=>{const c=co.find(x=>x.t===r.t);return `<li style="--c:var(--${c?c.a:"ink"})"><div class="hd">${c?`<button class="tk" data-t="${esc(r.t)}">${esc(r.t)}</button>`:`<b class="tk">${esc(r.t)}</b>`}<span>${esc(c?(c.ko||c.n):"")}</span><span class="oc ${r.out}">${OC[r.out]}</span><span class="ty p3">${esc(r.ph)}</span><span>${fmt(r.date)}</span></div><h3>${esc(r.drug)}</h3><p class="ind">${esc(r.ind)}</p><p>${esc(r.sum)}</p>${r.next?`<p style="color:var(--mute);font-size:14px">다음 단계: ${esc(r.next)}</p>`:""}<div class="ft">${r.move?`<span>주가 반응 <span class="mv ${mvc(r.move)}">${esc(r.move)}</span></span>`:""}<a href="${esc(r.src)}" style="color:var(--ink)">원문 보기</a></div></li>`};
+let rsf="";const rs=()=>{const L=RES.results.slice().sort((a,b)=>b.date.localeCompare(a.date)).filter(r=>!rsf||r.out===rsf);$("rslist").innerHTML=L.map(r=>rcard(r)).join("")||`<li>해당하는 결과가 없어요.</li>`;$("rsnote").textContent=`${RES.updated} 기준 ${RES.results.length}건. 매일 새 발표를 찾아 추가해요. 투자 판단은 꼭 원문을 확인한 뒤에 하세요.`;document.querySelectorAll("#rsf .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===rsf))};rs();
+$("rsf").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){rsf=b.dataset.f;rs()}});
+$("rslist").addEventListener("click",e=>{const b=e.target.closest("button.tk");if(b)openD(b.dataset.t)});
+const TABS=["map","screener","schedule","results","guide"];
 const route=()=>{const h=location.hash.slice(1);const t=TABS.includes(h)?h:"map";document.querySelectorAll("[data-tab]").forEach(el=>{el.hidden=el.dataset.tab!==t});document.querySelectorAll(".navtabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.go===t?"page":"false"));window.scrollTo(0,0)};
 addEventListener("hashchange",route);route();
 }
