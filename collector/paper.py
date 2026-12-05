@@ -12,7 +12,7 @@ Runs every morning after prices are collected. Rules (fixed in advance, weights 
 Every trade is compared with XBI (SPDR S&P Biotech ETF) over the same days.
 Bands: 80+ / 60-79 / below 60, plus "top 5" for hold.
 
-Models: Bio A = exit A, Bio B = exit B, Bio C = variant C.
+Models: Bio A = exit A, Bio B = exit B, Bio C = variant C, Bio D = early entry, sold on the result day.
 Usage: python3 collector/paper.py     (reads data/, writes data/paper.json)
 """
 import json, os, sys, datetime, statistics
@@ -76,21 +76,23 @@ def main():
         open_keys.add(key)
 
     # ---------- 단타형 variant C (from the 2020-2025 timing study): buy 85-130 days before an exact date, sell the day before
-    open_c = {tr["key"] for tr in st["trades"] if tr["kind"] == "ev" and tr["strat"] == "C"}
-    for r in sc["ev"]:
-        t, date = r[0], r[1]
-        e = events.get((t, date))
-        if not e or len(date.split("-")) != 3:
-            continue
-        key = f"{t}|{e[1]}|{e[4] if len(e) > 4 else 'fda'}"
-        if key in open_c or not (85 <= (pdate(date) - today).days <= 130) or not balanced(t) or px(t) is None:
-            continue
-        ca = ca_score(cash.get(t), today)
-        s = score({"im": imm(date, today), "da": r[2], "si": r[3], "up": r[4], "ca": ca if ca is not None else r[5]}, FE)
-        st["trades"].append({"kind": "ev", "strat": "C", "key": key, "t": t, "drug": e[1], "type": e[4] if len(e) > 4 else "fda",
-                             "event": date, "score": s, "band": band(s), "in": ds, "p0": px(t), "x0": x_now,
-                             "out": None, "p1": None, "x1": None})
-        open_c.add(key)
+    # variant D: same early entry, sold on the first close after the result is out (result-day sell)
+    for strat in ("C", "D"):
+        open_s = {tr["key"] for tr in st["trades"] if tr["kind"] == "ev" and tr["strat"] == strat}
+        for r in sc["ev"]:
+            t, date = r[0], r[1]
+            e = events.get((t, date))
+            if not e or (strat == "C" and len(date.split("-")) != 3):
+                continue
+            key = f"{t}|{e[1]}|{e[4] if len(e) > 4 else 'fda'}"
+            if key in open_s or not (85 <= (pdate(date) - today).days <= 130) or not balanced(t) or px(t) is None:
+                continue
+            ca = ca_score(cash.get(t), today)
+            s = score({"im": imm(date, today), "da": r[2], "si": r[3], "up": r[4], "ca": ca if ca is not None else r[5]}, FE)
+            st["trades"].append({"kind": "ev", "strat": strat, "key": key, "t": t, "drug": e[1], "type": e[4] if len(e) > 4 else "fda",
+                                 "event": date, "score": s, "band": band(s), "in": ds, "p0": px(t), "x0": x_now,
+                                 "out": None, "p1": None, "x1": None})
+            open_s.add(key)
 
     # ---------- 단타형 exits (and follow event date changes)
     cur_dates = {}
@@ -105,6 +107,15 @@ def main():
         done = False
         if tr["strat"] in ("A", "C"):
             done = exact and (ev_day - today).days <= 1
+        elif tr["strat"] == "D":
+            # first US close after the announcement day = this morning's price 2 days after the event date
+            res = [r for r in results if r["t"] == tr["t"] and r["date"] >= tr["in"]]
+            if exact:
+                done = (today - ev_day).days >= 2
+            if res and (today - datetime.date.fromisoformat(min(r["date"] for r in res))).days >= 2:
+                done = True
+            if not exact and (today - ev_day).days >= 45:
+                done = True
         else:
             res = [r for r in results if r["t"] == tr["t"] and r["date"] >= tr["in"]]
             if exact:
@@ -143,7 +154,7 @@ def main():
         return {"closed": summ(closed), "open": summ(opened)}
 
     tbl = []
-    for kind, strat, label in (("ev", "A", "Bio A"), ("ev", "B", "Bio B"), ("ev", "C", "Bio C")):
+    for kind, strat, label in (("ev", "A", "Bio A"), ("ev", "B", "Bio B"), ("ev", "C", "Bio C"), ("ev", "D", "Bio D")):
         g = [tr for tr in st["trades"] if tr["kind"] == kind and tr["strat"] == strat]
         rows = [{"band": "전체", **stats(g)}] + [{"band": b, **stats([tr for tr in g if tr["band"] == b])} for b, _, _ in BANDS]
         tbl.append({"kind": kind, "strat": strat, "label": label, "rows": rows})
