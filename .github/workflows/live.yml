@@ -1,0 +1,38 @@
+name: Intraday prices
+on:
+  schedule:
+    - cron: "*/15 13-21 * * 1-5"   # every 15 min, Mon-Fri 13:00-21:45 UTC (covers US market hours in summer and winter)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: data-writes
+  cancel-in-progress: false
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Skip when the US market is closed
+        id: open
+        run: |
+          now=$(TZ=America/New_York date +%H%M); dow=$(TZ=America/New_York date +%u)
+          if [ "$dow" -le 5 ] && [ "$now" -ge 0930 ] && [ "$now" -le 1615 ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "market closed ($now ET)"; fi
+      - name: Prices and market caps (Nasdaq screener; no universe changes)
+        if: steps.open.outputs.go == '1'
+        run: python3 collector/collect_prices.py site/raw.txt data/prices.json
+      - name: Rebuild page
+        if: steps.open.outputs.go == '1'
+        run: python3 site/gen.py
+      - name: Commit if changed
+        if: steps.open.outputs.go == '1'
+        run: |
+          git config user.name "bio-screener-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/prices.json data/companies.json site/index.html
+          git diff --cached --quiet || git commit -m "Intraday prices $(TZ=America/New_York date +'%F %H:%M') ET"
+          for i in 1 2 3; do git push && break; git pull --rebase; done

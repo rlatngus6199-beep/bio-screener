@@ -75,7 +75,7 @@ if T:
 tpl = open(os.path.join(HERE, 'tpl.html'), encoding='utf-8').read()
 out = (tpl.replace('__DATA__', dumpjs(data)).replace('__N__', str(len(rows)))
        .replace('__TRIALS__', dumpjs({'d': gen_date, 't': TR})).replace('__RESULTS__', dumpjs(RS))
-       .replace('__PDATE__', PR.get('generated', '')).replace('__CDATE__', CASH.get('generated', ''))
+       .replace('__PDATE__', PR.get('generated', '')).replace('__PAT__', PR.get('at', '') or PR.get('generated', '')).replace('__CDATE__', CASH.get('generated', ''))
        .replace('__SE__', dumpjs(SE)).replace('__SH__', dumpjs(SH)).replace('__TRACK__', dumpjs(TRK))
        .replace('__TIMING__', open(os.path.join(DATA, 'timing.html'), encoding='utf-8').read() if os.path.exists(os.path.join(DATA, 'timing.html')) else '<h1>투자 시기 적절성</h1><p class="lede">2020~2025년 FDA 결정과 임상 발표 전후 주가를 분석하고 있어요. 곧 결과가 여기에 들어가요.</p>'))
 open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(out)

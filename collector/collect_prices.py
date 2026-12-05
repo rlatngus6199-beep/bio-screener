@@ -88,7 +88,8 @@ def main(raw, out, upath=None):
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d")
     if upath:
         universe(raw, by, upath, now)
-    json.dump({"generated": now, "source": "Nasdaq screener", "q": q}, open(out, "w", encoding="utf-8"),
+    at = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
+    json.dump({"generated": now, "at": at, "source": "Nasdaq screener", "q": q}, open(out, "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
     print(f"wrote {out}: {len(q)}/{len(tick)} tickers")
 
