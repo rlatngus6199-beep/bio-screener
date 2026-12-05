@@ -61,7 +61,17 @@ def period_end(s):
     return nxt - datetime.timedelta(days=1)
 
 
-MODELS = (("80", 80, 101), ("70", 70, 80), ("60", 60, 70))
+MODELS = (("80", 80, 101), ("70", 70, 80), ("60", 60, 70), ("D", 60, 101))  # D sells the day BEFORE the event
+
+
+def period_start(s):
+    """First day an event can fall on: exact date -> that day; month/quarter/half/year -> first day of the period."""
+    p = s.split("-"); y = int(p[0])
+    if len(p) == 3: return datetime.date(y, int(p[1]), int(p[2]))
+    if len(p) == 1: return datetime.date(y, 1, 1)
+    if p[1][0] == "Q": return datetime.date(y, (int(p[1][1]) - 1) * 3 + 1, 1)
+    if p[1][0] == "H": return datetime.date(y, 1 if p[1][1] == "1" else 7, 1)
+    return datetime.date(y, int(p[1]), 1)
 
 
 def paper(ev, pr, xnow, today):
@@ -74,16 +84,20 @@ def paper(ev, pr, xnow, today):
     have = {(t["m"], t["t"], t["e"]) for t in st["trades"]}
     for t, e, s, p in ev:
         for m, lo, hi in MODELS:
-            if lo <= s < hi and (m, t, e) not in have and (period_end(e) - today).days >= 0:
+            last = period_start(e) if m == "D" else period_end(e)
+            if lo <= s < hi and (m, t, e) not in have and (last - today).days >= (1 if m == "D" else 0):
                 st["trades"].append({"m": m, "t": t, "e": e, "s": s, "in": ds, "p0": p, "x0": xnow, "out": None})
                 have.add((m, t, e))
     for tr in st["trades"]:
         if tr["out"]: continue
         # the run at 06:xx KST on day D sees the US close of D-1, so D >= event+2 means the day after the event closed
         done = [r["date"] for r in res if r["t"] == tr["t"] and r["date"] >= tr["in"]]
-        end = min([datetime.date.fromisoformat(d) for d in done] + [period_end(tr["e"])])
         cur = (pr.get(tr["t"]) or [None])[0]
-        if (today - end).days >= 2 and cur:
+        if tr["m"] == "D":  # the run on KST day D sees the US close of D-1: D >= event start = sold at the close the day before
+            end = min([datetime.date.fromisoformat(d) for d in done] + [period_start(tr["e"])]); lag = 0
+        else:
+            end = min([datetime.date.fromisoformat(d) for d in done] + [period_end(tr["e"])]); lag = 2
+        if (today - end).days >= lag and cur:
             tr.update(out=ds, p1=cur, x1=xnow)
     st["models"] = [m for m, _, _ in MODELS]
     st["updated"] = ds
