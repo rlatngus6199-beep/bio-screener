@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-05",
+"updated": "2026-12-06",
 "note": "ev: [ticker, event date (must match events.json), data strength 0-10, approval/success signal 0-10, upside 0-10, cash safety 0-10 (auto-replaced when cash.json has data), runway text, why(ko)]. ho: [ticker, cash 0-10, revenue growth, pipeline, external validation, M&A appeal, dilution(low=high), why(ko)]",
 "ev": [
 [
@@ -183,16 +183,6 @@
 "15명 데이터와 외부 대조군에 기대는 신속승인. FDA 입장이 한 번 바뀐 이력이 있어요. 현금은 넉넉해요."
 ],
 [
-"ARGX",
-"2026-12",
-7,
-7,
-2,
-10,
-"흑자",
-"2상에서 효과를 본 약의 3상. 회사가 커서(540억 달러) 결과가 좋아도 주가 반응은 제한적이에요."
-],
-[
 "PRAX",
 "2026-12",
 5,
@@ -361,6 +351,16 @@
 1,
 "",
 "시가총액 8,400만 달러, 현금 990만 달러로 균형 기준 미달이에요."
+],
+[
+"VRTX",
+"2027-02-28",
+8,
+7,
+1,
+10,
+"흑자",
+"단백뇨 49.8% 감소로 데이터가 좋고, 심사 연장은 거절이 아니에요. 다만 회사가 너무 커서(1,310억 달러) 주가 영향은 작아요."
 ]
 ],
 "ho": [

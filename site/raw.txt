@@ -530,8 +530,8 @@ CPHI|China Pharma Holdings|27.31M|x
 SHPH|Shuttle Pharmaceuticals|24.04M|o
 AYTU|Aytu BioPharma|20.97M|x
 TXMD|TherapeuticsMD|20.83M|x
-ASPE|Aspen Neuroscience Inc.|378.0M|x
-BBTX|Bambusa Therapeutics Inc.|797.2M|x
-QGEN|Qiagen N.V.|10.12B|x
-WWB|Windward Bio Group AG|1.91B|x
+ASPE|Aspen Neuroscience Inc.|378.0M|n
+BBTX|Bambusa Therapeutics Inc.|797.2M|i
+QGEN|Qiagen N.V.|10.12B|p
+WWB|Windward Bio Group AG|1.91B|i
 ZOAR|Zoar Limited|498.5M|x

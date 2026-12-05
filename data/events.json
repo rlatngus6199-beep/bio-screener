@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "note": "[date, drug, indication(ko), note(ko), type fda|p1|p2|p3]. date: YYYY-MM-DD exact, or YYYY-MM / YYYY-Q1 / YYYY-H1 / YYYY when the company only gave a window.",
  "events": {
   "GILD": [
@@ -245,15 +245,6 @@
     "fda"
    ]
   ],
-  "ARGX": [
-   [
-    "2026-12",
-    "empasiprubart",
-    "다초점 운동신경병증",
-    "3상 결과 발표 예정. 2상에서 효과 확인",
-    "p3"
-   ]
-  ],
   "INSM": [
    [
     "2027-01-28",
@@ -322,6 +313,15 @@
     "비만",
     "3상 결과. 티르제파타이드 수준이면 인수 후보",
     "p3"
+   ]
+  ],
+  "VRTX": [
+   [
+    "2027-02-28",
+    "povetacicept",
+    "IgA 신증",
+    "가속승인 심사 3개월 연장. RAINIER: 단백뇨 위약 대비 49.8% 더 감소",
+    "fda"
    ]
   ]
  }
