@@ -179,6 +179,7 @@ button.tk{background:none;border:0;padding:0;cursor:pointer;text-align:left;text
 .wl .px{font:700 20px "Space Grotesk",sans-serif;margin:6px 0 2px}.wl .px small{font-size:14px;margin-left:6px}
 .wl .mt{font-size:14px;color:var(--mute);margin:0 0 8px}.wl .rw{font-size:14px;padding:6px 0;border-top:1px solid var(--line)}.wl .rw span{color:var(--mute);margin-right:6px}
 #trustbox .trk th,#trustbox .trk td{white-space:nowrap}
+.gsub .chip{display:inline-flex;align-items:center;text-decoration:none}.gsub .chip[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .trk{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 18px}.trk th{font-weight:500;color:var(--mute);text-align:left;padding:6px;border-bottom:2px solid var(--ink)}.trk td{padding:6px;border-bottom:1px solid var(--line)}.trk td.n{text-align:right;font-family:"Space Grotesk",sans-serif}
 .dw.on{display:block}
 .dw .bg{position:absolute;inset:0;background:rgba(10,12,16,.45)}
@@ -236,7 +237,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 </style>
 </head>
 <body>
-<nav class="nav"><div class="navin"><a class="brand" href="#map" aria-label="Bioscreener 홈"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="dnag" x1="0" x2="1"><stop offset="0" stop-color="#3ee6b5"/><stop offset="1" stop-color="#5aa6f0"/></linearGradient></defs><path d="M9 3c0 9 16 9 16 14S9 22 9 31" fill="none" stroke="url(#dnag)" stroke-width="3" stroke-linecap="round"/><path d="M25 3c0 9-16 9-16 14s16 5 16 14" fill="none" stroke="url(#dnag)" stroke-width="3" stroke-linecap="round" opacity=".55"/><g stroke="#8fd6ff" stroke-width="2" stroke-linecap="round"><line x1="12" y1="8" x2="22" y2="8"/><line x1="13" y1="26" x2="21" y2="26"/><line x1="15" y1="13" x2="19" y2="13"/><line x1="15" y1="21" x2="19" y2="21"/></g></svg><span><span class="w"><span>Bio</span>screener</span><span class="sub">미국 바이오 주식 스크리너</span></span></a><div class="navtabs" role="tablist"><a href="#watch" data-go="watch">★ 관심</a><a href="#map" data-go="map">지도</a><a href="#screener" data-go="screener">스크리너</a><a href="#schedule" data-go="schedule">주요 일정</a><a href="#results" data-go="results">임상 결과</a><a href="#trust" data-go="trust">신뢰도</a><a href="#guide" data-go="guide">신약 개발 가이드</a></div></div></nav>
+<nav class="nav"><div class="navin"><a class="brand" href="#map" aria-label="Bioscreener 홈"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="dnag" x1="0" x2="1"><stop offset="0" stop-color="#3ee6b5"/><stop offset="1" stop-color="#5aa6f0"/></linearGradient></defs><path d="M9 3c0 9 16 9 16 14S9 22 9 31" fill="none" stroke="url(#dnag)" stroke-width="3" stroke-linecap="round"/><path d="M25 3c0 9-16 9-16 14s16 5 16 14" fill="none" stroke="url(#dnag)" stroke-width="3" stroke-linecap="round" opacity=".55"/><g stroke="#8fd6ff" stroke-width="2" stroke-linecap="round"><line x1="12" y1="8" x2="22" y2="8"/><line x1="13" y1="26" x2="21" y2="26"/><line x1="15" y1="13" x2="19" y2="13"/><line x1="15" y1="21" x2="19" y2="21"/></g></svg><span><span class="w"><span>Bio</span>screener</span><span class="sub">미국 바이오 주식 스크리너</span></span></a><div class="navtabs" role="tablist"><a href="#watch" data-go="watch">★ 관심</a><a href="#map" data-go="map">지도</a><a href="#screener" data-go="screener">스크리너</a><a href="#schedule" data-go="schedule">주요 일정</a><a href="#results" data-go="results">임상 결과</a><a href="#trust" data-go="trust">모의투자</a><a href="#guide" data-go="guide">가이드</a></div></div></nav>
 <div class="alerts" id="alerts" hidden></div>
 <header class="band" data-tab="map"><div class="wrap">
 <h1>미국 상장 바이오 주식 지도</h1>
@@ -304,7 +305,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 </div></section>
 
 <section class="band" data-tab="trust"><div class="wrap">
-<h1>신뢰도: 점수대로 샀다면?</h1>
+<h1>모의투자: 점수대로 샀다면?</h1>
 <p class="lede">과거로 돌려 맞추는 대신, <b>오늘부터 앞으로</b> 점수대로 가상으로 사고팔아 기록해요. 규칙은 미리 정해 두고 바꾸지 않아요. 모든 수익률은 같은 기간 <b>XBI</b>(미국 바이오 ETF, 바이오 전체를 그냥 산 경우)와 비교해요.</p>
 <div class="gcols" style="margin-top:18px">
 <div><h3 style="font-size:17px;margin:0 0 6px">단타형 규칙</h3><ul class="tips"><li><b>매수</b>: 주요 일정이 30~60일 남았을 때, 균형 기준(시총 3억 달러↑, 현금 1년↑)을 통과한 회사. 그날 점수를 기록해요.</li><li><b>① 발표 전날 매도</b>: 기대감만 먹고 결과 전에 파는 방식 (날짜가 정확한 일정만)</li><li><b>② 결과까지 보유</b>: 결과를 보고 3일 뒤에 파는 방식</li></ul></div>
@@ -314,7 +315,13 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 <p class="note">믿을 만한 숫자가 되려면 끝난 거래가 점수대마다 최소 20~30건은 필요해요. 단타형은 한 달에 몇 건씩만 생겨서 6개월~1년은 지켜봐야 해요. 투자 권유가 아니에요.</p>
 </div></section>
 
+<section class="band" data-tab="timing"><div class="wrap">
+<div class="tabs gsub" role="tablist" style="margin-bottom:18px"><a class="chip" href="#guide" data-sub="guide">1. 신약 개발 가이드</a><a class="chip" href="#timing" data-sub="timing">2. 투자 시기 적절성</a></div>
+<div id="timingbox"><h1>투자 시기 적절성</h1><p class="lede">2020~2025년 FDA 결정과 임상 발표 전후 주가를 분석하고 있어요. 곧 결과가 여기에 들어가요.</p></div>
+</div></section>
+
 <section class="band guide" data-tab="guide"><div class="wrap">
+<div class="tabs gsub" role="tablist" style="margin-bottom:18px"><a class="chip" href="#guide" data-sub="guide">1. 신약 개발 가이드</a><a class="chip" href="#timing" data-sub="timing">2. 투자 시기 적절성</a></div>
 <h1>신약 개발, 한눈에 보기</h1>
 <p class="lede">새 약 하나가 약국에 나오기까지 보통 10년 넘게 걸리고, 1상에 들어간 약 100개 중 <b>약 8개</b>만 FDA 승인을 받아요. 단계를 하나 넘을 때마다 회사 가치가 크게 바뀌기 때문에 바이오 주가는 이 단계 소식에 크게 움직여요.</p>
 
@@ -565,8 +572,8 @@ const V=(P.view||[]).filter(v=>v[0]==="ev");
 h+=`<h3 style="font-size:17px;margin:26px 0 4px">단타형 모의 거래 목록</h3>`+(V.length?`<div style="overflow-x:auto"><table class="trk"><thead><tr><th>회사</th><th>방식</th><th>일정</th><th class="n">점수</th><th>매수일</th><th>매도일</th><th class="n">수익</th><th class="n">XBI</th></tr></thead><tbody>${V.slice().reverse().map(v=>`<tr><td><button class="tk" data-t="${esc(v[2])}">${esc(v[2])}</button><small style="display:block;color:var(--mute)">${esc(v[3])}</small></td><td>${v[1]==="A"?"①":"②"}</td><td>${fmt(v[4])}</td><td class="n">${v[5]}</td><td>${fmt(v[7])}</td><td>${v[8]?fmt(v[8]):"보유 중"}</td><td class="n">${pc(v[9])}</td><td class="n">${pc(v[10])}</td></tr>`).join("")}</tbody></table></div>`:`<p style="color:var(--mute)">아직 조건(일정 30~60일 전)에 맞는 거래가 없어요.</p>`);
 el.innerHTML=h};trust();
 $("trustbox").addEventListener("click",e=>{const b=e.target.closest("button.tk");if(b)openD(b.dataset.t)});
-const TABS=["watch","map","screener","schedule","results","trust","guide"];
-const route=()=>{const h=location.hash.slice(1);const t=TABS.includes(h)?h:"map";document.querySelectorAll("[data-tab]").forEach(el=>{el.hidden=el.dataset.tab!==t});document.querySelectorAll(".navtabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.go===t?"page":"false"));window.scrollTo(0,0)};
+const TABS=["watch","map","screener","schedule","results","trust","guide","timing"];
+const route=()=>{const h=location.hash.slice(1);const t=TABS.includes(h)?h:"map";document.querySelectorAll("[data-tab]").forEach(el=>{el.hidden=el.dataset.tab!==t});document.querySelectorAll(".navtabs a").forEach(a=>a.setAttribute("aria-current",(a.dataset.go===t||(t==="timing"&&a.dataset.go==="guide"))?"page":"false"));document.querySelectorAll(".gsub a").forEach(a=>a.setAttribute("aria-current",a.dataset.sub===t?"page":"false"));window.scrollTo(0,0)};
 addEventListener("hashchange",route);route();
 }
 </script>
