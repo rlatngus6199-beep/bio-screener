@@ -5,8 +5,8 @@ Runs every morning after prices are collected. Rules (fixed in advance, weights 
 단타형 (event) trades, one per (ticker, drug, event type):
   entry  : the first morning the event is 30-60 days away and the company passes the balanced
            rules (market cap >= $300M, cash >= 1 year). Score with DEFAULT weights is frozen at entry.
-  exit A "발표 전 매도"  : the morning 1 day before an exact event date (exact dates only)
-  variant C: entry 85-130 days before an exact date, exit like A (added after the 2020-2025 timing study)
+  exit A "발표 전 매도"  : the morning before the announced window opens (exact day, or 1st day of the month/quarter/half/year)
+  variant C: entry 85-130 days before the window opens, exit like A (added after the 2020-2026 timing study)
   exit B "결과까지 보유" : 3 days after the event date (exact), or 3 days after a result for the
            ticker appears in results.json, or 45 days after a vague date (Q1, H1 ...) if nothing came out
 Every trade is compared with XBI (SPDR S&P Biotech ETF) over the same days.
@@ -20,6 +20,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from track import load, D, pdate, imm, ca_score, score, FE, FH, KST
 
 BANDS = [("80+", 80, 101), ("60-79", 60, 80), ("<60", 0, 60)]
+
+
+def wstart(s):
+    """First day of the announced window: exact date, month, quarter, half or year."""
+    p = s.split("-"); y = int(p[0])
+    if len(p) == 1: return datetime.date(y, 1, 1)
+    if p[1][0] == "Q": return datetime.date(y, (int(p[1][1]) - 1) * 3 + 1, 1)
+    if p[1][0] == "H": return datetime.date(y, 1 if p[1][1] == "1" else 7, 1)
+    return datetime.date(y, int(p[1]), int(p[2])) if len(p) == 3 else datetime.date(y, int(p[1]), 1)
 
 
 def band(s):
@@ -55,37 +64,19 @@ def main():
         return (m is None or m >= 300) and not (c and c[2] is not None and 0 <= c[2] < 12 and ca_score(c, today) is not None)
 
     # ---------- 단타형 entries
+    # A/C sell before the result, so their clock runs to the START of the announced window
+    # (exact day, or the first day of "2026-12", "2027-Q1", "2027-H1", "2027"). B/D use the window's middle.
     events = {(t, e[0]): e for t, v in ev_all.items() for e in v}
-    open_keys = {tr["key"] for tr in st["trades"] if tr["kind"] == "ev" and tr["strat"] in ("A", "B")}
-    for r in sc["ev"]:
-        t, date = r[0], r[1]
-        e = events.get((t, date))
-        if not e:
-            continue
-        days = (pdate(date) - today).days
-        key = f"{t}|{e[1]}|{e[4] if len(e) > 4 else 'fda'}"
-        if key in open_keys or not (30 <= days <= 60) or not balanced(t) or px(t) is None:
-            continue
-        ca = ca_score(cash.get(t), today)
-        s = score({"im": imm(date, today), "da": r[2], "si": r[3], "up": r[4], "ca": ca if ca is not None else r[5]}, FE)
-        exact = len(date.split("-")) == 3
-        for strat in (["A", "B"] if exact else ["B"]):
-            st["trades"].append({"kind": "ev", "strat": strat, "key": key, "t": t, "drug": e[1], "type": e[4] if len(e) > 4 else "fda",
-                                 "event": date, "score": s, "band": band(s), "in": ds, "p0": px(t), "x0": x_now,
-                                 "out": None, "p1": None, "x1": None})
-        open_keys.add(key)
-
-    # ---------- 단타형 variant C (from the 2020-2025 timing study): buy 85-130 days before an exact date, sell the day before
-    # variant D: same early entry, sold on the first close after the result is out (result-day sell)
-    for strat in ("C", "D"):
+    RULES = {"A": (30, 60, wstart), "B": (30, 60, pdate), "C": (85, 130, wstart), "D": (85, 130, pdate)}
+    for strat, (lo, hi, ref) in RULES.items():
         open_s = {tr["key"] for tr in st["trades"] if tr["kind"] == "ev" and tr["strat"] == strat}
         for r in sc["ev"]:
             t, date = r[0], r[1]
             e = events.get((t, date))
-            if not e or (strat == "C" and len(date.split("-")) != 3):
+            if not e:
                 continue
             key = f"{t}|{e[1]}|{e[4] if len(e) > 4 else 'fda'}"
-            if key in open_s or not (85 <= (pdate(date) - today).days <= 130) or not balanced(t) or px(t) is None:
+            if key in open_s or not (lo <= (ref(date) - today).days <= hi) or not balanced(t) or px(t) is None:
                 continue
             ca = ca_score(cash.get(t), today)
             s = score({"im": imm(date, today), "da": r[2], "si": r[3], "up": r[4], "ca": ca if ca is not None else r[5]}, FE)
@@ -106,7 +97,9 @@ def main():
         ev_day = pdate(tr["event"]); exact = len(tr["event"].split("-")) == 3
         done = False
         if tr["strat"] in ("A", "C"):
-            done = exact and (ev_day - today).days <= 1
+            # sell the morning before the window opens; if a result still came out first, sell right away
+            res = [r for r in results if r["t"] == tr["t"] and r["date"] >= tr["in"]]
+            done = (wstart(tr["event"]) - today).days <= 1 or bool(res)
         elif tr["strat"] == "D":
             # first US close after the announcement day = this morning's price 2 days after the event date
             res = [r for r in results if r["t"] == tr["t"] and r["date"] >= tr["in"]]

@@ -573,9 +573,9 @@ el.innerHTML=h};track();
 $("track").addEventListener("click",e=>{const b=e.target.closest("button.tk");if(b)openD(b.dataset.t)});
 const won=v=>{const a=Math.abs(v),sg=v<0?"-":"";return a>=1e8?`${sg}${(a/1e8).toFixed(2)}억원`:`${sg}${Math.round(a/1e4).toLocaleString()}만원`};
 const wonc=v=>`<span class="mv ${v<0?"dn":v>0?"up":""}">${v>0?"+":""}${won(v)}</span>`;
-const MODELS=[["A","Bio A","기대감 단타","일정 1~2개월 전에 사서 결과 발표 전날 팔아요. 발표 직전 기대감만 노리고, 결과 위험은 피해요.","날짜가 정확한 일정만"],
+const MODELS=[["A","Bio A","기대감 단타","일정 1~2개월 전에 사서 결과 발표 전에 팔아요. 기대감만 노리고, 결과 위험은 피해요.","날짜가 정확하면 전날, \"12월\"·\"1분기\"처럼 기간만 있으면 그 기간이 시작되기 전날 매도"],
 ["B","Bio B","결과 승부","일정 1~2개월 전에 사서 결과를 보고 3일 뒤 팔아요. 좋은 결과의 폭등까지 노리지만, 나쁜 결과면 크게 잃어요.","모든 일정"],
-["C","Bio C","얼리 런업","일정 3~4개월 전에 일찍 사서 결과 발표 전날 팔아요. 2020~2026 FDA 결정 연구에서 가장 좋았던 방식이에요.","날짜가 정확한 일정만"],
+["C","Bio C","얼리 런업","일정 3~4개월 전에 일찍 사서 결과 발표 전에 팔아요. 2020~2026 FDA 결정 연구에서 가장 좋았던 방식이에요.","날짜가 정확하면 전날, 기간만 있으면 그 기간이 시작되기 전날 매도"],
 ["D","Bio D","얼리 + 결과","일정 3~4개월 전에 일찍 사서, 결과가 나온 날 결과가 반영된 첫 종가에 팔아요. 런업과 결과 반응을 모두 가져가요.","모든 일정"]];
 const trust=()=>{const P=PAPER,el=$("trustbox");if(!P||!P.view){el.innerHTML=`<p>내일 아침부터 기록이 시작돼요.</p>`;return}
 const UNIT=1e7,usd=v=>v==null?"–":"$"+(+v).toFixed(2);
