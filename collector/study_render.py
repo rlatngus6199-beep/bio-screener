@@ -51,7 +51,7 @@ def jrow(x): return f'<tr><td><b>{x[1]}</b> {x[4].title() if x[4] else ""}</td><
 JUMPS = "".join(jrow(x) for x in J[::-1][:6]); DROPS = "".join(jrow(x) for x in J[:6])
 bt, bs = S["by_type"], S["by_size"]
 html = f'''<h1>투자 시기 적절성</h1>
-<p class="lede">2020~2025년 실제 FDA 결정 <b>{S["events"]}건</b>(승인 {bt["approval"]}건, 거절(CRL) {bt["crl"]}건)을 모아, 결정일 전후 언제 사고팔았으면 수익이 가장 좋았는지 계산했어요. 모든 수익은 같은 기간 <b>XBI</b>(바이오 ETF)를 산 경우와 비교했어요.</p>
+<p class="lede">2020년 1월~2026년 11월 실제 FDA 결정 <b>{S["events"]}건</b>(승인 {bt["approval"]}건, 거절(CRL) {bt["crl"]}건)을 모아, 결정일 전후 언제 사고팔았으면 수익이 가장 좋았는지 계산했어요. 모든 수익은 같은 기간 <b>XBI</b>(바이오 ETF)를 산 경우와 비교했어요.</p>
 
 <div class="gcols" style="margin-top:18px">
 <div><h3 style="font-size:17px;margin:0 0 6px">한 줄 결론</h3><ul class="tips">

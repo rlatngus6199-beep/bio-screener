@@ -1,4 +1,4 @@
-"""Retrospective study: when is the best time to buy/sell around an FDA decision? (2020-2025)
+"""Retrospective study: when is the best time to buy/sell around an FDA decision? (2020 - Nov 2026)
 
 Events
   - approvals: openFDA drugsfda, original NDA (new molecular entity) / BLA approvals 2020-2025
@@ -51,7 +51,7 @@ def key(name):
 
 def approvals():
     out, skip = [], 0
-    q = 'submissions.submission_type:"ORIG"+AND+submissions.submission_status:"AP"+AND+submissions.submission_status_date:[20200101+TO+20251231]'
+    q = 'submissions.submission_type:"ORIG"+AND+submissions.submission_status:"AP"+AND+submissions.submission_status_date:[20200101+TO+20261130]'
     while skip < 26000:
         j = get(f"https://api.fda.gov/drug/drugsfda.json?search={urllib.parse.quote(q, safe='+:[]')}&limit=1000&skip={skip}")
         if not j or not j.get("results"): break
@@ -61,7 +61,7 @@ def approvals():
             for s in r.get("submissions", []):
                 if s.get("submission_type") != "ORIG" or s.get("submission_status") != "AP": continue
                 d = s.get("submission_status_date", "")
-                if not ("20200101" <= d <= "20251231"): continue
+                if not ("20200101" <= d <= "20261130"): continue
                 cls = (s.get("submission_class_code_description") or s.get("submission_class_code") or "")
                 if app.startswith("NDA") and "New Molecular Entity" not in cls and "TYPE 1" not in cls.upper(): continue
                 prod = (r.get("products") or [{}])[0]
@@ -74,7 +74,7 @@ def approvals():
 
 def crls():
     out = []
-    for y in range(2020, 2026):
+    for y in range(2020, 2027):
         skip = 0
         while True:
             j = get(f"https://api.fda.gov/transparency/crl.json?search=letter_year:{y}&limit=1000&skip={skip}")
@@ -84,7 +84,7 @@ def crls():
                 if re.fullmatch(r"\d{8}", d): d = f"{d[:4]}-{d[4:6]}-{d[6:]}"
                 m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", d)
                 if m: d = f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
-                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d[:10]): continue
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d[:10]) or d[:10] > "2026-11-30": continue
                 app = str(r.get("application_number") or "")
                 if "ANDA" in app.upper(): continue
                 out.append({"type": "crl", "date": d[:10], "company": r.get("company_name", ""), "drug": "", "app": app})
@@ -142,7 +142,7 @@ def main(folder):
         if not p or len(p) < 200: continue
         dates = [x[0] for x in p]
         i0 = next((i for i, d in enumerate(dates) if d >= e["date"]), None)  # first trading day on/after decision
-        if i0 is None or i0 - max(ENTRY) - 60 < 0 or i0 + max(EXIT.values()) >= len(p): continue
+        if i0 is None or i0 - max(ENTRY) - 60 < 0 or i0 + 1 >= len(p): continue
         pre_vol = sorted(c * v for _, c, v in p[i0 - max(ENTRY) - 60:i0 - max(ENTRY)] if v)
         dv = pre_vol[len(pre_vol) // 2] / 1e6 if pre_vol else 0
         size = "small" if dv < 5 else "mid" if dv < 50 else "large"
@@ -151,7 +151,7 @@ def main(folder):
             a = i0 - n
             for ex, off in EXIT.items():
                 b = i0 + off if off > 0 else i0 - 1
-                if b <= a: continue
+                if b <= a or b >= len(p): continue
                 r = (p[b][1] / p[a][1] - 1) * 100
                 xa, xb = xd.get(dates[a]), xd.get(dates[b])
                 x = (xb / xa - 1) * 100 if xa and xb else None

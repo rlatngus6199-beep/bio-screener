@@ -170,7 +170,8 @@ def main():
     for tr in st["trades"]:
         r, x = ret(tr)
         view.append([tr["kind"], tr["strat"], tr["t"], tr.get("drug", ""), tr.get("event", ""), tr["score"], tr["band"], tr["in"],
-                     tr["out"] or "", None if r is None else round(r, 1), None if x is None else round(x, 1)])
+                     tr["out"] or "", None if r is None else round(r, 2), None if x is None else round(x, 2),
+                     tr["p0"], tr["p1"] if tr["out"] else px(tr["t"])])
     st["stats"] = tbl; st["view"] = view; st["updated"] = ds; st["xbi"] = x_now
     json.dump(st, open(D("paper.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"paper: {len(st['trades'])} trades ({sum(1 for t in st['trades'] if t['out'])} closed), XBI={x_now}")
