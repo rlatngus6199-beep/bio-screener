@@ -235,7 +235,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 
 <section class="band tl" data-tab="schedule"><div class="wrap">
 <h1>다가오는 주요 일정</h1>
-<p class="lede">FDA 결정일은 날짜가 정해져 있고, 임상 발표는 회사가 "1분기", "상반기"처럼 기간으로 안내해요. 둘 다 예정이라 미뤄질 수 있어요.</p>
+<p class="lede">FDA 결정일은 날짜가 정해져 있어요. "회사 안내"라고 적힌 임상 결과 발표는 회사가 "12월", "1분기"처럼 직접 밝힌 <b>발표 시기 자체</b>예요. "3상 결과 예상" 버튼은 회사 안내가 없는 시험을 ClinicalTrials.gov 종료일에 1~3개월을 더해 추정한 거예요.</p>
 <div class="bar" id="tlf" style="margin-top:14px"><button class="chip" data-f="" aria-pressed="true">전체</button><button class="chip" data-f="fda" aria-pressed="false">FDA 결정만</button><button class="chip" data-f="clin" aria-pressed="false">임상 발표만</button><button class="chip" data-f="auto" aria-pressed="false">3상 결과 예상 (자동 수집)</button></div>
 <p class="note" id="tlnote" style="margin:0 0 6px"></p>
 <ul class="tlist" id="tlist"></ul>
@@ -293,6 +293,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 
 <h2 style="margin-top:36px">자주 나오는 용어</h2>
 <dl class="gloss">
+<dt>파이프라인</dt><dd>회사가 개발 중인 신약 후보들의 목록이에요. 약들이 1상 → 2상 → 3상으로 관을 따라 흘러가듯 나아간다고 해서 이렇게 불러요. 후보가 많고 후기 단계일수록 회사 가치가 높아요.</dd>
 <dt>톱라인(Topline) 결과</dt><dd>시험이 주요 목표를 달성했는지만 먼저 알리는 첫 발표예요.</dd>
 <dt>주요 평가지표</dt><dd>시험 전에 정해둔 "성공 기준"이에요. 이걸 못 넘으면 다른 수치가 좋아도 실패로 봐요.</dd>
 <dt>위약(플라시보)</dt><dd>약효 성분이 없는 가짜 약이에요. 진짜 약과 비교해서 효과를 증명해요.</dd>
@@ -328,7 +329,7 @@ const addM=(s,n)=>{const d=pd(s);return new Date(d.getFullYear(),d.getMonth()+n,
 const rwin=s=>{const a=addM(s,1),b=addM(s,3),y1=a.getFullYear()%100,y2=b.getFullYear()%100;return `${y1}.${a.getMonth()+1}~${y2!==y1?y2+".":""}${b.getMonth()+1}월`};
 const dd=s=>Math.round((pd(s)-today)/864e5);
 const fmt=s=>{const p=s.split("-");if(!p[1])return `${p[0]}년 중`;if(p[1][0]==="Q")return `${p[0]%100}년 ${p[1][1]}분기`;if(p[1][0]==="H")return `${p[0]%100}년 ${p[1][1]==="1"?"상반기":"하반기"}`;return p[2]?`${p[0]%100}.${+p[1]}.${+p[2]}`:`${p[0]%100}년 ${+p[1]}월`};
-const dlab=s=>{if(!exact(s))return dd(s)<-20?"지남":"예정";const n=dd(s);return n>0?`D-${n}`:n===0?"D-day":"지남"};
+const dlab=s=>{if(!exact(s))return dd(s)<-20?"지남":"회사 안내";const n=dd(s);return n>0?`D-${n}`:n===0?"D-day":"지남"};
 const money=m=>m>=1e6?`$${(m/1e6).toFixed(2)}T`:m>=1e3?`$${(m/1e3).toFixed(m>=1e4?0:1)}B`:`$${Math.round(m)}M`;
 const tierOf=m=>TIERS.findIndex(t=>m>=t[1]);
 const co=RAW.map(r=>{const c={t:r[0],n:r[1],m:r[2],a:r[3],ko:r[4],note:r[5],ev:r[6].map(e=>({date:e[0],drug:e[1],ind:e[2],data:e[3],ty:e[4]||"fda"})).sort((a,b)=>pd(a.date)-pd(b.date)),site:r[7],part:r[8],pipe:r[9]};c.tier=tierOf(c.m);c.tr=(TRD.t[c.t]||[]).map(x=>({nct:x[0],ty:x[1],d:x[2],est:x[3],ti:x[4],cond:x[5],drug:x[6]}));c.auto3=c.tr.filter(x=>x.ty==='p3'&&x.d&&dd(x.d)>=-90&&dd(x.d)<=150);c.next=c.ev.find(e=>dd(e.date)>=(exact(e.date)?0:-20))||null;return c});
@@ -342,7 +343,7 @@ AREAS.map(([k,v],ai)=>`<tr style="--c:var(--${k})"><td><i></i>${v}</td>${grid[ai
 $("fa").innerHTML=`<option value="">모든 분야</option>`+AREAS.map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
 $("ft").innerHTML=`<option value="">모든 규모</option>`+TIERS.map(([h],i)=>`<option value="${i}">${h}</option>`).join("");
 const evs=co.flatMap(c=>c.ev.map(e=>({c,e}))).sort((x,y)=>pd(x.e.date)-pd(y.e.date));
-const TY={fda:"FDA 결정",p1:"1상 발표",p2:"2상 발표",p3:"3상 발표"};let tlf="";
+const TY={fda:"FDA 결정",p1:"1상 결과 발표",p2:"2상 결과 발표",p3:"3상 결과 발표"};let tlf="";
 const auto=co.flatMap(c=>c.auto3.map(x=>({c,x}))).sort((a,b)=>pd(a.x.d)-pd(b.x.d));
 const tl=()=>{$("tlnote").textContent=tlf==="auto"?`ClinicalTrials.gov에서 ${TRD.d} 자동 수집. 앞으로 6개월 안에 결과가 나올 것으로 보이는 3상 ${auto.length}건이에요. 결과 발표 시기는 시험 종료(예정)일에 1~3개월을 더해 추정했어요. 종료일 자체도 회사가 등록한 예상치라 밀릴 수 있어요.`:"";
 if(tlf==="auto"){$("tlist").innerHTML=auto.map(({c,x})=>`<li data-t="${esc(c.t)}" style="--c:var(--${c.a})" tabindex="0"><div class="dt">${rwin(x.d)}<span>결과 예상</span></div><div><span class="ty p3">3상 결과</span> <b>${esc(c.t)}</b> ${esc(c.ko||c.n)} · ${esc(x.drug||x.cond)}<p>${esc(x.ti)}<br>시험 ${x.est?"종료 예정":"종료"}: ${fmt(x.d)}</p></div></li>`).join("");document.querySelectorAll("#tlf .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===tlf));return}
