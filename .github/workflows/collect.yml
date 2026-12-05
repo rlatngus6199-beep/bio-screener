@@ -1,7 +1,7 @@
 name: Collect trial catalysts
 on:
   schedule:
-    - cron: "0 21 * * *"   # every day 06:00 KST
+    - cron: "30 21 * * *"   # every day 06:30 KST (after US close)
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -16,12 +16,15 @@ jobs:
           python-version: "3.12"
       - name: Collect trials from ClinicalTrials.gov
         run: python3 collector/collect_trials.py data/companies.json data/trials.json
+      - name: Collect prices and market caps
+        continue-on-error: true
+        run: python3 collector/collect_prices.py site/raw.txt data/prices.json
       - name: Rebuild page
         run: python3 site/gen.py
       - name: Commit if changed
         run: |
           git config user.name "bio-screener-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/trials.json site/index.html data/companies.json
-          git diff --cached --quiet || git commit -m "Update trial catalysts $(date -u +%F)"
+          git add data/ site/index.html
+          git diff --cached --quiet || git commit -m "Update trials and prices $(date -u +%F)"
           git push

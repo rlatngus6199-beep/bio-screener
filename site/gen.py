@@ -11,34 +11,20 @@ NOTE={
 "GILD":"HIV 치료제가 캐시카우. 세포치료 항암제로 성장을 노려요.","REGN":"안과약 아일리아와 면역약 듀피젠트(사노피와 공동)로 돈을 벌어요.","AMGN":"오래된 대형 바이오. 비만 신약 후보로 다시 주목받았어요.","VRTX":"낭포성 섬유증 치료제를 사실상 독점. 통증·신장으로 넓히는 중이에요.","BIIB":"다발성경화증·알츠하이머 등 신경계 전문이에요.","ALNY":"RNAi 기술의 선두. 심장질환 약으로 대형 회사로 올라섰어요.","ARGX":"중증근무력증 치료제 비브가트로 빠르게 성장한 면역 전문 회사예요.",
 "EXEL":"신장암 약 카보메틱스로 이익을 내는 항암 회사예요.","CORT":"쿠싱증후군 약 코어릭을 팔고 있어요.","MDGL":"지방간염(MASH) 첫 승인약 레즈디프라를 팔고 있어요.","BBIO":"심장 아밀로이드증 약 아트루비 출시 후 희귀질환 신약을 이어가요.","INSM":"폐질환 약 브린수프리 출시로 커진 호흡기 전문 회사예요.","VNDA":"수면·정신과 약을 팔고 있고 피부질환 신약을 신청했어요.","AXSM":"우울증 약 오베리티 등을 파는 신경정신 전문 회사예요.","AQST":"필름형 약 제조 회사. 주사 없는 에피네프린 필름으로 재도전해요.","CRSP":"버텍스와 함께 첫 CRISPR 유전자 치료제 카제비를 승인받았어요.",
 "MLYS":"고혈압 신약 한 가지에 집중하는 회사예요.","VKTX":"비만 신약 후보로 인수 후보로 자주 거론돼요.","COGT":"비만세포증 신약 한 가지에 집중해요.","DYN":"근육 질환을 겨냥한 표적 올리고 치료제를 개발해요.","PVLA":"희귀 피부질환용 바르는 라파마이신을 개발해요.","BLTE":"유전성 황반변성 신약에 집중해요.","PRAX":"뇌전증·본태성 떨림 신약 두 개가 동시에 심사 중이에요.","APMD":"수면무호흡증 먹는 약을 개발해요.","CGEM":"다이호와 함께 폐암 표적치료제를 개발해요.","INBX":"희귀 뼈암 항체 신약을 개발해요.","NTLA":"몸 안에서 바로 고치는 CRISPR 치료를 개발해요.","QURE":"유전자 치료로 헌팅턴병에 도전해요.","ATRA":"T세포 치료제로 세 번째 승인 도전 중인 소형사예요.","ANNX":"보체(C1q)를 막는 항체로 신경·안과 질환을 치료하려는 회사예요.","MRNA":"mRNA 백신 회사. 코로나 이후 암 백신 등으로 전환 중이에요."}
-EV={
-"GILD":[["2026-12-23","anito-cel","다발골수종(4차 이상)","iMMagine-1 반응률 96%, 완전반응 74%"]],
-"REGN":[["2027-02","odronextamab","미만성 거대 B세포 림프종 재신청","두 번 거절됨(2024.3, 2025.7). 유럽은 2024년 승인"]],
-"CORT":[["2026-12-17","relacorilant","쿠싱증후군(고코르티솔증)","2025년 12월 거절 후 재도전. FDA가 기존 데이터 추가 분석 요청"]],
-"BBIO":[["2027-02-04","infigratinib(경구)","연골무형성증","PROPEL 3: 위약보다 키가 연 1.74cm 더 자람"]],
-"VNDA":[["2026-12-12","imsidolimab","전신 농포성 건선","4주 차 피부 깨끗함 53% vs 위약 13%(각 군 15명, 작은 시험)"]],
-"AXSM":[["2027-05-01","AXS-12","기면증의 탈력발작","SYMPHONY: 주간 발작 83% 감소 vs 위약 66%"]],
-"AQST":[["2027-03-16","Anaphylm","아나필락시스","2026년 1월 거절. 사유는 사용성·약동학이지 효능·안전성은 아니었음"]],
-"MLYS":[["2026-12-22","lorundrostat","고혈압","Launch-HTN(1,083명): 12주 차 수축기 혈압 위약 대비 11.7mmHg 더 낮춤"]],
-"COGT":[["2026-12-30","bezuclastinib","비진행성 전신 비만세포증","SUMMIT 2부: 트립타제 절반 감소 87.4% vs 위약 0%"]],
-"DYN":[["2027-01-21","z-rostudirsen","뒤센 근이영양증(엑손 51)","DELIVER: 디스트로핀 정상의 5.46%(32명)"]],
-"PVLA":[["2027-02-28","QTORIN rapamycin","미세낭성 림프관 기형","SELVA: 43명 중 41명(95%) 개선"]],
-"BLTE":[["2027-05-12","tinlarebant","스타가르트병","심사 3개월 연장. DRAGON: 병변 성장 35.7% 둔화"]],
-"PRAX":[["2026-12-27","relutrigine","SCN2A·SCN8A 뇌전증","EMBOLD 첫 코호트(15명): 운동 발작 46% 감소. 일정 9월에서 연기"],["2027-01-29","ulixacaltamide","본태성 떨림","Study 1 성공(p<0.0001). 2025년엔 무용성 중단 권고를 받았었음"]],
-"APMD":[["2027-02-28","AD109","폐쇄성 수면무호흡증","무호흡지수 46.8% 감소 vs 위약 6.8%. FDA가 임상적 의미에 의문 제기"]],
-"CGEM":[["2027-02-27","zipalertinib","EGFR 엑손20 변이 폐암(치료 경험)","REZILIENT1: 반응률 35.2%, 반응 지속 중앙값 8.8개월"]],
-"INBX":[["2027-04-14","ozekibart","연골육종","ChonDRAgon: 진행·사망 위험 52% 감소"]],
-"NTLA":[["2027-03-10","lonvo-z(NTLA-2002)","유전성 혈관부종","발작 87% 감소, 무발작 62% vs 위약 11%"]],
-"QURE":[["2027-05-01","AMT-130","헌팅턴병","36개월 질병 진행 80% 둔화(15명). FDA가 2026년 6월 3년 데이터 수용"]],
-"ATRA":[["2027-03-31","tab-cel","EBV 양성 이식 후 림프증식질환","반응률 48.8%. 현금 약 990만 달러"]]}
-from detail import SITE,PART,P,X
-for k,v in EV.items():
-    for e in v: e.append('fda')
-for k,v in X.items(): EV.setdefault(k,[]).extend(v)
+from detail import SITE,PART,P
+import os
+_ep=os.path.join(os.path.dirname(__file__),'..','data','events.json')
+EV=json.load(open(_ep,encoding='utf-8'))['events']
+_pp=os.path.join(os.path.dirname(__file__),'..','data','prices.json')
+PR=json.load(open(_pp,encoding='utf-8')) if os.path.exists(_pp) else {'generated':'','q':{}}
+for r in rows:
+    q=PR['q'].get(r[0])
+    if q and q[1]: r[2]=q[1]
+rows.sort(key=lambda r:-r[2])
 tick={r[0] for r in rows}
-assert all(k in tick for k in list(P)+list(X)),[k for k in list(P)+list(X) if k not in tick]
+assert all(k in tick for k in list(P)+list(EV)),[k for k in list(P)+list(EV) if k not in tick]
 assert all(k in tick for k in EV), [k for k in EV if k not in tick]
-data=[r+[KO.get(r[0],""),NOTE.get(r[0],""),EV.get(r[0],[]),SITE.get(r[0],""),PART.get(r[0],""),P.get(r[0],[])] for r in rows]
+data=[r+[KO.get(r[0],""),NOTE.get(r[0],""),EV.get(r[0],[]),SITE.get(r[0],""),PART.get(r[0],""),P.get(r[0],[]),([PR["q"][r[0]][0],PR["q"][r[0]][2]] if r[0] in PR["q"] else [])] for r in rows]
 import os
 tp=os.path.join(os.path.dirname(__file__),'..','data','trials.json')
 TR={};gen_date=''
@@ -52,6 +38,6 @@ RS=json.load(open(rp,encoding='utf-8')) if os.path.exists(rp) else {'updated':''
 rsjs=json.dumps(RS,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 tpl=open(__import__('os').path.join(__import__('os').path.dirname(__file__),'tpl.html'),encoding='utf-8').read()
 js=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-open(__import__('os').path.join(__import__('os').path.dirname(__file__),'index.html'),'w',encoding='utf-8').write(tpl.replace('__DATA__',js).replace('__N__',str(len(rows))).replace('__TRIALS__',trjs).replace('__RESULTS__',rsjs))
+open(__import__('os').path.join(__import__('os').path.dirname(__file__),'index.html'),'w',encoding='utf-8').write(tpl.replace('__DATA__',js).replace('__N__',str(len(rows))).replace('__TRIALS__',trjs).replace('__RESULTS__',rsjs).replace('__PDATE__',PR.get('generated','')))
 json.dump(data,open(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','data','companies.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=0)
 print(len(rows))
