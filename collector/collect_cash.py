@@ -8,9 +8,9 @@ Usage: python3 collector/collect_cash.py site/raw.txt data/cash.json
 Writes {"generated", "source", "c": {TICKER: [cash (millions), monthly burn (millions), runway months, as-of date, currency]}}.
 Tickers without SEC XBRL data (some foreign filers) are left out. On a total failure the old file is kept.
 """
-import json, sys, time, urllib.request, datetime
+import json, sys, time, gzip, urllib.request, urllib.error, datetime
 
-UA = {"User-Agent": "Bioscreener data bot bioscreener-bot@users.noreply.github.com", "Accept-Encoding": "identity"}
+UA = {"User-Agent": "Bioscreener bioscreener-bot@users.noreply.github.com", "Accept-Encoding": "gzip, deflate", "Accept": "application/json"}
 
 CASH_TAGS = [("us-gaap", "CashAndCashEquivalentsAtCarryingValue"),
              ("us-gaap", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"),
@@ -26,16 +26,22 @@ OCF_TAGS = [("us-gaap", "NetCashProvidedByUsedInOperatingActivities"),
 
 
 def get(url):
+    err = None
     for i in range(3):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
-                return json.load(r)
+                b = r.read()
+                if r.headers.get("Content-Encoding") == "gzip" or b[:2] == b"\x1f\x8b":
+                    b = gzip.decompress(b)
+                return json.loads(b)
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
-            time.sleep(2 * (i + 1))
-        except Exception:
-            time.sleep(2 * (i + 1))
+            err = f"HTTP {e.code}"
+        except Exception as e:
+            err = repr(e)
+        time.sleep(2 * (i + 1))
+    print("SEC request failed:", url, err)
     return None
 
 
