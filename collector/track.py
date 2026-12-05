@@ -49,6 +49,55 @@ def score(f, w):
     return round(sum(w[k] * f[k] for k in w) / sum(w.values()) * 10)
 
 
+def period_end(s):
+    """Last day an event can fall on: exact date -> that day; month/quarter/half/year -> end of that period."""
+    p = s.split("-"); y = int(p[0])
+    if len(p) == 3: return datetime.date(y, int(p[1]), int(p[2]))
+    if len(p) == 1: return datetime.date(y, 12, 31)
+    if p[1][0] == "Q": m = int(p[1][1]) * 3
+    elif p[1][0] == "H": m = 6 if p[1][1] == "1" else 12
+    else: m = int(p[1])
+    nxt = datetime.date(y + (m == 12), m % 12 + 1, 1)
+    return nxt - datetime.timedelta(days=1)
+
+
+MODELS = (("80", 80, 101), ("70", 70, 80), ("60", 60, 70))
+
+
+def paper(ev, pr, xnow, today):
+    """Score-band paper trading. Buy 10M won of a company the first day its score is in the band;
+    sell on the close of the day after its event (result reflected). One trade per model/company/event."""
+    st = load(D("paper.json"), {})
+    if "models" not in st: st = {"start": today.isoformat(), "trades": []}  # old Bio A-D file: start over
+    ds = today.isoformat()
+    res = load(D("results.json"), {"results": []})["results"]
+    have = {(t["m"], t["t"], t["e"]) for t in st["trades"]}
+    for t, e, s, p in ev:
+        for m, lo, hi in MODELS:
+            if lo <= s < hi and (m, t, e) not in have and (period_end(e) - today).days >= 0:
+                st["trades"].append({"m": m, "t": t, "e": e, "s": s, "in": ds, "p0": p, "x0": xnow, "out": None})
+                have.add((m, t, e))
+    for tr in st["trades"]:
+        if tr["out"]: continue
+        # the run at 06:xx KST on day D sees the US close of D-1, so D >= event+2 means the day after the event closed
+        done = [r["date"] for r in res if r["t"] == tr["t"] and r["date"] >= tr["in"]]
+        end = min([datetime.date.fromisoformat(d) for d in done] + [period_end(tr["e"])])
+        cur = (pr.get(tr["t"]) or [None])[0]
+        if (today - end).days >= 2 and cur:
+            tr.update(out=ds, p1=cur, x1=xnow)
+    st["models"] = [m for m, _, _ in MODELS]
+    st["updated"] = ds
+    json.dump(st, open(D("paper.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+    def ret(a, b): return None if not a or not b else round((b / a - 1) * 100, 2)
+    view = []
+    for tr in st["trades"]:
+        cur = tr.get("p1") if tr["out"] else (pr.get(tr["t"]) or [None])[0]
+        x1 = tr.get("x1") if tr["out"] else xnow
+        view.append([tr["m"], tr["t"], tr["e"], tr["s"], tr["in"], tr["p0"], cur, ret(tr["p0"], cur), ret(tr["x0"], x1), tr["out"]])
+    return {"start": st["start"], "updated": ds, "view": view}
+
+
 def band(sc):
     return "80+" if sc >= 80 else "60-79" if sc >= 60 else "<60"
 
@@ -139,7 +188,8 @@ def main():
                        "pre30": round(ret(c[m30], c[b]), 1),
                        "day": round(ret(c[b], c[a1]), 1) if a1 is not None else None,
                        "now": round(ret(c[b], c[-1]), 1)})
-    json.dump({"updated": ds, "start": dates[0], "days": len(dates), "groups": groups, "cands": cands, "events": events},
+    pp = paper(ev, pr, xnow, today)
+    json.dump({"updated": ds, "start": dates[0], "days": len(dates), "groups": groups, "cands": cands, "events": events, "paper": pp},
               open(D("track.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"track: {len(dates)} snapshots, {len(cands)} candidates, {len(events)} events")
 
