@@ -6,6 +6,7 @@ Runs every morning after prices are collected. Rules (fixed in advance, weights 
   entry  : the first morning the event is 30-60 days away and the company passes the balanced
            rules (market cap >= $300M, cash >= 1 year). Score with DEFAULT weights is frozen at entry.
   exit A "발표 전 매도"  : the morning 1 day before an exact event date (exact dates only)
+  variant C: entry 85-130 days before an exact date, exit like A (added after the 2020-2025 timing study)
   exit B "결과까지 보유" : 3 days after the event date (exact), or 3 days after a result for the
            ticker appears in results.json, or 45 days after a vague date (Q1, H1 ...) if nothing came out
 보유형 (hold) trades: on the first run of every month buy every scored hold company, sell on the
@@ -56,7 +57,7 @@ def main():
 
     # ---------- 단타형 entries
     events = {(t, e[0]): e for t, v in ev_all.items() for e in v}
-    open_keys = {tr["key"] for tr in st["trades"] if tr["kind"] == "ev"}
+    open_keys = {tr["key"] for tr in st["trades"] if tr["kind"] == "ev" and tr["strat"] in ("A", "B")}
     for r in sc["ev"]:
         t, date = r[0], r[1]
         e = events.get((t, date))
@@ -75,6 +76,23 @@ def main():
                                  "out": None, "p1": None, "x1": None})
         open_keys.add(key)
 
+    # ---------- 단타형 variant C (from the 2020-2025 timing study): buy 85-130 days before an exact date, sell the day before
+    open_c = {tr["key"] for tr in st["trades"] if tr["kind"] == "ev" and tr["strat"] == "C"}
+    for r in sc["ev"]:
+        t, date = r[0], r[1]
+        e = events.get((t, date))
+        if not e or len(date.split("-")) != 3:
+            continue
+        key = f"{t}|{e[1]}|{e[4] if len(e) > 4 else 'fda'}"
+        if key in open_c or not (85 <= (pdate(date) - today).days <= 130) or not balanced(t) or px(t) is None:
+            continue
+        ca = ca_score(cash.get(t), today)
+        s = score({"im": imm(date, today), "da": r[2], "si": r[3], "up": r[4], "ca": ca if ca is not None else r[5]}, FE)
+        st["trades"].append({"kind": "ev", "strat": "C", "key": key, "t": t, "drug": e[1], "type": e[4] if len(e) > 4 else "fda",
+                             "event": date, "score": s, "band": band(s), "in": ds, "p0": px(t), "x0": x_now,
+                             "out": None, "p1": None, "x1": None})
+        open_c.add(key)
+
     # ---------- 단타형 exits (and follow event date changes)
     cur_dates = {}
     for (t, d), e in events.items():
@@ -86,7 +104,7 @@ def main():
             tr.setdefault("moved", []).append([ds, tr["event"], cur_dates[tr["key"]]]); tr["event"] = cur_dates[tr["key"]]
         ev_day = pdate(tr["event"]); exact = len(tr["event"].split("-")) == 3
         done = False
-        if tr["strat"] == "A":
+        if tr["strat"] in ("A", "C"):
             done = exact and (ev_day - today).days <= 1
         else:
             res = [r for r in results if r["t"] == tr["t"] and r["date"] >= tr["in"]]
@@ -141,7 +159,7 @@ def main():
         return {"closed": summ(closed), "open": summ(opened)}
 
     tbl = []
-    for kind, strat, label in (("ev", "A", "단타형 · 발표 전날 매도"), ("ev", "B", "단타형 · 결과까지 보유"), ("ho", "M", "보유형 · 한 달 보유")):
+    for kind, strat, label in (("ev", "A", "단타형 ① 1~2개월 전 매수 · 발표 전날 매도"), ("ev", "B", "단타형 ② 1~2개월 전 매수 · 결과까지 보유"), ("ev", "C", "단타형 ③ 3~4개월 전 매수 · 발표 전날 매도 (연구 결과 반영)"), ("ho", "M", "보유형 · 한 달 보유")):
         g = [tr for tr in st["trades"] if tr["kind"] == kind and tr["strat"] == strat]
         rows = [{"band": "전체", **stats(g)}] + [{"band": b, **stats([tr for tr in g if tr["band"] == b])} for b, _, _ in BANDS]
         if kind == "ho":
