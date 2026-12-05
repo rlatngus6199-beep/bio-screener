@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>미국 바이오 주식 지도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference an investor keeps open, exact and calm
+   IDEA a census table: every listed biotech counted into a field × size grid, then listed one by one
+   PICTURE the grid itself as a heat map, darker cells = more companies, click to open that group
+   COLOUR white ground, ink #10131a, prussian #0b4f8a for density, carmine for upcoming FDA dates
+   TYPE Space Grotesk for tickers and figures + Noto Sans KR for text
+   LAYOUT laptop: map left, company card sticky right, sortable list below. Phone: map, card, list stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8ebf1);--mute:light-dark(#5b6170,#9aa2b2);--line:light-dark(#e3e6ec,#262b35);--soft:light-dark(#f4f6f9,#171b22);--hot:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#5aa6f0);
+--o:light-dark(#c1121f,#ff6b6b);--m:light-dark(#c25e00,#ffa24d);--r:light-dark(#7a3ea6,#c49bff);--n:light-dark(#0b4f8a,#6fb2ff);--i:light-dark(#0b7a6c,#4fd1bd);--g:light-dark(#9a3268,#ff86c0);--v:light-dark(#5b6b00,#c3d65a);--e:light-dark(#00799e,#5fd0f0);--p:light-dark(#6b5a3e,#d2b98c);--x:light-dark(#7b818c,#8c94a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,4.4vw,48px)/1.05 "Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font:700 24px/1.2 "Noto Sans KR",sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+.lede{max-width:70ch;color:var(--mute);margin:0}
+.lede b{color:var(--ink)}
+.figs{display:flex;flex-wrap:wrap;gap:8px 32px;margin:18px 0 22px}
+.figs div{font-size:13px;color:var(--mute)}
+.figs b{display:block;font:700 30px/1.1 "Space Grotesk",sans-serif;color:var(--ink)}
+.figs .h b{color:var(--hot)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+.scroll{overflow-x:auto}
+.hm{width:100%;border-collapse:collapse;font-size:14px}
+.hm th{font-weight:500;font-size:13px;color:var(--mute);text-align:right;padding:6px 8px;white-space:nowrap}
+.hm th:first-child,.hm td:first-child{text-align:left}
+.hm thead th{border-bottom:2px solid var(--ink);vertical-align:bottom}
+.hm thead th small{display:block;font-size:13px}
+.hm td{padding:0;border:2px solid var(--bg)}
+.hm td:first-child{padding:6px 10px 6px 0;white-space:nowrap;font-weight:500}
+.hm td:first-child i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
+.hm button{width:100%;min-height:44px;border:0;border-radius:4px;font:700 17px "Space Grotesk",sans-serif;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--blue) calc(var(--k)*88%),var(--soft));text-align:right;padding:0 10px;position:relative}
+.hm button.dk{color:#fff}
+.hm button:disabled{cursor:default;color:var(--mute);font-weight:500}
+.hm button[aria-pressed=true]{outline:3px solid var(--hot);outline-offset:-3px}
+.hm button .c{position:absolute;left:6px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--hot)}
+.hm .tot{font:500 14px "Space Grotesk",sans-serif;color:var(--mute);text-align:right;padding-right:6px}
+.cap{font-size:13px;color:var(--mute);margin:8px 0 0}
+.card{position:sticky;top:16px;border:1px solid var(--line);border-top:6px solid var(--c,var(--ink));border-radius:8px;padding:18px;background:var(--bg)}
+.card .big{font:700 48px/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:var(--c)}
+.card h3{font:700 18px/1.3 "Noto Sans KR",sans-serif;margin:8px 0 2px}
+.card .tags{font-size:14px;color:var(--mute);margin-bottom:12px}
+.card .tags b{color:var(--ink);font-family:"Space Grotesk",sans-serif}
+.card p{margin:0 0 12px;font-size:15px}
+.ev{background:var(--soft);border-radius:6px;padding:12px;margin:0 0 12px}
+.ev .when{font:700 19px/1.2 "Space Grotesk",sans-serif;color:var(--hot);white-space:nowrap}
+.ev div{font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-bottom:12px}
+.links a{color:var(--blue)}
+.todo{font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.chip{font:500 14px/1 "Noto Sans KR",sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select,#q{font:16px "Noto Sans KR",sans-serif;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#q{width:min(240px,100%)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,tr:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.count{font-size:14px;color:var(--mute);margin-left:auto}
+.list{width:100%;border-collapse:collapse;font-size:15px}
+.list th{font-weight:500;font-size:13px;color:var(--mute);text-align:left;padding:8px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.list th[data-s]{cursor:pointer}
+.list th[data-s]:hover{color:var(--ink)}
+.list td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.list tbody tr{cursor:pointer}
+.list tbody tr:hover{background:var(--soft)}
+.list tr.on{background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
+.list .t{font:700 15px "Space Grotesk",sans-serif;white-space:nowrap}
+.list .num{text-align:right;font-family:"Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.list .ar{white-space:nowrap}
+.list .ar i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
+.list .ev2{color:var(--hot);font-family:"Space Grotesk",sans-serif;white-space:nowrap}
+.more{margin:14px 0 0}
+.tl{background:var(--soft)}
+.tlist{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 32px}
+.tlist li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.tlist .dt{font:700 18px/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.tlist .dt span{display:block;font-size:13px;color:var(--hot);margin-top:4px}
+.tlist b{font-family:"Space Grotesk",sans-serif;color:var(--c)}
+.tlist p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.cols p{margin:6px 0 0;font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:8px;grid-column:1/-1}
+.note a{color:inherit}
+.scr{background:var(--soft)}
+.ty{display:inline-block;font:500 12px/1.6 "Noto Sans KR",sans-serif;padding:0 6px;border-radius:4px;background:color-mix(in srgb,var(--hot) 14%,transparent);color:var(--hot);white-space:nowrap;vertical-align:1px}
+.ty.p1,.ty.p2,.ty.p3{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+button.tk{background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.dw{position:fixed;inset:0;z-index:50;display:none}
+.dw.on{display:block}
+.dw .bg{position:absolute;inset:0;background:rgba(10,12,16,.45)}
+.dw .pn{position:absolute;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);overflow-y:auto;padding:22px max(20px,env(safe-area-inset-right,0px)) 40px 22px;box-shadow:-8px 0 30px rgba(0,0,0,.2);border-top:6px solid var(--c,var(--ink))}
+.dw .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.dw .big{font:700 46px/1 "Space Grotesk",sans-serif;color:var(--c);letter-spacing:-.02em;padding-right:50px}
+.dw h3{font:700 19px/1.3 "Noto Sans KR",sans-serif;margin:6px 0 4px}
+.dw h4{font:700 16px/1.3 "Noto Sans KR",sans-serif;margin:24px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.dw p{margin:0 0 10px;font-size:15px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin:8px 0}
+.kv div{background:var(--soft);border-radius:6px;padding:10px}
+.kv span{display:block;font-size:13px;color:var(--mute)}
+.kv b{font:700 19px "Space Grotesk",sans-serif}
+.pp{width:100%;border-collapse:collapse;font-size:14px}
+.pp td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.pp td:first-child{font-weight:500}
+.pp small{color:var(--mute);display:block}
+.stg{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:150px}
+.stg i{height:10px;background:var(--soft);border-radius:2px}
+.stg i.f{background:var(--c)}
+.stl{font-size:12px;color:var(--mute);white-space:nowrap}
+@media(max-width:520px){.stg{width:90px}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.sgrid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+.sliders{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px;position:sticky;top:16px}
+.sliders label{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:500;margin-top:12px}
+.sliders label:first-child{margin-top:0}
+.sliders label b{font:700 15px "Space Grotesk",sans-serif;white-space:nowrap}
+.sliders small{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0}
+.sliders .chip{margin-top:14px;width:100%}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:34px 70px minmax(0,1fr) 120px;gap:10px;align-items:center;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;margin-bottom:6px}
+.rank .no{font:700 18px "Space Grotesk",sans-serif;color:var(--mute)}
+.rank .tk{font:700 18px "Space Grotesk",sans-serif;color:var(--c)}
+.rank .nm{font-size:14px;line-height:1.35}
+.rank .nm small{color:var(--mute);display:block}
+.rank .nm .d{color:var(--hot);font-family:"Space Grotesk",sans-serif;white-space:nowrap}
+.rank .sc{display:flex;align-items:center;gap:8px}
+.rank .sc span{flex:1;height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
+.rank .sc span i{display:block;height:100%;background:var(--blue)}
+.rank .sc b{font:700 18px "Space Grotesk",sans-serif;width:30px;text-align:right}
+.rank details{grid-column:1/-1;font-size:14px}
+.rank summary{cursor:pointer;color:var(--blue);font-size:13px;min-height:24px}
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:4px 16px;margin-top:6px}
+.fx div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--line)}
+.fx b{font-family:"Space Grotesk",sans-serif}
+.why{margin:8px 0 0;color:var(--mute)}
+.ex{margin-top:16px;font-size:14px;color:var(--mute)}
+.ex b{color:var(--ink);font-family:"Space Grotesk",sans-serif}
+@media(max-width:820px){.sgrid{grid-template-columns:minmax(0,1fr)}.sliders{position:static}}
+@media(max-width:520px){.rank li{grid-template-columns:28px 58px minmax(0,1fr);}.rank .sc{grid-column:1/-1}}
+@media(max-width:1000px){.main{grid-template-columns:minmax(0,1fr)}.card{position:static}}
+@media(max-width:600px){.list{font-size:14px}.list th,.list td{padding:6px 4px}.list .hide{display:none}.hm button{font-size:15px;padding:0 6px}.hm td:first-child{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>미국 상장 바이오 주식 지도</h1>
+<p class="lede">미국에 상장된 바이오·제약 회사 <b>__N__곳</b>을 <b>분야(가로줄)</b>와 <b>시가총액 규모(세로줄)</b>로 세었어요. 칸이 진할수록 회사가 많고, 빨간 점은 FDA 결정이나 임상 발표를 앞둔 회사가 그 칸에 있다는 뜻이에요. 티커를 누르면 회사 상세 화면이 열려요. 칸을 누르면 아래 목록이 그 회사들로 바뀌어요. 점수로 후보를 고르는 <a href="#screener" style="color:var(--blue)">스크리너</a>는 지도 바로 아래에 있어요.</p>
+<div class="figs" id="figs"></div>
+<div class="main">
+<div>
+<div class="scroll"><table class="hm" id="hm"></table></div>
+<p class="cap">시가총액 기준: 초대형 1,000억 달러 이상 · 대형 100억 이상 · 중형 20억 이상 · 소형 3억 이상 · 초소형 3억 미만</p>
+</div>
+<aside class="card" id="card" aria-live="polite"></aside>
+</div>
+</div></header>
+
+<section class="band scr" id="screener"><div class="wrap">
+<h2>스크리너: 비중을 바꾸면 순위가 바로 바뀌어요</h2>
+<p class="lede">균형 기준(시가총액 3억 달러 이상, 현금으로 1년 이상 버팀)을 통과한 회사만 순위에 올려요. 항목 점수는 0~10점이고, 슬라이더로 정한 비중대로 합쳐 100점 만점으로 바꿔요.</p>
+<div class="tabs" role="tablist"><button class="chip" id="tab-ev" role="tab" aria-pressed="true">단타형: 촉매 앞둔 회사</button><button class="chip" id="tab-ho" role="tab" aria-pressed="false">보유형: 6개월~2년</button></div>
+<div class="sgrid">
+<div class="sliders" id="sl"></div>
+<div><ol class="rank" id="rank"></ol><div id="excl"></div></div>
+</div>
+<p class="note" id="snote"></p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 id="lt">전체 회사</h2>
+<div class="bar">
+<input id="q" type="search" placeholder="티커·회사 검색" aria-label="티커나 회사 이름으로 검색">
+<select id="fa" aria-label="분야"></select>
+<select id="ft" aria-label="규모"></select>
+<button class="chip" id="fc" aria-pressed="false">촉매 앞둔 회사만</button>
+<button class="chip" id="fr">필터 초기화</button>
+<span class="count" id="cnt"></span>
+</div>
+<div class="scroll"><table class="list"><thead><tr><th data-s="t">티커</th><th>회사</th><th class="hide">분야</th><th data-s="m" class="num">시가총액 ▾</th><th class="hide">규모</th><th data-s="d">다음 촉매</th></tr></thead><tbody id="tb"></tbody></table></div>
+<button class="chip more" id="more" hidden>더 보기</button>
+</div></section>
+
+<section class="band tl"><div class="wrap">
+<h2>다가오는 촉매: FDA 결정과 임상 발표</h2>
+<p class="lede">FDA 결정일은 날짜가 정해져 있고, 임상 발표는 회사가 "1분기", "상반기"처럼 기간으로 안내해요. 둘 다 예정이라 미뤄질 수 있어요.</p>
+<div class="bar" id="tlf" style="margin-top:14px"><button class="chip" data-f="" aria-pressed="true">전체</button><button class="chip" data-f="fda" aria-pressed="false">FDA 결정만</button><button class="chip" data-f="clin" aria-pressed="false">임상 발표만</button></div>
+<ul class="tlist" id="tlist"></ul>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div><h2>이 목록에 들어간 것</h2><p>Stock Analysis의 업종 분류에서 바이오테크(시가총액 약 2,000만 달러 이상)와 제약사(일반·전문·제네릭)를 모았어요. 대마초·소비자 건강·동물 의약품 회사와 2,000만 달러 미만 초소형주 약 130곳은 뺐어요.</p></div>
+<div><h2>분야 분류는 1차 버전</h2><p>회사의 주력 분야를 기준으로 Claude가 하나씩 붙였어요. 여러 분야를 하는 회사는 대표 분야 하나만 골랐고, 잘 모르는 회사는 '기타·미분류'로 두었어요. 틀린 게 보이면 알려주세요.</p></div>
+<div><h2>다음에 붙일 것</h2><p>거래소 구분(나스닥/뉴욕), 현금으로 버틸 수 있는 기간, 이전 임상 결과의 강도, 빅파마 파트너 여부를 점수로 매겨 이 목록 위에 얹을 예정이에요.</p></div>
+<p class="note">시가총액은 2026년 12월 초 Stock Analysis 기준이에요. 나스닥 상장사가 대부분이지만 릴리·화이자처럼 뉴욕증권거래소에 상장된 대형 제약사도 들어 있어요. 투자 권유가 아니에요. 출처: <a href="https://stockanalysis.com/stocks/industry/biotechnology/">Stock Analysis 바이오테크 업종</a>, <a href="https://stockanalysis.com/stocks/industry/drug-manufacturers-general/">제약(일반)</a>, <a href="https://stockanalysis.com/stocks/industry/drug-manufacturers-specialty-and-generic/">제약(전문·제네릭)</a>, <a href="https://biopharmawatch.substack.com/p/20-fda-decisions-by-may-2027-the">BioPharmaWatch FDA 일정</a>, 임상 발표·파이프라인은 각 회사 2026년 3분기 실적 발표 요약(<a href="https://www.panabee.com/">Panabee</a>)과 공개 자료. 요약 자료라 틀린 부분이 있을 수 있어요</p>
+</div></section>
+
+<div class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="dwt"><div class="bg" id="dwbg"></div><div class="pn" id="dwp"></div></div>
+<script>
+{
+const RAW=__DATA__;
+const AREAS=[["o","항암"],["m","비만·대사·심혈관·신장"],["r","희귀질환"],["n","신경·정신"],["i","면역·염증·피부·호흡기"],["g","유전자·세포·RNA 치료"],["v","감염·백신"],["e","안과"],["p","플랫폼·도구·로열티"],["x","기타·미분류"]];
+const TIERS=[["초대형",1e5],["대형",1e4],["중형",2e3],["소형",300],["초소형",0]];
+const A=Object.fromEntries(AREAS),$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const pd=s=>{const p=s.split("-"),y=+p[0];if(!p[1])return new Date(y,6,1);if(p[1][0]==="Q")return new Date(y,(+p[1][1]-1)*3+1,15);if(p[1][0]==="H")return new Date(y,p[1][1]==="1"?3:9,1);return p[2]?new Date(y,+p[1]-1,+p[2]):new Date(y,+p[1]-1,15)};
+const exact=s=>s.split("-").length===3;
+const dd=s=>Math.round((pd(s)-today)/864e5);
+const fmt=s=>{const p=s.split("-");if(!p[1])return `${p[0]}년 중`;if(p[1][0]==="Q")return `${p[0]%100}년 ${p[1][1]}분기`;if(p[1][0]==="H")return `${p[0]%100}년 ${p[1][1]==="1"?"상반기":"하반기"}`;return p[2]?`${p[0]%100}.${+p[1]}.${+p[2]}`:`${p[0]%100}년 ${+p[1]}월`};
+const dlab=s=>{if(!exact(s))return dd(s)<-20?"지남":"예정";const n=dd(s);return n>0?`D-${n}`:n===0?"D-day":"지남"};
+const money=m=>m>=1e6?`$${(m/1e6).toFixed(2)}T`:m>=1e3?`$${(m/1e3).toFixed(m>=1e4?0:1)}B`:`$${Math.round(m)}M`;
+const tierOf=m=>TIERS.findIndex(t=>m>=t[1]);
+const co=RAW.map(r=>{const c={t:r[0],n:r[1],m:r[2],a:r[3],ko:r[4],note:r[5],ev:r[6].map(e=>({date:e[0],drug:e[1],ind:e[2],data:e[3],ty:e[4]||"fda"})).sort((a,b)=>pd(a.date)-pd(b.date)),site:r[7],part:r[8],pipe:r[9]};c.tier=tierOf(c.m);c.next=c.ev.find(e=>dd(e.date)>=(exact(e.date)?0:-20))||null;return c});
+const st={q:"",a:"",tier:"",cat:false,sort:"m",sel:"PRAX",lim:60};
+const nCat=co.filter(c=>c.next).length;
+$("figs").innerHTML=`<div><b>${co.length}</b>회사</div><div><b>${co.filter(c=>c.tier<=1).length}</b>대형 이상</div><div><b>${co.filter(c=>c.tier>=3).length}</b>소형·초소형</div><div class="h"><b>${nCat}</b>촉매 앞둔 회사</div>`;
+const grid=AREAS.map(([k])=>TIERS.map((_,ti)=>co.filter(c=>c.a===k&&c.tier===ti)));
+const mx=Math.max(...grid.flat().map(x=>x.length));
+$("hm").innerHTML=`<thead><tr><th>분야</th>${TIERS.map(([h,v])=>`<th>${h}<small>${v?"$"+(v>=1e3?v/1e3+"B":v+"M")+"↑":"$300M↓"}</small></th>`).join("")}<th>합계</th></tr></thead><tbody>`+
+AREAS.map(([k,v],ai)=>`<tr style="--c:var(--${k})"><td><i></i>${v}</td>${grid[ai].map((xs,ti)=>{const kx=xs.length/mx;return `<td><button data-a="${k}" data-ti="${ti}" style="--k:${kx.toFixed(3)}" class="${kx>.45?"dk":""}" ${xs.length?"":"disabled"} aria-pressed="false" aria-label="${v} ${TIERS[ti][0]} ${xs.length}곳">${xs.some(c=>c.next)?'<span class="c"></span>':""}${xs.length||"·"}</button></td>`}).join("")}<td class="tot">${grid[ai].flat().length}</td></tr>`).join("")+`</tbody>`;
+$("fa").innerHTML=`<option value="">모든 분야</option>`+AREAS.map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("ft").innerHTML=`<option value="">모든 규모</option>`+TIERS.map(([h],i)=>`<option value="${i}">${h}</option>`).join("");
+const evs=co.flatMap(c=>c.ev.map(e=>({c,e}))).sort((x,y)=>pd(x.e.date)-pd(y.e.date));
+const TY={fda:"FDA 결정",p1:"1상 발표",p2:"2상 발표",p3:"3상 발표"};let tlf="";
+const tl=()=>{$("tlist").innerHTML=evs.filter(({e})=>!tlf||(tlf==="fda"?e.ty==="fda":e.ty!=="fda")).map(({c,e})=>`<li data-t="${esc(c.t)}" style="--c:var(--${c.a})" tabindex="0"><div class="dt">${fmt(e.date)}<span>${dlab(e.date)}</span></div><div><span class="ty ${e.ty}">${TY[e.ty]}</span> <b>${esc(c.t)}</b> ${esc(c.ko||c.n)} · ${esc(e.drug)}<p>${esc(e.ind)}</p></div></li>`).join("");document.querySelectorAll("#tlf .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===tlf))};tl();
+$("tlf").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){tlf=b.dataset.f;tl()}});
+const card=()=>{const c=co.find(x=>x.t===st.sel);if(!c)return;const el=$("card");el.style.setProperty("--c",`var(--${c.a})`);
+el.innerHTML=`<div class="big">${esc(c.t)}</div><h3>${esc(c.n)}${c.ko?` (${esc(c.ko)})`:""}</h3><div class="tags"><b>${money(c.m)}</b> · ${TIERS[c.tier][0]} · ${A[c.a]}</div>`+
+(c.note?`<p>${esc(c.note)}</p>`:"")+
+(c.ev.length?c.ev.map(e=>`<div class="ev"><div class="when">${fmt(e.date)} · ${dlab(e.date)} <span class="ty ${e.ty}">${TY[e.ty]}</span></div><div><b>${esc(e.drug)}</b> · ${esc(e.ind)}</div><div style="color:var(--mute);margin-top:4px">${esc(e.data)}</div></div>`).join(""):`<p style="color:var(--mute);font-size:14px">확인된 촉매 일정은 아직 없어요.</p>`)+
+`<div class="links"><a href="https://stockanalysis.com/stocks/${encodeURIComponent(c.t.toLowerCase())}/">주가·재무</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(c.t)}">SEC 공시</a><a href="https://clinicaltrials.gov/search?spons=${encodeURIComponent(c.n)}">임상시험 목록</a></div>`+
+`<button class="chip" id="cardmore" style="width:100%">회사 상세 보기</button>`};
+const filt=()=>{const q=st.q.trim().toLowerCase();return co.filter(c=>(!st.a||c.a===st.a)&&(st.tier===""||c.tier===+st.tier)&&(!st.cat||c.next)&&(!q||c.t.toLowerCase().includes(q)||c.n.toLowerCase().includes(q)||c.ko.includes(st.q.trim())))};
+const table=()=>{let xs=filt();
+if(st.sort==="t")xs.sort((a,b)=>a.t.localeCompare(b.t));else if(st.sort==="d")xs.sort((a,b)=>(a.next?pd(a.next.date):Infinity)-(b.next?pd(b.next.date):Infinity)||b.m-a.m);else xs.sort((a,b)=>b.m-a.m);
+$("cnt").textContent=`${xs.length}곳`;
+const ttl=[st.a?A[st.a]:"",st.tier!==""?TIERS[+st.tier][0]+"주":""].filter(Boolean).join(" · ");$("lt").textContent=ttl?`${ttl} 회사`:"전체 회사";
+const shown=xs.slice(0,st.lim);
+$("tb").innerHTML=shown.length?shown.map(c=>`<tr data-t="${esc(c.t)}" class="${c.t===st.sel?"on":""}" style="--c:var(--${c.a})" tabindex="0"><td class="t">${esc(c.t)}</td><td>${esc(c.n)}${c.ko?`<br><small style="color:var(--mute)">${esc(c.ko)}</small>`:""}</td><td class="ar hide"><i></i>${A[c.a]}</td><td class="num">${money(c.m)}</td><td class="hide">${TIERS[c.tier][0]}</td><td class="ev2">${c.next?`${fmt(c.next.date)} <small>${dlab(c.next.date)}</small>`:""}</td></tr>`).join(""):`<tr><td colspan="6" style="color:var(--mute);padding:20px 8px">조건에 맞는 회사가 없어요. 필터를 초기화해 보세요.</td></tr>`;
+const m=$("more");m.hidden=xs.length<=st.lim;m.textContent=`더 보기 (${xs.length-shown.length}곳 남음)`;
+document.querySelectorAll(".list th[data-s]").forEach(th=>{th.textContent=th.textContent.replace(/ ▾$/,"")+(th.dataset.s===st.sort?" ▾":"")});
+document.querySelectorAll("#hm button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===st.a&&b.dataset.ti===st.tier));
+$("fa").value=st.a;$("ft").value=st.tier;$("fc").setAttribute("aria-pressed",st.cat)};
+const pick=t=>{st.sel=t;card();table();openD(t)};
+$("card").addEventListener("click",e=>{if(e.target.id==="cardmore")openD(st.sel)});
+$("hm").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const same=st.a===b.dataset.a&&st.tier===b.dataset.ti;st.a=same?"":b.dataset.a;st.tier=same?"":b.dataset.ti;st.lim=60;table();if(!same){const f=filt().sort((a,b)=>b.m-a.m)[0];if(f){st.sel=f.t;card();table()}$("lt").scrollIntoView({behavior:"smooth",block:"start"})}});
+$("tb").addEventListener("click",e=>{const r=e.target.closest("tr[data-t]");if(r)pick(r.dataset.t)});
+$("tb").addEventListener("keydown",e=>{const r=e.target.closest("tr[data-t]");if(r&&e.key==="Enter")pick(r.dataset.t)});
+$("tlist").addEventListener("click",e=>{const li=e.target.closest("li");if(li)openD(li.dataset.t)});
+$("tlist").addEventListener("keydown",e=>{const li=e.target.closest("li");if(li&&e.key==="Enter")openD(li.dataset.t)});
+document.querySelector(".list thead").addEventListener("click",e=>{const th=e.target.closest("th[data-s]");if(th){st.sort=th.dataset.s;table()}});
+$("q").addEventListener("input",e=>{st.q=e.target.value;st.lim=60;table()});
+$("fa").addEventListener("change",e=>{st.a=e.target.value;st.lim=60;table()});
+$("ft").addEventListener("change",e=>{st.tier=e.target.value;st.lim=60;table()});
+$("fc").addEventListener("click",()=>{st.cat=!st.cat;st.lim=60;table()});
+$("fr").addEventListener("click",()=>{Object.assign(st,{q:"",a:"",tier:"",cat:false,lim:60});$("q").value="";table()});
+$("more").addEventListener("click",()=>{st.lim+=120;table()});
+card();table();
+/* ---------- screener ---------- */
+const SE=[
+["GILD","2026-12-23",9,8,1,10,"흑자","96% 반응률로 데이터는 최고 수준. 하지만 시가총액 1,970억 달러라 약 하나로 주가가 크게 움직이긴 어려워요."],
+["REGN","2027-02",6,4,1,10,"흑자","두 번 거절된 재신청. 이번엔 위탁생산 시설 문제 해결이 관건이에요. 회사가 커서 영향은 작아요."],
+["CORT","2026-12-17",6,4,5,10,"흑자","2025년 말 거절 후 재도전. FDA가 새 시험 없이 추가 분석만 요청한 점은 긍정적이에요."],
+["BBIO","2027-02-04",8,7,4,7,"매출 있음","3상 성공. 같은 성분이 다른 병으로 승인된 적이 있어 안전성 이해도가 높아요. 경쟁약(보스리타이드)이 이미 있어요."],
+["AXSM","2027-05-01",6,6,3,7,"매출 있음","위약 대비 차이(83% vs 66%)가 크지 않아요. 시장도 작은 편이에요."],
+["AQST","2027-03-16",5,5,8,3,"약 5분기(추정)","거절 사유가 효능이 아니라 사용성이라 고치기 쉬운 편. 공매도 31.6%로 승인 시 급등 여지. 현금은 9,030만 달러로 빠듯해요."],
+["MLYS","2026-12-22",8,7,7,8,"2028년까지","1,083명 대형 3상으로 데이터가 탄탄해요. 고혈압은 거대 시장이지만 아스트라제네카 경쟁약이 있어요. 현금 6.25억 달러."],
+["COGT","2026-12-30",9,7,5,9,"2028년 말까지","위약 0% 대 87% 수준의 압도적 데이터. 현금 7.9억 달러로 출시 비용도 충분해요."],
+["DYN","2027-01-21",6,7,6,8,"2028년 2분기까지","우선심사 중. 근육 단백질 수치(정상의 5.46%)로 신속승인을 노리는 구조라 기준이 다소 낮아요. 현금 11억 달러."],
+["PVLA","2027-02-28",9,8,6,6,"출시까지","43명 중 41명 개선, 우선심사, 승인된 치료제가 없는 병이에요. 공매도 25.8%. 현금 2.37억 달러로 출시 후엔 추가 자금이 필요할 수 있어요."],
+["BLTE","2027-05-12",6,6,5,9,"충분(7.7억 달러)","우선심사였지만 심사가 3개월 연장됐어요. 병변 성장 35.7% 둔화로 효과는 중간 정도예요."],
+["PRAX","2026-12-27",6,5,5,9,"2028년까지","뇌전증 약. 평가 환자가 15명뿐이고 중대 보완으로 일정이 밀렸어요. 1월 떨림 약 결정이 이어져서 한 번에 두 촉매가 있어요."],
+["PRAX","2027-01-29",6,5,5,9,"2028년까지","떨림 약. 무용성 중단 권고 후 결국 성공한 이력이라 FDA 판단이 관전 포인트예요."],
+["APMD","2027-02-28",7,4,8,8,"2028년 2분기까지","효과 수치는 좋지만 FDA가 지표의 임상적 의미에 의문을 제기했어요. 수면무호흡증은 큰 시장이에요."],
+["CGEM","2027-02-27",6,7,6,9,"2029년까지","반응률 35%로 무난. 다이호가 판매를 맡고 승인 시 3,000만 달러 마일스톤. 현금이 시가총액의 3분의 1이라 하방이 단단해요."],
+["NTLA","2027-03-10",9,8,6,8,"2028년까지","발작 87% 감소, 우선심사. 첫 체내 CRISPR 치료제가 될 수 있어요. 공매도 32.9%."],
+["INBX","2027-04-14",7,6,7,4,"12개월 이상","치료제가 없는 희귀 뼈암에서 진행 위험 52% 감소. 다만 부채(2.77억 달러)가 현금(2억 달러)보다 많아요."],
+["QURE","2027-05-01",7,5,7,9,"2030년까지","15명 데이터와 외부 대조군에 기대는 신속승인. FDA 입장이 한 번 바뀐 이력이 있어요. 현금은 넉넉해요."],
+["ARGX","2026-12",7,7,2,10,"흑자","2상에서 효과를 본 약의 3상. 회사가 커서(540억 달러) 결과가 좋아도 주가 반응은 제한적이에요."],
+["PRAX","2026-12",5,5,5,9,"2028년까지","유전성 뇌전증 ASO 3상. FDA 결정 두 건과 겹쳐 12~1월에 촉매가 몰려 있어요."],
+["CGEM","2026-12",4,4,4,9,"2029년까지","자가면역 T세포 인게이저 초기(1상) 데이터. 환자 20명 규모라 결과 해석에 한계가 있어요."],
+["INSM","2027-01-28",8,8,2,7,"매출 있음","이미 파는 약의 적응증 확대라 승인 가능성은 높지만 주가 영향은 작아요."],
+["AXSM","2027-Q1",6,6,3,7,"매출 있음","이미 승인된 약(Sunosi)의 새 적응증 3상이라 안전성 걱정은 적어요."],
+["EXEL","2027-Q1",6,6,4,10,"흑자","신약 zanzalintinib의 신장암 3상. 카보메틱스 이후 성장을 좌우해요."],
+["EXEL","2027-03-03",6,5,4,10,"흑자","FDA가 추가 자료를 요청해 심사가 3개월 연장됐어요."],
+["TGTX","2027-Q1",7,8,4,7,"흑자 근접","이미 승인된 항체를 피하주사로 바꾸는 3상이라 성공 확률이 높은 편이에요."],
+["INBX","2027-Q1",6,5,6,4,"12개월 이상","대장암 2상 추가 코호트. 부채가 많아 결과가 나쁘면 타격이 커요."],
+["SMMT","2027-H1",6,4,8,7,"AZ 투자로 보강","키트루다와 직접 비교하는 3상. 2026년 11월 다른 적응증에서 FDA 거절을 받아 기대치가 높아졌어요."],
+["AMGN","2027-H1",7,7,2,10,"흑자","월 1회 비만약 첫 3상. 회사가 커서 주가 반응은 제한적이에요."],
+["RVMD","2027",8,8,4,9,"충분","2상에서 강한 데이터를 보인 RAS 억제제의 1차 췌장암 3상. 인수설도 계속 나와요."],
+["VKTX","2027-H2",8,7,7,8,"현금 9.6억 달러","비만 3상. 결과가 티르제파타이드 수준이면 인수 후보가 될 수 있어요. 날짜는 아직 멀어요."],
+["BBIO","2027-05-08",8,7,4,7,"매출 있음","3상 성공한 encaleret의 FDA 결정. 경쟁약이 없는 희귀질환이에요."],
+["COGT","2027-06-29",8,8,4,9,"2028년 말까지","같은 약의 두 번째 적응증 결정. 12월 결정이 먼저 나와요."],
+["ANNX","2026-12",6,5,8,7,"2028년까지","안과 3상 결과가 이번 달 나올 수 있어요. 시가총액 7억 달러에 비해 지도형 위축 시장이 커서 성공하면 상승 여지가 커요. 다만 2상 효과가 중간 수준이었고, 미달이면 24개월까지 연장돼 결과가 미뤄질 수 있어요."],
+["VNDA","2026-12-12",6,5,7,5,"","시가총액 2.4억 달러로 균형 기준(3억 달러) 미달이라 순위에서 뺐어요."],
+["ATRA","2027-03-31",5,5,9,1,"","시가총액 8,400만 달러, 현금 990만 달러로 균형 기준 미달이에요."]];
+const SH=[
+["VRTX",10,6,8,9,2,10,"낭포성 섬유증 독점에 통증·신장 신약까지. 너무 커서 인수 대상은 아니에요."],
+["ALNY",9,9,7,9,4,8,"심장 아밀로이드증 약 매출이 빠르게 늘고 있어요. RNAi 기술 검증 완료."],
+["ARGX",9,9,7,8,5,9,"비브가트 적응증 확대로 고성장. 흑자 전환."],
+["INSM",7,9,6,7,6,6,"폐질환 약 브린수프리 출시 초기라 성장률이 높아요."],
+["EXEL",10,5,6,7,6,10,"흑자에 자사주 매입. 성장은 완만해요."],
+["BBIO",7,9,7,6,6,5,"아트루비 매출 성장 + 희귀질환 후속약. 주식 수 증가가 있었어요."],
+["MDGL",7,9,4,7,8,6,"지방간염 첫 승인약. 빅파마가 탐내는 분야라 인수 후보로 거론돼요."],
+["CORT",9,6,6,5,5,9,"흑자 회사. 신약(렐라코릴란트) 승인 여부가 성장의 열쇠예요."],
+["AXSM",6,7,6,5,6,6,"우울증·편두통 약 매출 성장. 흑자 전환 직전이에요."],
+["NBIX",10,6,6,7,5,10,"지연성 운동장애 약 인그레자로 흑자. 안정적이에요."],
+["UTHR",10,5,6,7,4,10,"폐동맥 고혈압 강자, 흑자. 성장은 완만해요."],
+["HALO",9,7,4,9,5,10,"빅파마 약을 피하주사로 바꾸는 기술로 로열티를 받아요. 파트너가 탄탄해요."],
+["INCY",10,6,7,7,6,10,"자카피 특허 만료 대비 중. 현금이 많아요."],
+["RYTM",6,8,6,5,7,5,"희귀 비만약 적응증 확대로 성장. 아직 적자예요."],
+["MIRM",7,8,5,5,7,7,"희귀 간질환 약 매출 성장. 흑자 근접."],
+["KRYS",8,8,5,5,6,8,"바르는 유전자 치료제 매출 성장, 흑자."],
+["CYTK",6,6,6,6,8,5,"심근병증 약 출시 초기. 오래전부터 인수 후보로 거론돼요."],
+["PTGX",8,4,6,9,8,7,"J&J·다케다와 파트너십. 먹는 IL-23 약이 핵심이에요."],
+["TGTX",7,8,5,5,5,8,"다발성경화증 약 브리움비 매출 성장."],
+["ACAD",9,5,5,5,5,9,"파킨슨 정신증·레트증후군 약으로 흑자. 성장은 완만해요."],
+["ADMA",7,8,3,4,5,8,"혈장 유래 면역글로불린 제조사. 신약 파이프라인은 얇아요."],
+["RVMD",8,1,9,7,9,5,"RAS 표적 항암제 선두. 빅파마 인수설이 계속 나와요. 매출은 아직 없어요."],
+["SMMT",6,1,6,6,7,4,"PD-1×VEGF 이중항체. 매출이 없고 희석이 커요."],
+["VKTX",8,0,6,4,7,6,"비만 신약 후보. 매출 없음, 인수 후보로 자주 거론돼요."],
+["CRSP",9,3,7,8,5,6,"카제비 출시는 느리지만 현금이 많고 버텍스가 파트너예요."]];
+const FE=[["im","촉매 임박도","결정일이 30~120일 안이면 만점",30],["da","이전 임상 데이터 강도","위약 대비 차이, 시험 규모",25],["si","승인·성공 신호","우선심사 가산, FDA 문제 제기 감점",20],["up","상승 여지","시가총액 대비 시장 크기, 공매도",15],["ca","현금 안전","발표 직후 증자 위험이 낮은지",10]];
+const FH=[["ca","현금 여력","흑자거나 몇 년 버티는지",25],["rv","매출 성장","파는 약의 매출이 느는지",20],["pi","파이프라인","2·3상 후보 개수",15],["va","외부 검증","빅파마 파트너, 검증된 기전",15],["ma","인수 매력","빅파마 관심 분야, 적당한 크기",15],["di","희석 위험(낮을수록 고득점)","최근 주식 수 증가",10]];
+const imm=s=>{const n=dd(s);let b=n<-20?0:n<0?3:n<14?4:n<30?7:n<=120?10:n<=180?6:3;return exact(s)?b:Math.max(0,b-2)};
+const evRows=SE.map(r=>{const c=co.find(x=>x.t===r[0]);const e=c.ev.find(x=>x.date===r[1]);return{c,e,f:{im:imm(r[1]),da:r[2],si:r[3],up:r[4],ca:r[5]},run:r[6],why:r[7],out:c.m<300?"시총 3억 달러 미만":""}});
+const hoRows=SH.map(r=>{const c=co.find(x=>x.t===r[0]);return{c,f:{ca:r[1],rv:r[2],pi:r[3],va:r[4],ma:r[5],di:r[6]},why:r[7],out:""}});
+let mode="ev";const W={ev:Object.fromEntries(FE.map(f=>[f[0],f[3]])),ho:Object.fromEntries(FH.map(f=>[f[0],f[3]]))};
+try{const s=JSON.parse(localStorage.getItem("bio-w")||"null");if(s&&s.ev&&s.ho){Object.assign(W.ev,s.ev);Object.assign(W.ho,s.ho)}}catch(_){}
+const save=()=>{try{localStorage.setItem("bio-w",JSON.stringify(W))}catch(_){}};
+const sliders=()=>{const F=mode==="ev"?FE:FH,w=W[mode],tot=Object.values(w).reduce((a,b)=>a+b,0)||1;
+$("sl").innerHTML=F.map(([k,l,h])=>`<label for="w-${mode}-${k}">${l}<b id="v-${k}">${Math.round(w[k]/tot*100)}%</b></label><small>${h}</small><input type="range" id="w-${mode}-${k}" data-k="${k}" min="0" max="50" step="1" value="${w[k]}">`).join("")+`<button class="chip" id="wreset">기본 비중으로</button>`};
+const rank=()=>{const F=mode==="ev"?FE:FH,w=W[mode],tot=Object.values(w).reduce((a,b)=>a+b,0)||1;
+F.forEach(([k])=>{const v=$("v-"+k);if(v)v.textContent=Math.round(w[k]/tot*100)+"%"});
+const rows=(mode==="ev"?evRows:hoRows).map(r=>({...r,s:Math.round(F.reduce((a,[k])=>a+w[k]*r.f[k],0)/tot*10)}));
+const ok=rows.filter(r=>!r.out).sort((a,b)=>b.s-a.s),bad=rows.filter(r=>r.out);
+$("rank").innerHTML=ok.map((r,i)=>`<li style="--c:var(--${r.c.a})"><span class="no">${i+1}</span><button class="tk" data-t="${esc(r.c.t)}">${esc(r.c.t)}</button><span class="nm">${esc(r.c.ko||r.c.n)} <small>${r.e?`<span class="ty ${r.e.ty}">${TY[r.e.ty]}</span> ${esc(r.e.drug)} · ${esc(r.e.ind)} · <span class="d">${fmt(r.e.date)} ${dlab(r.e.date)}</span>`:`${money(r.c.m)} · ${A[r.c.a]}`}</small></span><span class="sc"><span><i style="width:${r.s}%"></i></span><b>${r.s}</b></span><details><summary>점수 근거 보기</summary><div class="fx">${F.map(([k,l])=>`<div><span>${l.replace(/\(.*\)/,"")}</span><b>${r.f[k]}</b></div>`).join("")}${r.run?`<div><span>현금 버팀</span><b style="font-family:inherit">${esc(r.run)}</b></div>`:""}</div><p class="why">${esc(r.why)}</p></details></li>`).join("");
+$("excl").innerHTML=bad.length?`<p class="ex">균형 기준 미달로 순위에서 뺀 회사: ${bad.map(r=>`<b>${esc(r.c.t)}</b> (${esc(r.out)})`).join(", ")}</p>`:"";
+$("snote").textContent=mode==="ev"?"임박도는 오늘 날짜로 자동 계산돼요(30일 미만은 이미 기대감이 반영됐을 수 있어 감점). 나머지 점수는 Claude가 2026년 3분기 실적 발표와 공개 임상 결과를 보고 매긴 1차 판단이에요. 현금 수치는 회사 발표 요약 기준이라 10-Q로 확인이 필요해요. 투자 권유가 아니에요.":"보유형 후보 25곳과 점수는 Claude가 공개 정보를 바탕으로 매긴 1차 판단이에요. 재무 데이터를 자동으로 받아오게 되면 숫자 기반 점수로 바꿀 예정이에요. 투자 권유가 아니에요."};
+const setMode=m=>{mode=m;$("tab-ev").setAttribute("aria-pressed",m==="ev");$("tab-ho").setAttribute("aria-pressed",m==="ho");sliders();rank()};
+$("sl").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;W[mode][k]=+e.target.value;save();rank()});
+$("sl").addEventListener("click",e=>{if(e.target.id!=="wreset")return;(mode==="ev"?FE:FH).forEach(f=>W[mode][f[0]]=f[3]);save();sliders();rank()});
+$("rank").addEventListener("click",e=>{const b=e.target.closest("button.tk");if(b)openD(b.dataset.t)});
+$("tab-ev").addEventListener("click",()=>setMode("ev"));$("tab-ho").addEventListener("click",()=>setMode("ho"));
+setMode("ev");
+/* ---------- company detail drawer ---------- */
+const STG=[["1","1상"],["2","2상"],["3","3상"],["F","신청"],["A","승인"]];
+const scoreOf=t=>{const out=[];const F1=FE,w1=W.ev,t1=Object.values(w1).reduce((a,b)=>a+b,0)||1;evRows.filter(r=>r.c.t===t&&!r.out).forEach(r=>out.push(`단타 ${Math.round(F1.reduce((a,[k])=>a+w1[k]*r.f[k],0)/t1*10)}점 (${fmt(r.e.date)} ${TY[r.e.ty]})`));const h=hoRows.find(r=>r.c.t===t);if(h){const w2=W.ho,t2=Object.values(w2).reduce((a,b)=>a+b,0)||1;out.push(`보유 ${Math.round(FH.reduce((a,[k])=>a+w2[k]*h.f[k],0)/t2*10)}점`)}return out};
+let lastFocus=null;
+const openD=t=>{const c=co.find(x=>x.t===t);if(!c)return;lastFocus=document.activeElement;const p=$("dwp");p.style.setProperty("--c",`var(--${c.a})`);
+const run=(evRows.find(r=>r.c.t===t&&r.run)||{}).run;const sc=scoreOf(t);const q=encodeURIComponent(c.t.toLowerCase());
+p.innerHTML=`<button class="x" id="dwx" aria-label="닫기">×</button><div class="big" id="dwt">${esc(c.t)}</div><h3>${esc(c.n)}${c.ko?` (${esc(c.ko)})`:""}</h3><p style="color:var(--mute)">${A[c.a]} · ${TIERS[c.tier][0]}주</p>
+<h4>주가 정보</h4><div class="kv"><div><span>시가총액</span><b>${money(c.m)}</b></div><div><span>규모</span><b style="font-family:inherit">${TIERS[c.tier][0]}</b></div>${run?`<div><span>현금 버팀</span><b style="font-family:inherit;font-size:16px">${esc(run)}</b></div>`:""}</div>
+<p style="font-size:14px;color:var(--mute)">현재가·등락·차트는 아직 자동으로 받아오지 않아요. 지금은 아래 링크에서 확인해 주세요.</p>
+<div class="links"><a href="https://stockanalysis.com/stocks/${q}/">현재가·재무(Stock Analysis)</a><a href="https://finance.yahoo.com/quote/${encodeURIComponent(c.t)}">야후 파이낸스</a><a href="https://www.tradingview.com/symbols/${encodeURIComponent(c.t)}/">차트(TradingView)</a></div>
+<h4>회사 정보</h4>${c.note?`<p>${esc(c.note)}</p>`:""}${c.part?`<p><b>파트너</b> · ${esc(c.part)}</p>`:""}
+<div class="links">${c.site?`<a href="https://www.${esc(c.site)}">공식 사이트 (${esc(c.site)})</a>`:`<a href="https://stockanalysis.com/stocks/${q}/company/">회사 개요·홈페이지</a>`}<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(c.t)}">SEC 공시</a><a href="https://clinicaltrials.gov/search?spons=${encodeURIComponent(c.n)}">진행 중인 임상시험</a></div>
+<h4>파이프라인</h4>${c.pipe.length?`<table class="pp"><tbody>${c.pipe.map(([d,ind,s])=>{const k=STG.findIndex(x=>x[0]===s);return `<tr><td>${esc(d)}<small>${esc(ind)}</small></td><td><div class="stg">${STG.map((_,i)=>`<i class="${i<=k?"f":""}"></i>`).join("")}</div><span class="stl">${STG[k]?STG[k][1]:""}</span></td></tr>`}).join("")}</tbody></table><p style="font-size:13px;color:var(--mute);margin-top:8px">주요 약만 골라 정리했어요(2026년 3분기 실적 자료 기준).</p>`:`<p style="color:var(--mute);font-size:14px">아직 정리하지 않았어요. 스크리너 후보부터 채우고 있어요.</p>`}
+<h4>다가오는 촉매</h4>${c.ev.length?c.ev.map(e=>`<div class="ev"><div class="when">${fmt(e.date)} · ${dlab(e.date)} <span class="ty ${e.ty}">${TY[e.ty]}</span></div><div><b>${esc(e.drug)}</b> · ${esc(e.ind)}</div><div style="color:var(--mute);margin-top:4px">${esc(e.data)}</div></div>`).join(""):`<p style="color:var(--mute);font-size:14px">확인된 일정이 없어요.</p>`}
+${sc.length?`<h4>스크리너 점수</h4><p>${sc.map(esc).join("<br>")}</p><p style="font-size:13px;color:var(--mute)">지금 슬라이더 비중 기준이에요.</p>`:""}`;
+$("dw").classList.add("on");document.body.style.overflow="hidden";p.scrollTop=0;$("dwx").focus()};
+const closeD=()=>{$("dw").classList.remove("on");document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()};
+$("dw").addEventListener("click",e=>{if(e.target.id==="dwbg"||e.target.id==="dwx")closeD()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("dw").classList.contains("on"))closeD()});
+}
+</script>
+</body>
+</html>

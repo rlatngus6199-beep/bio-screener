@@ -1,0 +1,532 @@
+VRTX|Vertex Pharmaceuticals|131.16B|r
+REGN|Regeneron Pharmaceuticals|80.65B|i
+MRNA|Moderna|79.39B|v
+ARGX|argenx|54.29B|i
+ONC|BeOne Medicines|42.17B|o
+RVMD|Revolution Medicines|39.42B|o
+RPRX|Royalty Pharma|37.24B|p
+ALNY|Alnylam Pharmaceuticals|30.46B|g
+GMAB|Genmab|27.04B|o
+ROIV|Roivant Sciences|26.04B|i
+INCY|Incyte|22.97B|o
+BNTX|BioNTech|21.82B|o
+INSM|Insmed|20.38B|i
+EXEL|Exelixis|16.13B|o
+ASND|Ascendis Pharma|16.10B|r
+HALO|Halozyme Therapeutics|14.53B|p
+JAZZ|Jazz Pharmaceuticals|13.35B|n
+BBIO|BridgeBio Pharma|13.32B|r
+SMMT|Summit Therapeutics|11.60B|o
+TECH|Bio-Techne|11.40B|p
+BMRN|BioMarin Pharmaceutical|10.79B|r
+MDGL|Madrigal Pharmaceuticals|10.11B|m
+KYMR|Kymera Therapeutics|9.55B|i
+PCVX|Vaxcyte|9.44B|v
+CORT|Corcept Therapeutics|9.42B|m
+KRYS|Krystal Biotech|9.28B|g
+CAI|Caris Life Sciences|9.17B|p
+TWST|Twist Bioscience|9.11B|p
+PTGX|Protagonist Therapeutics|9.08B|i
+SYRE|Spyre Therapeutics|8.68B|i
+CYTK|Cytokinetics|8.44B|m
+ARWR|Arrowhead Pharmaceuticals|8.33B|g
+IBRX|ImmunityBio|8.28B|o
+TGTX|TG Therapeutics|7.77B|i
+ABVX|Abivax|7.55B|i
+AXSM|Axsome Therapeutics|7.55B|n
+PRAX|Praxis Precision Medicines|7.47B|n
+IONS|Ionis Pharmaceuticals|7.22B|g
+IOVA|Iovance Biotherapeutics|6.24B|o
+RYTM|Rhythm Pharmaceuticals|6.16B|m
+LGND|Ligand Pharmaceuticals|6.15B|p
+ORKA|Oruka Therapeutics|5.98B|i
+IMVT|Immunovant|5.82B|i
+BLTE|Belite Bio|5.77B|e
+MANE|Veradermics|5.74B|x
+KOD|Kodiak Sciences|5.62B|e
+CGON|CG Oncology|5.46B|o
+MIRM|Mirum Pharmaceuticals|5.41B|r
+COGT|Cogent Biosciences|5.37B|r
+ERAS|Erasca|5.24B|o
+PTCT|PTC Therapeutics|5.10B|r
+SRRK|Scholar Rock|5.08B|r
+DFTX|Definium Therapeutics|4.79B|x
+CRSP|CRISPR Therapeutics|4.74B|g
+TVTX|Travere Therapeutics|4.71B|r
+DNTH|Dianthus Therapeutics|4.44B|i
+EWTX|Edgewise Therapeutics|4.25B|r
+ARQT|Arcutis Biotherapeutics|4.00B|i
+RLAY|Relay Therapeutics|3.97B|o
+LEGN|Legend Biotech|3.95B|o
+ABCL|AbCellera Biologics|3.91B|p
+TNGX|Tango Therapeutics|3.74B|o
+XENE|Xenon Pharmaceuticals|3.46B|n
+IRON|Disc Medicine|3.45B|r
+ACAD|Acadia Pharmaceuticals|3.40B|n
+CELC|Celcuity|3.22B|o
+IDYA|IDEAYA Biosciences|3.17B|o
+PBLS|Parabilis Medicines|3.09B|x
+TARS|Tarsus Pharmaceuticals|3.07B|e
+ELVN|Enliven Therapeutics|3.04B|o
+TLX|Telix Pharmaceuticals|3.02B|o
+DNLI|Denali Therapeutics|2.98B|n
+DYN|Dyne Therapeutics|2.94B|r
+VKTX|Viking Therapeutics|2.82B|m
+NRIX|Nurix Therapeutics|2.79B|o
+ZLAB|Zai Lab|2.73B|o
+VRDN|Viridian Therapeutics|2.64B|i
+RCUS|Arcus Biosciences|2.52B|o
+ADMA|ADMA Biologics|2.48B|i
+MBX|MBX Biosciences|2.42B|m
+BEAM|Beam Therapeutics|2.38B|g
+NAMS|NewAmsterdam Pharma|2.33B|m
+CLDX|Celldex Therapeutics|2.32B|i
+SLS|SELLAS Life Sciences|2.29B|o
+RXRX|Recursion Pharmaceuticals|2.27B|p
+AUPH|Aurinia Pharmaceuticals|2.27B|i
+FTRE|Fortrea Holdings|2.27B|p
+PHVS|Pharvaris|2.21B|r
+VCEL|Vericel|2.20B|x
+AGIO|Agios Pharmaceuticals|2.20B|r
+BHVN|Biohaven|2.18B|n
+XNCR|Xencor|2.17B|o
+PGEN|Precigen|2.16B|g
+HRMY|Harmony Biosciences|2.14B|n
+VERA|Vera Therapeutics|2.04B|i
+IMNM|Immunome|2.03B|o
+LKFT|Lakefront Biotherapeutics|2.02B|x
+ZYME|Zymeworks|2.01B|o
+ADRX|ADARx Pharmaceuticals|2.00B|x
+MRVI|Maravai LifeSciences|1.97B|p
+SEPN|Septerna|1.93B|m
+SRPT|Sarepta Therapeutics|1.90B|r
+VIR|Vir Biotechnology|1.87B|v
+PVLA|Palvella Therapeutics|1.82B|r
+MLYS|Mineralys Therapeutics|1.82B|m
+BRVE|Braveheart Bio|1.79B|x
+TRVI|Trevi Therapeutics|1.78B|i
+ZBIO|Zenas BioPharma|1.78B|i
+MAZE|Maze Therapeutics|1.73B|m
+NBTX|Nanobiotix|1.72B|o
+COAG|Hemab Therapeutics|1.68B|r
+URGN|UroGen Pharma|1.66B|o
+KLRA|Kailera Therapeutics|1.66B|m
+STOK|Stoke Therapeutics|1.64B|n
+MESO|Mesoblast|1.64B|x
+ABSI|Absci|1.62B|p
+IMCR|Immunocore|1.61B|o
+LYCA|Lycia Therapeutics|1.59B|x
+GENB|Generate Biomedicines|1.59B|p
+NUVB|Nuvation Bio|1.58B|o
+RARE|Ultragenyx Pharmaceutical|1.58B|r
+NTLA|Intellia Therapeutics|1.58B|g
+TRAX|First Tracks Biotherapeutics|1.55B|x
+NVAX|Novavax|1.55B|v
+INVA|Innoviva|1.52B|p
+GPCR|Structure Therapeutics|1.50B|m
+QURE|uniQure|1.50B|g
+KRSA|Korsana Biosciences|1.46B|x
+ANAB|AnaptysBio|1.46B|i
+OCUL|Ocular Therapeutix|1.42B|e
+AAPG|Ascentage Pharma|1.41B|o
+TYRA|Tyra Biosciences|1.40B|o
+GHRS|GH Research|1.32B|n
+DMRA|Damora Therapeutics|1.31B|x
+TSHA|Taysha Gene Therapies|1.31B|g
+INBX|Inhibrx Biosciences|1.30B|o
+NKTR|Nektar Therapeutics|1.28B|i
+LBRX|LB Pharmaceuticals|1.27B|n
+RAPP|Rapport Therapeutics|1.22B|n
+VSTM|Verastem|1.22B|o
+AVLN|Avalyn Pharma|1.20B|i
+SLN|Silence Therapeutics|1.19B|g
+DRTS|Alpha Tau Medical|1.19B|o
+KARD|Kardigan|1.18B|m
+SNDX|Syndax Pharmaceuticals|1.18B|o
+OMER|Omeros|1.18B|i
+REPL|Replimune Group|1.17B|o
+SVRA|Savara|1.15B|i
+BCAX|Bicara Therapeutics|1.12B|o
+SPTX|Seaport Therapeutics|1.12B|n
+VOR|Vor Biopharma|1.08B|i
+MNKD|MannKind|1.04B|m
+CTY|City Therapeutics|1.03B|x
+JANX|Janux Therapeutics|1.02B|o
+LTGO|Latigo Biotherapeutics|1.01B|n
+MLTX|MoonLake Immunotherapeutics|1.01B|i
+SGP|SpyGlass Pharma|1.00B|x
+IMTX|Immatics|977.33M|o
+CGEM|Cullinan Therapeutics|935.72M|o
+RIGL|Rigel Pharmaceuticals|932.31M|o
+ORIC|ORIC Pharmaceuticals|928.21M|o
+ODTX|Odyssey Therapeutics|924.83M|i
+JBIO|Jade Biosciences|922.16M|i
+GLUE|Monte Rosa Therapeutics|894.08M|o
+PHAR|Pharming Group|886.41M|r
+MGTX|MeiraGTx|881.67M|g
+IVA|Inventiva|879.78M|m
+CRVS|Corvus Pharmaceuticals|879.06M|i
+AKTS|Aktis Oncology|874.89M|o
+ANRO|Alto Neuroscience|867.64M|n
+OBX|Obsidian Therapeutics|856.17M|o
+KURA|Kura Oncology|855.80M|o
+ALMS|Alumis|842.62M|i
+ABUS|Arbutus Biopharma|830.96M|v
+APMD|Apnimed|788.90M|n
+AVBP|ArriVent BioPharma|757.37M|o
+HELP|Helus Pharma|756.90M|x
+ARDX|Ardelyx|747.56M|m
+GERN|Geron|738.84M|o
+SANA|Sana Biotechnology|706.49M|g
+ANNX|Annexon|701.44M|n
+SLBT|SL Science Holding|701.43M|x
+IAM|Iambic Therapeutics|683.05M|o
+ANL|Adlai Nortye|681.33M|o
+SGMT|Sagimet Biosciences|677.89M|m
+DNA|Ginkgo Bioworks|674.75M|p
+ACHV|Achieve Life Sciences|672.98M|x
+OABI|OmniAb|670.25M|p
+IMMX|Immix Biopharma|668.20M|r
+DSGN|Design Therapeutics|647.09M|r
+LXRX|Lexicon Pharmaceuticals|645.19M|m
+GYRE|Gyre Therapeutics|643.62M|x
+PRME|Prime Medicine|642.23M|g
+AURA|Aura Biosciences|640.90M|o
+ATTO|Attovia Therapeutics|633.64M|x
+WVE|Wave Life Sciences|632.52M|g
+SLDB|Solid Biosciences|622.98M|g
+CRMD|CorMedix|618.88M|v
+FDMT|4D Molecular Therapeutics|609.34M|g
+NVCT|Nuvectis Pharma|602.43M|o
+CADL|Candel Therapeutics|596.08M|o
+DBVT|DBV Technologies|582.73M|i
+OLMA|Olema Pharmaceuticals|579.23M|o
+ZVRA|Zevra Therapeutics|565.93M|r
+MDXG|MiMedx Group|561.18M|x
+PBYI|Puma Biotechnology|560.08M|o
+ACRS|Aclaris Therapeutics|557.88M|i
+STTK|Shattuck Labs|556.01M|o
+CBIO|Crescent Biopharma|546.14M|o
+ETRA|Electra Therapeutics|525.36M|x
+BLSM|BlossomHill Therapeutics|520.95M|o
+VALN|Valneva|513.03M|v
+INDP|Indaptus Therapeutics|512.96M|o
+CLYM|Climb Bio|506.01M|i
+DRUG|Bright Minds Biosciences|502.98M|n
+ENTX|Entera Bio|497.42M|x
+OCS|Oculis|491.39M|e
+CTMX|CytomX Therapeutics|484.83M|o
+ARVN|Arvinas|477.97M|o
+SRZN|Surrozen|477.27M|e
+MNPR|Monopar Therapeutics|473.48M|o
+PHAT|Phathom Pharmaceuticals|471.81M|x
+DMAC|DiaMedica Therapeutics|471.31M|n
+NGNE|Neurogene|471.07M|g
+EPRX|Eupraxia Pharmaceuticals|449.64M|x
+FTH|Faeth Therapeutics|434.89M|o
+RGNX|REGENXBIO|434.37M|g
+PRTA|Prothena|431.23M|n
+MPLT|MapLight Therapeutics|425.71M|n
+AGMB|AgomAb Therapeutics|422.06M|x
+OVID|Ovid Therapeutics|420.87M|n
+ALLO|Allogene Therapeutics|418.04M|g
+PROK|ProKidney|411.16M|m
+AUTL|Autolus Therapeutics|407.23M|g
+RZLT|Rezolute|400.71M|m
+ASMB|Assembly Biosciences|400.49M|v
+ALT|Altimmune|398.76M|m
+TECX|Tectonic Therapeutic|390.01M|m
+SPRY|ARS Pharmaceuticals|389.83M|i
+PRLD|Prelude Therapeutics|381.08M|o
+YDES|YD Bio|374.70M|x
+TRXB|TRex Bio|373.41M|x
+EDIT|Editas Medicine|368.59M|g
+CCCC|C4 Therapeutics|366.61M|o
+AVTX|Avalo Therapeutics|363.08M|i
+FENC|Fennec Pharmaceuticals|355.93M|o
+ENTA|Enanta Pharmaceuticals|349.50M|v
+RLMD|Relmada Therapeutics|344.54M|x
+ZURA|Zura Bio|341.15M|i
+CAPR|Capricor Therapeutics|333.72M|r
+AVIR|Atea Pharmaceuticals|333.65M|v
+OBIO|Orchestra BioMed|333.58M|m
+KYTX|Kyverna Therapeutics|325.91M|g
+XFOR|X4 Pharmaceuticals|322.23M|r
+GALT|Galectin Therapeutics|321.71M|m
+VTVT|vTv Therapeutics|320.68M|m
+TTRX|Turn Therapeutics|316.05M|x
+NAUT|Nautilus Biotechnology|310.50M|p
+CTNM|Contineum Therapeutics|306.24M|n
+ARTV|Artiva Biotherapeutics|301.16M|g
+EIKN|Eikon Therapeutics|300.07M|o
+BNTC|Benitec Biopharma|299.64M|g
+SCTX|Scribe Therapeutics|295.33M|g
+ARCT|Arcturus Therapeutics|281.67M|v
+FULC|Fulcrum Therapeutics|277.72M|r
+AGEN|Agenus|277.33M|o
+IKT|Inhibikase Therapeutics|276.75M|n
+IRD|Opus Genetics|276.21M|e
+ALEC|Alector|271.31M|n
+VCRE|Vicore Pharma|270.55M|i
+VOGX|Vogenx|257.59M|x
+IPSC|Century Therapeutics|257.13M|g
+BCYC|Bicycle Therapeutics|255.47M|o
+SABS|SAB Biotherapeutics|253.85M|m
+LCTX|Lineage Cell Therapeutics|252.12M|g
+QTTB|Q32 Bio|251.55M|i
+GLSI|Greenwich LifeSciences|251.36M|o
+RCKT|Rocket Pharmaceuticals|250.29M|g
+CUVL|Clinuvel Pharmaceuticals|249.09M|x
+ABEO|Abeona Therapeutics|246.46M|g
+FATE|Fate Therapeutics|246.23M|g
+OCGN|Ocugen|240.23M|e
+IMRX|Immuneering|240.03M|o
+VNDA|Vanda Pharmaceuticals|238.22M|n
+LRMR|Larimar Therapeutics|233.82M|r
+IFRX|InflaRx|232.10M|i
+ACIU|AC Immune|229.68M|n
+CABA|Cabaletta Bio|228.89M|g
+LYEL|Lyell Immunopharma|228.14M|g
+SLGL|Sol-Gel Technologies|227.97M|x
+KROS|Keros Therapeutics|224.64M|r
+LXEO|Lexeo Therapeutics|221.51M|g
+PALI|Palisade Bio|214.35M|i
+BBOT|BridgeBio Oncology Therapeutics|211.66M|o
+PYXS|Pyxis Oncology|201.88M|o
+CAMP|Camp4 Therapeutics|201.44M|g
+PLX|Protalix BioTherapeutics|199.82M|r
+ZNTL|Zentalis Pharmaceuticals|195.97M|o
+RNAC|Cartesian Therapeutics|190.00M|g
+EVMN|Evommune|186.18M|i
+YARW|Yarrow Bioscience|186.09M|x
+ACOG|Alpha Cognition|180.76M|n
+ELDN|Eledon Pharmaceuticals|179.76M|i
+WHWK|Whitehawk Therapeutics|179.01M|o
+CGEN|Compugen|177.61M|o
+KRRO|Korro Bio|177.00M|g
+DTIL|Precision BioSciences|176.93M|g
+PRQR|ProQR Therapeutics|174.99M|g
+IVVD|Invivyd|173.67M|v
+PEPG|PepGen|172.46M|g
+TRDA|Entrada Therapeutics|171.27M|g
+ORMP|Oramed Pharmaceuticals|169.72M|m
+ADAG|Adagene|167.19M|o
+SION|Sionna Therapeutics|166.83M|r
+ABOS|Acumen Pharmaceuticals|164.16M|n
+ALXO|ALX Oncology|156.25M|o
+CHRS|Coherus Oncology|156.05M|o
+MDWD|MediWound|155.76M|x
+NGEN|NervGen Pharma|152.68M|n
+UPB|Upstream Bio|150.62M|i
+STRO|Sutro Biopharma|147.32M|o
+MOLN|Molecular Partners|143.58M|o
+CDXS|Codexis|142.36M|p
+MSLE|Satellos Bioscience|141.20M|r
+NBP|NovaBridge Biosciences|140.94M|x
+MGNX|MacroGenics|139.50M|o
+TARA|Protara Therapeutics|138.87M|o
+VRXA|Veraxa Biotech|138.58M|x
+RNA|Atrium Therapeutics|137.70M|g
+ANTX|AN2 Therapeutics|136.98M|v
+CMPX|Compass Therapeutics|134.56M|o
+CUE|Cue Biopharma|134.03M|o
+IPHA|Innate Pharma|132.16M|o
+MENS|Jyong Biotech|131.39M|x
+NKTX|Nkarta|131.07M|g
+HURA|TuHURA Biosciences|130.00M|o
+ARMP|Armata Pharmaceuticals|128.28M|v
+SPRB|Spruce Biosciences|126.43M|r
+OTLK|Outlook Therapeutics|124.96M|e
+FHTX|Foghorn Therapeutics|121.74M|o
+AVXL|Anavex Life Sciences|118.65M|n
+RTSN|Retension Pharmaceuticals|118.64M|x
+TLSA|Tiziana Life Sciences|112.96M|n
+HUMA|Humacyte|111.29M|x
+NRXP|NRx Pharmaceuticals|110.32M|n
+KZIA|Kazia Therapeutics|107.85M|o
+VYGR|Voyager Therapeutics|107.83M|n
+PYPD|PolyPid|107.45M|x
+SEER|Seer|106.87M|p
+CBUS|Cibus|106.62M|x
+ENGN|enGene Therapeutics|105.89M|o
+NERV|Minerva Neurosciences|105.04M|n
+VANI|Vivani Medical|101.93M|m
+ANIX|Anixa Biosciences|101.86M|o
+OKUR|OnKure Therapeutics|100.23M|o
+UNCY|Unicycive Therapeutics|99.72M|m
+IMUX|Immunic|99.33M|i
+LENZ|LENZ Therapeutics|98.82M|e
+TVGN|Tevogen|98.35M|x
+BDTX|Black Diamond Therapeutics|97.10M|o
+TENX|Tenax Therapeutics|93.94M|m
+COYA|Coya Therapeutics|92.66M|n
+TNYA|Tenaya Therapeutics|91.62M|m
+NRXS|NeurAxis|91.04M|x
+TNXP|Tonix Pharmaceuticals|90.90M|n
+MIST|Milestone Pharmaceuticals|90.80M|m
+PLYX|Polaryx Therapeutics|90.72M|x
+INO|Inovio Pharmaceuticals|89.94M|v
+RLYB|Rallybio|88.42M|r
+RANI|Rani Therapeutics|86.03M|x
+GNLX|Genelux|85.59M|o
+PMVP|PMV Pharmaceuticals|85.33M|o
+ATRA|Atara Biotherapeutics|83.81M|g
+CNXU|Conexeu Sciences|82.93M|x
+EQ|Equillium|79.26M|i
+PDSB|PDS Biotechnology|77.19M|o
+CRBP|Corbus Pharmaceuticals|77.17M|o
+CLLS|Cellectis|76.30M|g
+OKYO|OKYO Pharma|75.57M|e
+CING|Cingulate|75.33M|n
+NMRA|Neumora Therapeutics|73.82M|n
+ACRV|Acrivon Therapeutics|73.71M|o
+TELO|Telomir Pharmaceuticals|73.51M|x
+NTRB|Nutriband|72.57M|x
+PMN|ProMIS Neurosciences|72.28M|n
+NTHI|NeOnc Technologies|70.10M|o
+MNOV|MediciNova|68.91M|x
+CSBR|Champions Oncology|67.64M|p
+MAIA|MAIA Biotechnology|67.52M|o
+CGTX|Cognition Therapeutics|66.08M|n
+CRDF|Cardiff Oncology|62.57M|o
+FBIO|Fortress Biotech|62.37M|x
+SPRO|Spero Therapeutics|62.31M|v
+ONCY|Oncolytics Biotech|60.34M|o
+RNXT|RenovoRx|59.12M|o
+VRCA|Verrica Pharmaceuticals|58.75M|i
+PTHS|Pelthos Therapeutics|58.19M|x
+HRTX|Heron Therapeutics|57.09M|x
+XBIT|XBiotech|56.40M|x
+GOSS|Gossamer Bio|55.96M|m
+OSTX|OS Therapies|55.91M|o
+BOLD|Boundless Bio|54.82M|o
+CLNN|Clene|54.58M|n
+ALPS|Alps Group|54.51M|x
+HYFT|MindWalk Holdings|54.18M|p
+CNTB|Connect Biopharma|53.46M|i
+INKT|MiNK Therapeutics|53.22M|o
+ELOX|Eloxx Pharmaceuticals|53.16M|r
+CRBU|Caribou Biosciences|52.77M|g
+PLRX|Pliant Therapeutics|52.62M|i
+RNTX|Rein Therapeutics|50.31M|x
+GANX|Gain Therapeutics|50.19M|n
+XLO|Xilio Therapeutics|48.10M|o
+HOWL|Werewolf Therapeutics|47.66M|o
+BMEA|Biomea Fusion|46.07M|m
+IMA|ImageneBio|45.97M|x
+IBIO|iBio|45.47M|x
+LONA|LeonaBio|44.85M|x
+ELTX|Elicio Therapeutics|44.68M|o
+ATNM|Actinium Pharmaceuticals|44.02M|o
+MREO|Mereo BioPharma|43.92M|r
+APLM|Apollomics|43.70M|o
+SER|Serina Therapeutics|43.43M|x
+KLRS|Kalaris Therapeutics|42.85M|e
+ACET|Adicet Bio|42.41M|g
+ATHE|Alterity Therapeutics|42.40M|n
+ANVS|Annovis Bio|40.77M|n
+ESLA|Estrella Immunopharma|39.97M|g
+INMB|INmune Bio|39.69M|n
+ALDX|Aldeyra Therapeutics|38.71M|e
+GRCE|Grace Therapeutics|38.08M|x
+TIL|Instil Bio|37.78M|x
+DWTX|Dogwood Therapeutics|37.73M|x
+VERU|Veru|37.68M|x
+EDSA|Edesa Biotech|34.99M|i
+EXOZ|eXoZymes|34.81M|p
+NNVC|NanoViricides|34.71M|v
+CRVO|CervoMed|33.87M|n
+IRLA|IRulya Therapeutics|31.92M|x
+IBO|Impact BioMedical|31.87M|x
+EYPT|EyePoint|31.53M|e
+BCTX|BriaCell Therapeutics|30.36M|o
+FLNA|Filana Therapeutics|29.55M|x
+ALGS|Aligos Therapeutics|29.04M|v
+MGX|Metagenomi|28.99M|g
+RNAZ|TransCode Therapeutics|28.88M|o
+BSEM|BioStem Technologies|28.62M|x
+CVM|CEL-SCI|27.97M|o
+ABVC|ABVC BioPharma|27.26M|x
+IGC|IGC Pharma|25.84M|n
+EVAX|Evaxion|25.69M|v
+ATOS|Atossa Therapeutics|24.45M|o
+CELU|Celularity|24.34M|x
+NXTC|NextCure|23.92M|o
+AARD|Aardvark Therapeutics|23.64M|m
+IMMP|Immutep|23.04M|o
+CNTX|Context Therapeutics|22.04M|o
+PLRZ|Polyrizon|21.75M|x
+MCRB|Seres Therapeutics|19.89M|v
+LLY|Eli Lilly|1140B|m
+JNJ|Johnson & Johnson|641.07B|i
+ABBV|AbbVie|506.70B|i
+MRK|Merck & Co.|346.91B|o
+NVS|Novartis|298.10B|x
+AZN|AstraZeneca|267.05B|o
+AMGN|Amgen|240.38B|m
+GILD|Gilead Sciences|196.77B|v
+NVO|Novo Nordisk|172.69B|m
+PFE|Pfizer|169.79B|o
+BMY|Bristol-Myers Squibb|125.85B|o
+GSK|GSK|103.15B|v
+SNY|Sanofi|100.38B|i
+BIIB|Biogen|37.27B|n
+GRFS|Grifols|7.11B|x
+OGN|Organon|3.61B|x
+AMRN|Amarin|255.38M|m
+NSRX|Nasus Pharma|40.88M|x
+MIRA|MIRA Pharmaceuticals|22.39M|n
+TAK|Takeda Pharmaceutical|66.32B|x
+TEVA|Teva Pharmaceutical|46.55B|x
+UTHR|United Therapeutics|25.43B|m
+VTRS|Viatris|21.01B|x
+NBIX|Neurocrine Biosciences|14.83B|n
+RDY|Dr. Reddy's Laboratories|11.41B|x
+ALKS|Alkermes|7.46B|n
+AMRX|Amneal Pharmaceuticals|7.32B|x
+LNTH|Lantheus Holdings|6.52B|o
+KNSA|Kiniksa Pharmaceuticals|5.69B|i
+INDV|Indivior Pharmaceuticals|4.08B|n
+LQDA|Liquidia|3.92B|m
+AMLX|Amylyx Pharmaceuticals|3.40B|n
+RGC|Regencell Bioscience|3.35B|x
+HCM|HUTCHMED|2.42B|o
+BHC|Bausch Health|2.37B|x
+SUPN|Supernus Pharmaceuticals|2.37B|n
+BCRX|BioCryst Pharmaceuticals|2.01B|r
+XERS|Xeris Biopharma|1.86B|m
+ALVO|Alvotech|1.65B|x
+ANIP|ANI Pharmaceuticals|1.56B|x
+PCRX|Pacira BioSciences|1.45B|x
+ETON|Eton Pharmaceuticals|1.43B|r
+HROW|Harrow|1.09B|e
+AMPH|Amphastar Pharmaceuticals|1.08B|x
+COLL|Collegium Pharmaceutical|755.62M|x
+IRWD|Ironwood Pharmaceuticals|578.34M|x
+EVO|Evotec|564.41M|p
+AQST|Aquestive Therapeutics|498.28M|i
+EOLS|Evolus|473.58M|x
+KMDA|Kamada|460.29M|r
+TKNO|Alpha Teknova|406.62M|p
+EBS|Emergent BioSolutions|325.07M|v
+ANIK|Anika Therapeutics|284.66M|x
+LFCR|Lifecore Biomedical|243.77M|p
+BIOA|BioAge Labs|229.03M|m
+SIGA|SIGA Technologies|226.69M|v
+ADCT|ADC Therapeutics|192.78M|o
+AKBA|Akebia Therapeutics|178.40M|m
+DERM|Journey Medical|140.28M|i
+CRDL|Cardiol Therapeutics|132.80M|m
+ORGO|Organogenesis|120.36M|x
+BGM|BGM Group|112.17M|x
+ZYBT|Zhengye Biotechnology|67.30M|x
+CPIX|Cumberland Pharmaceuticals|65.18M|x
+CTOR|Citius Oncology|63.00M|o
+TLPH|Talphera|55.54M|x
+SCYX|SCYNEXIS|37.91M|v
+IXHL|Incannex Healthcare|32.74M|x
+RMTI|Rockwell Medical|28.21M|m
+CPHI|China Pharma Holdings|27.31M|x
+SHPH|Shuttle Pharmaceuticals|24.04M|o
+AYTU|Aytu BioPharma|20.97M|x
+TXMD|TherapeuticsMD|20.83M|x
