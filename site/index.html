@@ -127,7 +127,16 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,tr
 .funnel b{font-family:"Space Grotesk",sans-serif;text-align:right}
 .tips{margin:8px 0 0;padding-left:18px;font-size:15px}
 .tips li{margin-bottom:8px}
-.gantt{margin:18px 0 6px;font-size:14px}
+.steps{list-style:none;margin:18px 0 6px;padding:0;max-width:720px}
+.steps li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;position:relative;padding:0 0 18px}
+.steps li::before{content:"";position:absolute;left:124px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:128px;top:20px;bottom:-6px;width:2px;background:var(--line)}
+.steps li.hot::before{background:var(--hot);width:12px;height:12px;left:123px;top:7px}
+.steps .mo{font:700 15px/1.5 "Space Grotesk","Noto Sans KR",sans-serif;text-align:right;white-space:nowrap}
+.steps li>div{padding-left:22px}
+.steps b{font-size:16px}.steps li.hot b{color:var(--hot)}
+.steps p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+@media (max-width:480px){.steps li{grid-template-columns:96px minmax(0,1fr);gap:8px}.steps li::before{left:100px}.steps li:not(:last-child)::after{left:104px}.steps li.hot::before{left:99px}.steps .mo{font-size:14px;white-space:normal}}
 .gh,.gr{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;align-items:center}
 .gr{padding:7px 0;border-top:1px solid var(--line)}
 .gr span small{display:block;color:var(--mute);font-size:13px}
@@ -299,18 +308,15 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 </div>
 
 <h2 style="margin-top:36px">시험 종료일과 결과 발표일은 달라요</h2>
-<p class="lede">ClinicalTrials.gov에 나오는 날짜는 <b>시험 종료일</b>(마지막 환자의 주요 측정이 끝나는 날)이에요. 주가가 움직이는 날은 그 뒤에 오는 <b>톱라인 결과 발표일</b>이에요. 종료일 0개월을 기준으로 그 뒤에 무슨 일이 일어나는지 그려봤어요.</p>
-<div class="gantt">
-<div class="gh"><span></span><div class="axis"><i style="left:0">0</i><i style="left:12.5%">3</i><i style="left:25%">6</i><i style="left:37.5%">9</i><i style="left:50%">12</i><i style="left:62.5%">15</i><i style="left:75%">18</i><i style="left:87.5%">21</i><i style="left:100%">24개월</i></div></div>
-<div class="gr"><span>시험 종료<small>ClinicalTrials.gov 날짜</small></span><div><b class="pt" style="left:0"></b></div></div>
-<div class="gr"><span>데이터 정리·분석<small>오류 확인 후 잠금, 통계 분석</small></span><div><b style="left:0;width:8.3%"></b></div></div>
-<div class="gr hot"><span>톱라인 결과 발표<small>보도자료. 주가가 크게 움직이는 날</small></span><div><b style="left:4.2%;width:8.3%"></b></div></div>
-<div class="gr"><span>학회·논문 상세 발표<small>세부 수치 공개, 2차 반응</small></span><div><b style="left:12.5%;width:37.5%"></b></div></div>
-<div class="gr"><span>허가 신청(NDA·BLA)<small>3상이 성공한 경우</small></span><div><b style="left:16.7%;width:20.8%"></b></div></div>
-<div class="gr hot"><span>FDA 결정(우선심사)<small>신청 후 약 8개월</small></span><div><b style="left:50%;width:20.8%"></b></div></div>
-<div class="gr"><span>FDA 결정(표준 심사)<small>신청 후 약 12개월</small></span><div><b style="left:66.7%;width:20.8%"></b></div></div>
-</div>
-<p class="note">대략적인 범위예요. 회사가 "1분기 톱라인 발표" 같은 일정을 직접 안내하면 그게 더 정확해요. 이 사이트의 "결과 예상"은 시험 종료일에 1~3개월을 더한 값이에요.</p>
+<p class="lede">ClinicalTrials.gov에 나오는 날짜는 <b>시험 종료일</b>(마지막 환자의 주요 검사가 끝나는 날)이에요. 주가가 크게 움직이는 날은 그 뒤에 오는 <b>결과 발표일</b>이에요. 예를 들어 <b>3상 시험이 2027년 1월에 끝나면</b> 보통 이렇게 흘러가요.</p>
+<ol class="steps">
+<li><span class="mo">2027년 1월</span><div><b>시험 종료</b><p>마지막 환자 검사가 끝나요. ClinicalTrials.gov에 적힌 날짜가 이거예요.</p></div></li>
+<li class="hot"><span class="mo">2~3월</span><div><b>톱라인 결과 발표</b><p>회사가 "목표 달성/실패"를 처음 알려요. 주가가 가장 크게 움직이는 날이에요. 종료 후 1~3개월.</p></div></li>
+<li><span class="mo">4~7월</span><div><b>학회·논문에서 자세한 수치 공개</b><p>세부 데이터가 나오면서 주가가 한 번 더 반응해요.</p></div></li>
+<li><span class="mo">5~10월</span><div><b>FDA에 허가 신청 (NDA·BLA)</b><p>결과가 성공했을 때만 해요.</p></div></li>
+<li class="hot"><span class="mo">2028년 1~6월</span><div><b>FDA 승인 결정</b><p>빨리 심사해주면(우선심사) 신청 후 약 8개월, 보통은 약 12개월 걸려요. 이 날짜는 미리 공개돼요.</p></div></li>
+</ol>
+<p class="note">대략적인 예시예요. 회사가 "1분기 결과 발표"처럼 일정을 직접 안내하면 그게 더 정확해요. 이 사이트의 "결과 예상"은 시험 종료일에 1~3개월을 더한 값이에요.</p>
 
 <h2 style="margin-top:36px">자주 나오는 용어</h2>
 <dl class="gloss">
