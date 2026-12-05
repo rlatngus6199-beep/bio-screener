@@ -39,8 +39,16 @@ tick={r[0] for r in rows}
 assert all(k in tick for k in list(P)+list(X)),[k for k in list(P)+list(X) if k not in tick]
 assert all(k in tick for k in EV), [k for k in EV if k not in tick]
 data=[r+[KO.get(r[0],""),NOTE.get(r[0],""),EV.get(r[0],[]),SITE.get(r[0],""),PART.get(r[0],""),P.get(r[0],[])] for r in rows]
+import os
+tp=os.path.join(os.path.dirname(__file__),'..','data','trials.json')
+TR={};gen_date=''
+if os.path.exists(tp):
+    T=json.load(open(tp,encoding='utf-8'));gen_date=T.get('generated','')
+    for k,v in T['trials'].items():
+        TR[k]=[[x['nct'],x['type'],x['primary_completion'] or '',1 if x['estimated'] else 0,(x['title'] or '')[:90],(x['conditions'] or [''])[0][:50],(x['drugs'] or [''])[0][:40] if x['drugs'] else ''] for x in v]
+trjs=json.dumps({'d':gen_date,'t':TR},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 tpl=open(__import__('os').path.join(__import__('os').path.dirname(__file__),'tpl.html'),encoding='utf-8').read()
 js=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-open(__import__('os').path.join(__import__('os').path.dirname(__file__),'index.html'),'w',encoding='utf-8').write(tpl.replace('__DATA__',js).replace('__N__',str(len(rows))))
+open(__import__('os').path.join(__import__('os').path.dirname(__file__),'index.html'),'w',encoding='utf-8').write(tpl.replace('__DATA__',js).replace('__N__',str(len(rows))).replace('__TRIALS__',trjs))
 json.dump(data,open(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','data','companies.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=0)
 print(len(rows))

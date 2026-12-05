@@ -192,7 +192,8 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 <section class="band tl"><div class="wrap">
 <h2>다가오는 촉매: FDA 결정과 임상 발표</h2>
 <p class="lede">FDA 결정일은 날짜가 정해져 있고, 임상 발표는 회사가 "1분기", "상반기"처럼 기간으로 안내해요. 둘 다 예정이라 미뤄질 수 있어요.</p>
-<div class="bar" id="tlf" style="margin-top:14px"><button class="chip" data-f="" aria-pressed="true">전체</button><button class="chip" data-f="fda" aria-pressed="false">FDA 결정만</button><button class="chip" data-f="clin" aria-pressed="false">임상 발표만</button></div>
+<div class="bar" id="tlf" style="margin-top:14px"><button class="chip" data-f="" aria-pressed="true">전체</button><button class="chip" data-f="fda" aria-pressed="false">FDA 결정만</button><button class="chip" data-f="clin" aria-pressed="false">임상 발표만</button><button class="chip" data-f="auto" aria-pressed="false">3상 종료 예정 (자동 수집)</button></div>
+<p class="note" id="tlnote" style="margin:0 0 6px"></p>
 <ul class="tlist" id="tlist"></ul>
 </div></section>
 
@@ -207,6 +208,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 <script>
 {
 const RAW=__DATA__;
+const TRD=__TRIALS__;
 const AREAS=[["o","항암"],["m","비만·대사·심혈관·신장"],["r","희귀질환"],["n","신경·정신"],["i","면역·염증·피부·호흡기"],["g","유전자·세포·RNA 치료"],["v","감염·백신"],["e","안과"],["p","플랫폼·도구·로열티"],["x","기타·미분류"]];
 const TIERS=[["초대형",1e5],["대형",1e4],["중형",2e3],["소형",300],["초소형",0]];
 const A=Object.fromEntries(AREAS),$=id=>document.getElementById(id);
@@ -219,7 +221,7 @@ const fmt=s=>{const p=s.split("-");if(!p[1])return `${p[0]}년 중`;if(p[1][0]==
 const dlab=s=>{if(!exact(s))return dd(s)<-20?"지남":"예정";const n=dd(s);return n>0?`D-${n}`:n===0?"D-day":"지남"};
 const money=m=>m>=1e6?`$${(m/1e6).toFixed(2)}T`:m>=1e3?`$${(m/1e3).toFixed(m>=1e4?0:1)}B`:`$${Math.round(m)}M`;
 const tierOf=m=>TIERS.findIndex(t=>m>=t[1]);
-const co=RAW.map(r=>{const c={t:r[0],n:r[1],m:r[2],a:r[3],ko:r[4],note:r[5],ev:r[6].map(e=>({date:e[0],drug:e[1],ind:e[2],data:e[3],ty:e[4]||"fda"})).sort((a,b)=>pd(a.date)-pd(b.date)),site:r[7],part:r[8],pipe:r[9]};c.tier=tierOf(c.m);c.next=c.ev.find(e=>dd(e.date)>=(exact(e.date)?0:-20))||null;return c});
+const co=RAW.map(r=>{const c={t:r[0],n:r[1],m:r[2],a:r[3],ko:r[4],note:r[5],ev:r[6].map(e=>({date:e[0],drug:e[1],ind:e[2],data:e[3],ty:e[4]||"fda"})).sort((a,b)=>pd(a.date)-pd(b.date)),site:r[7],part:r[8],pipe:r[9]};c.tier=tierOf(c.m);c.tr=(TRD.t[c.t]||[]).map(x=>({nct:x[0],ty:x[1],d:x[2],est:x[3],ti:x[4],cond:x[5],drug:x[6]}));c.auto3=c.tr.filter(x=>x.ty==='p3'&&x.d&&dd(x.d)>=-30&&dd(x.d)<=180);c.next=c.ev.find(e=>dd(e.date)>=(exact(e.date)?0:-20))||null;return c});
 const st={q:"",a:"",tier:"",cat:false,sort:"m",sel:"PRAX",lim:60};
 const nCat=co.filter(c=>c.next).length;
 $("figs").innerHTML=`<div><b>${co.length}</b>회사</div><div><b>${co.filter(c=>c.tier<=1).length}</b>대형 이상</div><div><b>${co.filter(c=>c.tier>=3).length}</b>소형·초소형</div><div class="h"><b>${nCat}</b>촉매 앞둔 회사</div>`;
@@ -231,7 +233,10 @@ $("fa").innerHTML=`<option value="">모든 분야</option>`+AREAS.map(([k,v])=>`
 $("ft").innerHTML=`<option value="">모든 규모</option>`+TIERS.map(([h],i)=>`<option value="${i}">${h}</option>`).join("");
 const evs=co.flatMap(c=>c.ev.map(e=>({c,e}))).sort((x,y)=>pd(x.e.date)-pd(y.e.date));
 const TY={fda:"FDA 결정",p1:"1상 발표",p2:"2상 발표",p3:"3상 발표"};let tlf="";
-const tl=()=>{$("tlist").innerHTML=evs.filter(({e})=>!tlf||(tlf==="fda"?e.ty==="fda":e.ty!=="fda")).map(({c,e})=>`<li data-t="${esc(c.t)}" style="--c:var(--${c.a})" tabindex="0"><div class="dt">${fmt(e.date)}<span>${dlab(e.date)}</span></div><div><span class="ty ${e.ty}">${TY[e.ty]}</span> <b>${esc(c.t)}</b> ${esc(c.ko||c.n)} · ${esc(e.drug)}<p>${esc(e.ind)}</p></div></li>`).join("");document.querySelectorAll("#tlf .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===tlf))};tl();
+const auto=co.flatMap(c=>c.auto3.filter(x=>dd(x.d)>=0).map(x=>({c,x}))).sort((a,b)=>pd(a.x.d)-pd(b.x.d));
+const tl=()=>{$("tlnote").textContent=tlf==="auto"?`ClinicalTrials.gov에서 ${TRD.d} 자동 수집. 앞으로 6개월 안에 3상 시험이 끝날 예정인 ${auto.length}건이에요. 결과 발표는 보통 종료 후 1~3개월 뒤이고, 날짜는 회사가 등록한 예상치예요.`:"";
+if(tlf==="auto"){$("tlist").innerHTML=auto.map(({c,x})=>`<li data-t="${esc(c.t)}" style="--c:var(--${c.a})" tabindex="0"><div class="dt">${fmt(x.d)}<span>${dlab(x.d)}</span></div><div><span class="ty p3">3상 종료</span> <b>${esc(c.t)}</b> ${esc(c.ko||c.n)} · ${esc(x.drug||x.cond)}<p>${esc(x.ti)}</p></div></li>`).join("");document.querySelectorAll("#tlf .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===tlf));return}
+$("tlist").innerHTML=evs.filter(({e})=>!tlf||(tlf==="fda"?e.ty==="fda":e.ty!=="fda")).map(({c,e})=>`<li data-t="${esc(c.t)}" style="--c:var(--${c.a})" tabindex="0"><div class="dt">${fmt(e.date)}<span>${dlab(e.date)}</span></div><div><span class="ty ${e.ty}">${TY[e.ty]}</span> <b>${esc(c.t)}</b> ${esc(c.ko||c.n)} · ${esc(e.drug)}<p>${esc(e.ind)}</p></div></li>`).join("");document.querySelectorAll("#tlf .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===tlf))};tl();
 $("tlf").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){tlf=b.dataset.f;tl()}});
 const card=()=>{const c=co.find(x=>x.t===st.sel);if(!c)return;const el=$("card");el.style.setProperty("--c",`var(--${c.a})`);
 el.innerHTML=`<div class="big">${esc(c.t)}</div><h3>${esc(c.n)}${c.ko?` (${esc(c.ko)})`:""}</h3><div class="tags"><b>${money(c.m)}</b> · ${TIERS[c.tier][0]} · ${A[c.a]}</div>`+
@@ -239,7 +244,7 @@ el.innerHTML=`<div class="big">${esc(c.t)}</div><h3>${esc(c.n)}${c.ko?` (${esc(c
 (c.ev.length?c.ev.map(e=>`<div class="ev"><div class="when">${fmt(e.date)} · ${dlab(e.date)} <span class="ty ${e.ty}">${TY[e.ty]}</span></div><div><b>${esc(e.drug)}</b> · ${esc(e.ind)}</div><div style="color:var(--mute);margin-top:4px">${esc(e.data)}</div></div>`).join(""):`<p style="color:var(--mute);font-size:14px">확인된 촉매 일정은 아직 없어요.</p>`)+
 `<div class="links"><a href="https://stockanalysis.com/stocks/${encodeURIComponent(c.t.toLowerCase())}/">주가·재무</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(c.t)}">SEC 공시</a><a href="https://clinicaltrials.gov/search?spons=${encodeURIComponent(c.n)}">임상시험 목록</a></div>`+
 `<button class="chip" id="cardmore" style="width:100%">회사 상세 보기</button>`};
-const filt=()=>{const q=st.q.trim().toLowerCase();return co.filter(c=>(!st.a||c.a===st.a)&&(st.tier===""||c.tier===+st.tier)&&(!st.cat||c.next)&&(!q||c.t.toLowerCase().includes(q)||c.n.toLowerCase().includes(q)||c.ko.includes(st.q.trim())))};
+const filt=()=>{const q=st.q.trim().toLowerCase();return co.filter(c=>(!st.a||c.a===st.a)&&(st.tier===""||c.tier===+st.tier)&&(!st.cat||c.next||c.auto3.length)&&(!q||c.t.toLowerCase().includes(q)||c.n.toLowerCase().includes(q)||c.ko.includes(st.q.trim())))};
 const table=()=>{let xs=filt();
 if(st.sort==="t")xs.sort((a,b)=>a.t.localeCompare(b.t));else if(st.sort==="d")xs.sort((a,b)=>(a.next?pd(a.next.date):Infinity)-(b.next?pd(b.next.date):Infinity)||b.m-a.m);else xs.sort((a,b)=>b.m-a.m);
 $("cnt").textContent=`${xs.length}곳`;
@@ -366,6 +371,7 @@ p.innerHTML=`<button class="x" id="dwx" aria-label="닫기">×</button><div clas
 <div class="links">${c.site?`<a href="https://www.${esc(c.site)}">공식 사이트 (${esc(c.site)})</a>`:`<a href="https://stockanalysis.com/stocks/${q}/company/">회사 개요·홈페이지</a>`}<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(c.t)}">SEC 공시</a><a href="https://clinicaltrials.gov/search?spons=${encodeURIComponent(c.n)}">진행 중인 임상시험</a></div>
 <h4>파이프라인</h4>${c.pipe.length?`<table class="pp"><tbody>${c.pipe.map(([d,ind,s])=>{const k=STG.findIndex(x=>x[0]===s);return `<tr><td>${esc(d)}<small>${esc(ind)}</small></td><td><div class="stg">${STG.map((_,i)=>`<i class="${i<=k?"f":""}"></i>`).join("")}</div><span class="stl">${STG[k]?STG[k][1]:""}</span></td></tr>`}).join("")}</tbody></table><p style="font-size:13px;color:var(--mute);margin-top:8px">주요 약만 골라 정리했어요(2026년 3분기 실적 자료 기준).</p>`:`<p style="color:var(--mute);font-size:14px">아직 정리하지 않았어요. 스크리너 후보부터 채우고 있어요.</p>`}
 <h4>다가오는 촉매</h4>${c.ev.length?c.ev.map(e=>`<div class="ev"><div class="when">${fmt(e.date)} · ${dlab(e.date)} <span class="ty ${e.ty}">${TY[e.ty]}</span></div><div><b>${esc(e.drug)}</b> · ${esc(e.ind)}</div><div style="color:var(--mute);margin-top:4px">${esc(e.data)}</div></div>`).join(""):`<p style="color:var(--mute);font-size:14px">확인된 일정이 없어요.</p>`}
+<h4>등록된 임상시험 (자동 수집)</h4>${c.tr.length?`<table class="pp"><tbody>${c.tr.slice(0,15).map(x=>`<tr><td><span class="ty ${x.ty}">${x.ty.slice(1)}상</span> <a href="https://clinicaltrials.gov/study/${esc(x.nct)}" style="color:var(--ink)">${esc(x.ti)}</a><small>${esc([x.drug,x.cond].filter(Boolean).join(" · "))}</small></td><td class="stl" style="text-align:right">${x.d?fmt(x.d):""}<br>${x.est?"종료 예정":"종료"}</td></tr>`).join("")}</tbody></table><p style="font-size:13px;color:var(--mute);margin-top:8px">ClinicalTrials.gov, ${esc(TRD.d)} 기준. 최근 두 달 안에 끝났거나 1년 반 안에 끝날 시험 ${c.tr.length}건${c.tr.length>15?" 중 15건":""}이에요.</p>`:`<p style="color:var(--mute);font-size:14px">자동 수집에서 찾지 못했어요. 회사 이름과 임상 등록 이름이 다르면 빠질 수 있어요.</p>`}
 ${sc.length?`<h4>스크리너 점수</h4><p>${sc.map(esc).join("<br>")}</p><p style="font-size:13px;color:var(--mute)">지금 슬라이더 비중 기준이에요.</p>`:""}`;
 $("dw").classList.add("on");document.body.style.overflow="hidden";p.scrollTop=0;$("dwx").focus()};
 const closeD=()=>{$("dw").classList.remove("on");document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()};
