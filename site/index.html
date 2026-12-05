@@ -90,6 +90,48 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,tr
 .cols p{margin:6px 0 0;font-size:15px}
 .note{font-size:13px;color:var(--mute);margin-top:8px;grid-column:1/-1}
 .note a{color:inherit}
+.nav{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bg)}
+.navin{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font:700 16px "Noto Sans KR",sans-serif;padding:12px 0}
+.navtabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.navtabs a{color:inherit;opacity:.72;text-decoration:none;font:500 15px "Noto Sans KR",sans-serif;padding:14px 12px;white-space:nowrap;border-bottom:3px solid transparent;min-height:48px;display:flex;align-items:center}
+.navtabs a[aria-current=page]{opacity:1;border-bottom-color:var(--hot)}
+[data-tab][hidden]{display:none}
+.flow{list-style:none;margin:28px 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.flow li{position:relative;background:var(--bg);border:1px solid var(--line);border-top:6px solid var(--k);border-radius:8px;padding:14px 12px;display:flex;flex-direction:column}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:44px;border:7px solid transparent;border-left:8px solid var(--line);z-index:1}
+.flow .st{font:700 20px "Noto Sans KR",sans-serif;color:var(--k)}
+.flow b{font-size:15px;margin:2px 0 6px}
+.flow p{font-size:14px;margin:0 0 10px;color:var(--mute);flex:1}
+.flow dl{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:0 0 8px;font-size:13px}
+.flow dt{color:var(--mute)}
+.flow dd{margin:0;font-weight:500;text-align:right}
+.flow em{font-style:normal;font-size:13px;font-weight:700;color:var(--k)}
+.gcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:32px;margin-top:12px}
+.funnel div{display:grid;grid-template-columns:80px minmax(0,1fr) 48px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.funnel i{display:block;height:22px;background:var(--blue);border-radius:3px;min-width:4px}
+.funnel i.hot{background:var(--hot)}
+.funnel b{font-family:"Space Grotesk",sans-serif;text-align:right}
+.tips{margin:8px 0 0;padding-left:18px;font-size:15px}
+.tips li{margin-bottom:8px}
+.gantt{margin:18px 0 6px;font-size:14px}
+.gh,.gr{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;align-items:center}
+.gr{padding:7px 0;border-top:1px solid var(--line)}
+.gr span small{display:block;color:var(--mute);font-size:13px}
+.gr div{position:relative;height:18px;background:var(--soft);border-radius:3px}
+.gr b{position:absolute;top:0;bottom:0;background:var(--blue);border-radius:3px;opacity:.85}
+.gr.hot b{background:var(--hot)}
+.gr.hot span{font-weight:700}
+.gr b.pt{width:12px;height:12px;top:3px;border-radius:6px;background:var(--ink);margin-left:-6px}
+.axis{position:relative;height:22px}
+.axis i{position:absolute;font-style:normal;font-size:13px;color:var(--mute);transform:translateX(-50%)}
+.axis i:first-child{transform:none}
+.axis i:last-child{transform:translateX(-100%)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:4px 28px;margin:12px 0}
+.gloss dt{font-weight:700;margin-top:10px}
+.gloss dd{margin:2px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:1000px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.flow li:nth-child(3)::after{display:none}}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.flow li::after{display:none}.gh,.gr{grid-template-columns:120px minmax(0,1fr)}.axis i:nth-child(even){display:none}}
 .scr{background:var(--soft)}
 .ty{display:inline-block;font:500 12px/1.6 "Noto Sans KR",sans-serif;padding:0 6px;border-radius:4px;background:color-mix(in srgb,var(--hot) 14%,transparent);color:var(--hot);white-space:nowrap;vertical-align:1px}
 .ty.p1,.ty.p2,.ty.p3{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
@@ -151,9 +193,10 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
+<nav class="nav"><div class="navin"><span class="brand">바이오 주식 지도</span><div class="navtabs" role="tablist"><a href="#map" data-go="map">지도</a><a href="#screener" data-go="screener">스크리너</a><a href="#schedule" data-go="schedule">주요 일정</a><a href="#guide" data-go="guide">신약 개발 가이드</a></div></div></nav>
+<header class="band" data-tab="map"><div class="wrap">
 <h1>미국 상장 바이오 주식 지도</h1>
-<p class="lede">미국에 상장된 바이오·제약 회사 <b>532곳</b>을 <b>분야(가로줄)</b>와 <b>시가총액 규모(세로줄)</b>로 세었어요. 칸이 진할수록 회사가 많고, 빨간 점은 FDA 결정이나 임상 발표를 앞둔 회사가 그 칸에 있다는 뜻이에요. 티커를 누르면 회사 상세 화면이 열려요. 칸을 누르면 아래 목록이 그 회사들로 바뀌어요. 점수로 후보를 고르는 <a href="#screener" style="color:var(--blue)">스크리너</a>는 지도 바로 아래에 있어요.</p>
+<p class="lede">미국에 상장된 바이오·제약 회사 <b>532곳</b>을 <b>분야(가로줄)</b>와 <b>시가총액 규모(세로줄)</b>로 세었어요. 칸이 진할수록 회사가 많고, 빨간 점은 FDA 결정이나 임상 발표를 앞둔 회사가 그 칸에 있다는 뜻이에요. 티커를 누르면 회사 상세 화면이 열려요. 칸을 누르면 아래 목록이 그 회사들로 바뀌어요. 점수로 후보를 고르는 <a href="#screener" style="color:var(--blue)">스크리너</a>와 <a href="#guide" style="color:var(--blue)">신약 개발 가이드</a>는 위쪽 탭에 있어요.</p>
 <div class="figs" id="figs"></div>
 <div class="main">
 <div>
@@ -164,8 +207,9 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 </div>
 </div></header>
 
-<section class="band scr" id="screener"><div class="wrap">
-<h2>스크리너: 비중을 바꾸면 순위가 바로 바뀌어요</h2>
+<section class="band scr" data-tab="screener"><div class="wrap">
+<h1>스크리너</h1>
+<p class="lede" style="margin-bottom:8px"><b>비중을 바꾸면 순위가 바로 바뀌어요.</b></p>
 <p class="lede">균형 기준(시가총액 3억 달러 이상, 현금으로 1년 이상 버팀)을 통과한 회사만 순위에 올려요. 항목 점수는 0~10점이고, 슬라이더로 정한 비중대로 합쳐 100점 만점으로 바꿔요.</p>
 <div class="tabs" role="tablist"><button class="chip" id="tab-ev" role="tab" aria-pressed="true">단타형: 주요 일정 앞둔 회사</button><button class="chip" id="tab-ho" role="tab" aria-pressed="false">보유형: 6개월~2년</button></div>
 <div class="sgrid">
@@ -175,7 +219,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 <p class="note" id="snote"></p>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+<section class="band" style="padding-top:0" data-tab="map"><div class="wrap">
 <h2 id="lt">전체 회사</h2>
 <div class="bar">
 <input id="q" type="search" placeholder="티커·회사 검색" aria-label="티커나 회사 이름으로 검색">
@@ -189,15 +233,79 @@ input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:2px 0 0
 <button class="chip more" id="more" hidden>더 보기</button>
 </div></section>
 
-<section class="band tl"><div class="wrap">
-<h2>다가오는 주요 일정: FDA 결정과 임상 결과 발표</h2>
+<section class="band tl" data-tab="schedule"><div class="wrap">
+<h1>다가오는 주요 일정</h1>
 <p class="lede">FDA 결정일은 날짜가 정해져 있고, 임상 발표는 회사가 "1분기", "상반기"처럼 기간으로 안내해요. 둘 다 예정이라 미뤄질 수 있어요.</p>
 <div class="bar" id="tlf" style="margin-top:14px"><button class="chip" data-f="" aria-pressed="true">전체</button><button class="chip" data-f="fda" aria-pressed="false">FDA 결정만</button><button class="chip" data-f="clin" aria-pressed="false">임상 발표만</button><button class="chip" data-f="auto" aria-pressed="false">3상 결과 예상 (자동 수집)</button></div>
 <p class="note" id="tlnote" style="margin:0 0 6px"></p>
 <ul class="tlist" id="tlist"></ul>
 </div></section>
 
-<section class="band"><div class="wrap cols">
+<section class="band guide" data-tab="guide"><div class="wrap">
+<h1>신약 개발, 한눈에 보기</h1>
+<p class="lede">새 약 하나가 약국에 나오기까지 보통 10년 넘게 걸리고, 1상에 들어간 약 100개 중 <b>약 8개</b>만 FDA 승인을 받아요. 단계를 하나 넘을 때마다 회사 가치가 크게 바뀌기 때문에 바이오 주가는 이 단계 소식에 크게 움직여요.</p>
+
+<ol class="flow">
+<li style="--k:#8a93a3"><span class="st">전임상</span><b>동물·세포 실험</b><p>사람에게 쓰기 전에 효과와 독성을 실험실에서 확인해요.</p><dl><dt>대상</dt><dd>세포·동물</dd><dt>기간</dt><dd>1~3년</dd></dl><em>주가 영향 작음</em></li>
+<li style="--k:#0b7a6c"><span class="st">1상</span><b>안전한가?</b><p>건강한 사람이나 소수 환자에게 투여해 부작용과 적정 용량을 찾아요.</p><dl><dt>대상</dt><dd>20~100명</dd><dt>기간</dt><dd>약 1년</dd><dt>다음 단계로</dt><dd>52%</dd></dl><em>주가 영향 중간</em></li>
+<li style="--k:#0b4f8a"><span class="st">2상</span><b>효과가 있나?</b><p>환자에게 투여해 실제로 병이 나아지는지 처음 확인해요. 가장 많이 떨어지는 단계예요.</p><dl><dt>대상</dt><dd>100~300명</dd><dt>기간</dt><dd>1~2년</dd><dt>다음 단계로</dt><dd>29%</dd></dl><em>주가 영향 큼</em></li>
+<li style="--k:#7a3ea6"><span class="st">3상</span><b>확실히 효과가 있나?</b><p>많은 환자를 위약(가짜 약)이나 기존 약과 비교해 효과를 통계로 증명해요.</p><dl><dt>대상</dt><dd>300~3,000명</dd><dt>기간</dt><dd>2~4년</dd><dt>다음 단계로</dt><dd>58%</dd></dl><em>주가 영향 매우 큼</em></li>
+<li style="--k:#c25e00"><span class="st">허가 신청</span><b>NDA·BLA 제출</b><p>모든 시험 자료를 FDA에 제출해요. FDA가 60일 안에 심사할지 정해요.</p><dl><dt>심사 기간</dt><dd>표준 약 12개월<br>우선심사 약 8개월</dd><dt>승인까지</dt><dd>91%</dd></dl><em>주가 영향 중간</em></li>
+<li style="--k:#c1121f"><span class="st">FDA 결정</span><b>승인 또는 거절</b><p>정해진 날짜(PDUFA 날짜)에 승인하거나, 보완을 요구하는 거절 편지(CRL)를 보내요.</p><dl><dt>결과</dt><dd>승인 → 출시<br>거절 → 보완 후 재신청</dd></dl><em>주가 영향 매우 큼</em></li>
+</ol>
+
+<div class="gcols">
+<div>
+<h2>1상에 들어간 약 100개는 어떻게 될까</h2>
+<div class="funnel">
+<div><span>1상 시작</span><i style="width:100%"></i><b>100개</b></div>
+<div><span>2상 진입</span><i style="width:52%"></i><b>52개</b></div>
+<div><span>3상 진입</span><i style="width:15%"></i><b>15개</b></div>
+<div><span>허가 신청</span><i style="width:8.7%"></i><b>9개</b></div>
+<div><span>FDA 승인</span><i style="width:7.9%" class="hot"></i><b>8개</b></div>
+</div>
+<p class="note">2011~2020년 미국 신약 후보 약 9,700개를 추적한 BIO·Informa 보고서 기준이에요. 분야마다 달라서 항암은 더 낮고(약 5%), 혈액·희귀질환은 더 높아요.</p>
+</div>
+<div>
+<h2>그래서 주가는 어디서 움직이나</h2>
+<ul class="tips">
+<li><b>2상 결과</b>는 "효과가 있다"는 첫 증거라 성공하면 몇 배씩 오르기도 해요. 실패하면 -50~80%가 흔해요.</li>
+<li><b>3상 결과</b>는 승인 가능성을 결정해요. 시가총액이 작은 회사일수록 움직임이 커요.</li>
+<li><b>FDA 결정</b>은 3상이 좋았다면 대부분 승인돼서(약 91%), 이미 기대가 주가에 들어가 있는 경우가 많아요. 그래서 승인 소식에도 주가가 내리는 일이 있어요("소문에 사서 뉴스에 판다").</li>
+<li><b>유상증자</b>는 좋은 결과 직후에 자주 해요. 현금이 적은 회사는 결과가 좋아도 주가가 눌릴 수 있어요.</li>
+</ul>
+</div>
+</div>
+
+<h2 style="margin-top:36px">시험 종료일과 결과 발표일은 달라요</h2>
+<p class="lede">ClinicalTrials.gov에 나오는 날짜는 <b>시험 종료일</b>(마지막 환자의 주요 측정이 끝나는 날)이에요. 주가가 움직이는 날은 그 뒤에 오는 <b>톱라인 결과 발표일</b>이에요. 종료일 0개월을 기준으로 그 뒤에 무슨 일이 일어나는지 그려봤어요.</p>
+<div class="gantt">
+<div class="gh"><span></span><div class="axis"><i style="left:0">0</i><i style="left:12.5%">3</i><i style="left:25%">6</i><i style="left:37.5%">9</i><i style="left:50%">12</i><i style="left:62.5%">15</i><i style="left:75%">18</i><i style="left:87.5%">21</i><i style="left:100%">24개월</i></div></div>
+<div class="gr"><span>시험 종료<small>ClinicalTrials.gov 날짜</small></span><div><b class="pt" style="left:0"></b></div></div>
+<div class="gr"><span>데이터 정리·분석<small>오류 확인 후 잠금, 통계 분석</small></span><div><b style="left:0;width:8.3%"></b></div></div>
+<div class="gr hot"><span>톱라인 결과 발표<small>보도자료. 주가가 크게 움직이는 날</small></span><div><b style="left:4.2%;width:8.3%"></b></div></div>
+<div class="gr"><span>학회·논문 상세 발표<small>세부 수치 공개, 2차 반응</small></span><div><b style="left:12.5%;width:37.5%"></b></div></div>
+<div class="gr"><span>허가 신청(NDA·BLA)<small>3상이 성공한 경우</small></span><div><b style="left:16.7%;width:20.8%"></b></div></div>
+<div class="gr hot"><span>FDA 결정(우선심사)<small>신청 후 약 8개월</small></span><div><b style="left:50%;width:20.8%"></b></div></div>
+<div class="gr"><span>FDA 결정(표준 심사)<small>신청 후 약 12개월</small></span><div><b style="left:66.7%;width:20.8%"></b></div></div>
+</div>
+<p class="note">대략적인 범위예요. 회사가 "1분기 톱라인 발표" 같은 일정을 직접 안내하면 그게 더 정확해요. 이 사이트의 "결과 예상"은 시험 종료일에 1~3개월을 더한 값이에요.</p>
+
+<h2 style="margin-top:36px">자주 나오는 용어</h2>
+<dl class="gloss">
+<dt>톱라인(Topline) 결과</dt><dd>시험이 주요 목표를 달성했는지만 먼저 알리는 첫 발표예요.</dd>
+<dt>주요 평가지표</dt><dd>시험 전에 정해둔 "성공 기준"이에요. 이걸 못 넘으면 다른 수치가 좋아도 실패로 봐요.</dd>
+<dt>위약(플라시보)</dt><dd>약효 성분이 없는 가짜 약이에요. 진짜 약과 비교해서 효과를 증명해요.</dd>
+<dt>PDUFA 날짜</dt><dd>FDA가 승인 여부를 알려주기로 약속한 날이에요. 미리 공개돼서 날짜를 알 수 있어요.</dd>
+<dt>우선심사</dt><dd>중요한 약이면 FDA가 심사를 약 4개월 빨리 해줘요.</dd>
+<dt>혁신치료제 지정</dt><dd>기존 약보다 크게 나을 것 같은 약에 FDA가 붙여주는 표시예요. 승인 가능성이 높다는 신호로 받아들여져요.</dd>
+<dt>신속승인</dt><dd>최종 효과를 다 보기 전에 중간 지표로 먼저 승인해주는 제도예요. 나중에 확인 시험이 필요해요.</dd>
+<dt>CRL(보완요구서)</dt><dd>FDA의 사실상 거절 편지예요. 사유가 효과 문제면 타격이 크고, 서류·공장 문제면 보완 후 다시 도전할 수 있어요.</dd>
+</dl>
+<p class="note">성공 확률 출처: <a href="https://go.bio.org/rs/490-EHZ-999/images/ClinicalDevelopmentSuccessRates2011_2020.pdf">BIO·Informa·QLS, Clinical Development Success Rates 2011–2020</a>. 심사 기간은 FDA PDUFA 규정(신규 물질 기준)이에요.</p>
+</div></section>
+
+<section class="band" data-tab="map"><div class="wrap cols">
 <div><h2>이 목록에 들어간 것</h2><p>Stock Analysis의 업종 분류에서 바이오테크(시가총액 약 2,000만 달러 이상)와 제약사(일반·전문·제네릭)를 모았어요. 대마초·소비자 건강·동물 의약품 회사와 2,000만 달러 미만 초소형주 약 130곳은 뺐어요.</p></div>
 <div><h2>분야 분류는 1차 버전</h2><p>회사의 주력 분야를 기준으로 Claude가 하나씩 붙였어요. 여러 분야를 하는 회사는 대표 분야 하나만 골랐고, 잘 모르는 회사는 '기타·미분류'로 두었어요. 틀린 게 보이면 알려주세요.</p></div>
 <div><h2>다음에 붙일 것</h2><p>거래소 구분(나스닥/뉴욕), 현금으로 버틸 수 있는 기간, 이전 임상 결과의 강도, 빅파마 파트너 여부를 점수로 매겨 이 목록 위에 얹을 예정이에요.</p></div>
@@ -379,6 +487,10 @@ $("dw").classList.add("on");document.body.style.overflow="hidden";p.scrollTop=0;
 const closeD=()=>{$("dw").classList.remove("on");document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()};
 $("dw").addEventListener("click",e=>{if(e.target.id==="dwbg"||e.target.id==="dwx")closeD()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("dw").classList.contains("on"))closeD()});
+/* ---------- tabs ---------- */
+const TABS=["map","screener","schedule","guide"];
+const route=()=>{const h=location.hash.slice(1);const t=TABS.includes(h)?h:"map";document.querySelectorAll("[data-tab]").forEach(el=>{el.hidden=el.dataset.tab!==t});document.querySelectorAll(".navtabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.go===t?"page":"false"));window.scrollTo(0,0)};
+addEventListener("hashchange",route);route();
 }
 </script>
 </body>
