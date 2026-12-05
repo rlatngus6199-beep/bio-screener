@@ -9,7 +9,7 @@ With a universe file it also keeps site/raw.txt current:
     "Pharmaceutical Preparations" or "Biological Products", market cap >= $20M), area "x" (unclassified)
   - removes tickers that have been missing from the Nasdaq list for 10 runs in a row (delisted / renamed)
 """
-import json, sys, urllib.request, datetime
+import json, re, sys, urllib.request, datetime
 
 URL = "https://api.nasdaq.com/api/screener/stocks?tableonly=true&download=true"
 HDR = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
@@ -55,8 +55,7 @@ def universe(raw, by, path, today):
         cap = num(x.get("marketCap")) or 0
         if any(k in (x.get("industry") or "") for k in IND) and ipo.isdigit() and int(ipo) >= year - 1 and cap >= 20e6:
             name = (x.get("name") or sym).replace("|", " ")
-            for suf in (" Common Stock", " Ordinary Shares", " American Depositary Shares", " Class A"):
-                name = name.split(suf)[0]
+            name = re.split(r"\s+(common|ordinary|american depositary|class [a-z]\b|units?\b)", name, flags=re.I)[0]
             keep.append(f"{sym}|{name.strip()}|{fmt_cap(cap/1e6)}|x")
             u["log"].append([today, "add", sym, name.strip()]); added += 1
             print("added new listing:", sym, name)

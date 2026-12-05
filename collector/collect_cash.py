@@ -96,17 +96,64 @@ def latest_ocf(facts):
     return None
 
 
+YH = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
+
+
+def yahoo_cash(t):
+    """Fallback when SEC blocks the request: Yahoo fundamentals timeseries (quarterly, else annual)."""
+    now = int(time.time())
+    for per, months_per in (("quarterly", 3), ("annual", 12)):
+        types = f"{per}CashCashEquivalentsAndShortTermInvestments,{per}CashAndCashEquivalents,{per}OperatingCashFlow"
+        url = (f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{t.replace('.', '-')}"
+               f"?type={types}&period1={now - 3 * 365 * 86400}&period2={now}")
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=YH), timeout=30) as r:
+                res = json.load(r)["timeseries"]["result"]
+        except Exception:
+            return None
+        ser = {}
+        for x in res:
+            k = x.get("meta", {}).get("type", [""])[0]
+            v = [y for y in (x.get(k) or []) if y and y.get("reportedValue")]
+            if v:
+                ser[k] = sorted(v, key=lambda y: y["asOfDate"])
+        cash = ser.get(f"{per}CashCashEquivalentsAndShortTermInvestments") or ser.get(f"{per}CashAndCashEquivalents")
+        if not cash:
+            continue
+        c = cash[-1]
+        total, end, cur = c["reportedValue"]["raw"], c["asOfDate"], c.get("currencyCode", "USD")
+        ocf = ser.get(f"{per}OperatingCashFlow")
+        if not ocf:
+            return [round(total / 1e6, 1), None, None, end, cur]
+        last = [y["reportedValue"]["raw"] for y in ocf[-2:]] if per == "quarterly" else [ocf[-1]["reportedValue"]["raw"]]
+        burn = -sum(last) / (len(last) * months_per)
+        run = -1 if burn <= 0 else round(total / burn, 1)
+        return [round(total / 1e6, 1), round(burn / 1e6, 2), run, end, cur]
+    return None
+
+
 def main(raw, out):
     tick = [ln.split("|")[0] for ln in open(raw, encoding="utf-8") if ln.strip()]
     m = get("https://www.sec.gov/files/company_tickers.json")
-    if not m:
-        print("SEC ticker map unavailable, keeping old data"); return
-    cik = {v["ticker"].upper(): v["cik_str"] for v in m.values()}
     res, miss = {}, []
-    for t in tick:
+    if not m:
+        print("SEC unavailable, using Yahoo fundamentals instead")
+        for t in tick:
+            v = yahoo_cash(t)
+            time.sleep(0.2)
+            if v: res[t] = v
+            else: miss.append(t)
+        tick_done = True
+    else:
+        tick_done = False
+    cik = {v["ticker"].upper(): v["cik_str"] for v in m.values()} if m else {}
+    for t in ([] if tick_done else tick):
         c = cik.get(t) or cik.get(t.replace(".", "-"))
         if not c:
-            miss.append(t); continue
+            v = yahoo_cash(t)
+            if v: res[t] = v
+            else: miss.append(t)
+            continue
         f = get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(c):010d}.json")
         time.sleep(0.15)  # SEC allows 10 requests a second
         if not f:
@@ -125,7 +172,7 @@ def main(raw, out):
     if len(res) < len(tick) * 0.3:
         print(f"only {len(res)} tickers, keeping old data"); return
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d")
-    json.dump({"generated": now, "source": "SEC XBRL company facts", "c": res},
+    json.dump({"generated": now, "source": "SEC XBRL company facts" if m else "Yahoo fundamentals", "c": res},
               open(out, "w", encoding="utf-8"), separators=(",", ":"))
     print(f"wrote {out}: {len(res)}/{len(tick)} tickers; no data for {len(miss)}: {' '.join(miss[:60])}")
 
